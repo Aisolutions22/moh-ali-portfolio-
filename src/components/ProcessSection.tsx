@@ -34,7 +34,7 @@ const ProcessSection = () => (
               className="relative flex items-start gap-6 pl-0"
             >
               {/* Glowing dot */}
-              <div className="relative z-10 flex-shrink-0 mt-1">
+              <div className="relative z-10 shrink-0 mt-1">
                 <div className="w-[30px] h-[30px] md:w-[38px] md:h-[38px] rounded-full bg-background border-2 border-primary/50 flex items-center justify-center shadow-[0_0_16px_hsl(var(--glow-accent)/0.35)]">
                   <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-primary" />
                 </div>

@@ -69,7 +69,7 @@ const ImpactStats = () => {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setInView(true);
           observer.disconnect();
         }
@@ -90,7 +90,7 @@ const ImpactStats = () => {
             aria-expanded={activeStat?.label === s.label}
             aria-controls={`impact-stat-dialog-${slugify(s.label)}`}
             onClick={() => setActiveStat(s)}
-            className="group relative overflow-hidden rounded-2xl bg-card text-card-foreground border border-border p-6 text-left transition-[transform,box-shadow,border-color] duration-300 hover:scale-[1.02] hover:border-primary/50 hover:shadow-[0_0_28px_hsl(var(--ring)/0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group relative overflow-hidden rounded-2xl bg-card text-card-foreground border border-border p-6 text-left transition-[transform,box-shadow,border-color] duration-300 hover:scale-[1.02] hover:border-primary/50 hover:shadow-[0_0_28px_hsl(var(--ring)/0.25)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             {/* static accent gradient + icon */}
             <div

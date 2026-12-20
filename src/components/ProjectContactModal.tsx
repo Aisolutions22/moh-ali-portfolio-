@@ -79,7 +79,7 @@ const ProjectContactModal = ({
   };
 
   const fieldClass =
-    "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
@@ -152,7 +152,7 @@ const ProjectContactModal = ({
           <button
             type="submit"
             disabled={!isValid}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium transition-transform duration-300 hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium transition-transform duration-300 hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             Send via WhatsApp
           </button>

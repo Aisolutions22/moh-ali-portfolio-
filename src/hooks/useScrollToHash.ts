@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
 /**
  * Handles scroll behavior on route changes.
@@ -24,7 +24,7 @@ export const useScrollToHash = () => {
 
     // Case 1: hash link -> smooth scroll to target element.
     if (hash) {
-      const id = decodeURIComponent(hash.slice(1));
+      const id = decodeURIComponent(hash.replace(/^#/, ""));
       let frame = 0;
       let timer: number | undefined;
       let cancelled = false;
@@ -56,6 +56,7 @@ export const useScrollToHash = () => {
     }
 
     previousPathname.current = pathname;
+    return undefined;
   }, [hash, pathname, key]);
 };
 

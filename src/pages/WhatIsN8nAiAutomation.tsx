@@ -1,16 +1,15 @@
-import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GeometricBackground from "@/components/GeometricBackground";
 import { SITE_URL } from "@/lib/projects";
 
-const PATH = "/blog/what-is-n8n-ai-automation";
-const TITLE = "Mohamed Ali | What Is n8n for AI Automation?";
-const DESCRIPTION =
+export const PATH = "/blog/what-is-n8n-ai-automation";
+export const TITLE = "Mohamed Ali | What Is n8n for AI Automation?";
+export const DESCRIPTION =
   "A practical guide to n8n for AI automation: how low-code workflows power AI agents, when they beat custom development, and how to plan your first build.";
 
-const faqs = [
+export const faqs = [
   {
     q: "What is n8n?",
     a: "n8n is a workflow automation platform that connects apps, APIs and AI models through visual nodes. Each workflow is triggered by an event — a webhook, a new message, a schedule — and then moves data through a sequence of steps you can inspect and debug node by node. It can be self-hosted, so your data and credentials stay under your control.",
@@ -31,41 +30,6 @@ const faqs = [
 
 const WhatIsN8nAiAutomation = () => (
   <div className="min-h-screen">
-    <Helmet>
-      <title>{TITLE}</title>
-      <meta name="description" content={DESCRIPTION} />
-      <link rel="canonical" href={`${SITE_URL}${PATH}`} />
-      <meta property="og:title" content="What Is n8n for AI Automation? A Practical Guide" />
-      <meta property="og:description" content={DESCRIPTION} />
-      <meta property="og:type" content="article" />
-      <meta property="og:url" content={`${SITE_URL}${PATH}`} />
-      <meta property="og:image" content={`${SITE_URL}/images/og-cover.jpg`} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:image" content={`${SITE_URL}/images/og-cover.jpg`} />
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: "What Is n8n for AI Automation?",
-          description: DESCRIPTION,
-          author: { "@type": "Person", name: "Mohamed Ali" },
-          mainEntityOfPage: `${SITE_URL}${PATH}`,
-          image: `${SITE_URL}/images/og-cover.jpg`,
-        })}
-      </script>
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        })}
-      </script>
-    </Helmet>
-
     <GeometricBackground />
     <Navbar />
 
@@ -74,7 +38,7 @@ const WhatIsN8nAiAutomation = () => (
         <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-2">
           Guide
         </p>
-        <h1 className="text-3xl md:text-4xl font-bold mb-5 text-foreground leading-tight">
+        <h1 className="text-3xl md:text-4xl font-bold mb-5 text-foreground leading-tight md:leading-[2.5rem]">
           What Is n8n for AI Automation?
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed mb-10">

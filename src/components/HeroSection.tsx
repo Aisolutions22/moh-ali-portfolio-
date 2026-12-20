@@ -1,5 +1,5 @@
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import ImpactStats from "./ImpactStats";
 
 const HeroSection = () => {
@@ -22,7 +22,7 @@ const HeroSection = () => {
       </h1>
 
       {/* Founder Intro */}
-      <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-center">
+      <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed sm:leading-6 text-center">
         I'm <span className="text-orange-600 font-semibold">Mohamed Ali</span>, Founder of <span className="font-bold text-foreground whitespace-nowrap">AI Solutions.</span> With a decade in business leadership, sales, and go-to-market strategy, I design growth systems for companies — then build them myself: AI automation with n8n, and the websites, stores, and digital products they run on.
       </p>
 

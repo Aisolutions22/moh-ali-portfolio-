@@ -1,31 +1,11 @@
-import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GeometricBackground from "@/components/GeometricBackground";
-import { projects, SITE_URL } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 
 const Projects = () => (
   <div className="min-h-screen">
-    <Helmet>
-      <title>Mohamed Ali | Projects — AI Automation Case Studies</title>
-      <meta
-        name="description"
-        content="Real AI automation systems built end-to-end: sales agents, lead generation engines, clinic booking, contract intelligence and more."
-      />
-      <link rel="canonical" href={`${SITE_URL}/projects`} />
-      <meta property="og:title" content="Projects — AI Automation & Agent Case Studies" />
-      <meta
-        property="og:description"
-        content="Real AI automation systems built end-to-end by Mohamed Ali."
-      />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content={`${SITE_URL}/projects`} />
-      <meta property="og:image" content={`${SITE_URL}/images/og-cover.jpg`} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:image" content={`${SITE_URL}/images/og-cover.jpg`} />
-    </Helmet>
-
     <GeometricBackground />
     <Navbar />
 

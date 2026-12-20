@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, X, Linkedin, Facebook, Download } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import logo from "@/assets/logo.webp";
 
 const navLinks = [

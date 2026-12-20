@@ -1,0 +1,3 @@
+{"functions": [
+  {"name": "auth-email-hook", "classification": "webhook receiver", "signal": "sign-in email hook called by the auth service, no call sites under src/", "outcome": "left"}
+]}

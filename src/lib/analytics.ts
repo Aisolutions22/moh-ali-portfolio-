@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
 declare global {
   interface Window {
@@ -15,6 +15,8 @@ const isProductionHost = () =>
   typeof window !== "undefined" && /(^|\.)aisolutions-n8n\.com$/i.test(window.location.hostname);
 
 let initialized = false;
+// Last path reported, so one visit to a page is never counted twice.
+let lastReportedPath: string | null = null;
 
 export const initAnalytics = () => {
   if (initialized || !MEASUREMENT_ID || !isProductionHost()) return;
@@ -36,9 +38,14 @@ export const initAnalytics = () => {
 export const usePageViews = () => {
   const location = useLocation();
   useEffect(() => {
+    // Browser-only: loads the tag on the first page view, then reports every navigation.
+    initAnalytics();
     if (!initialized || !window.gtag) return;
+    const path = location.pathname + location.search;
+    if (path === lastReportedPath) return;
+    lastReportedPath = path;
     window.gtag("event", "page_view", {
-      page_path: location.pathname + location.search,
+      page_path: path,
       page_location: window.location.href,
       page_title: document.title,
     });

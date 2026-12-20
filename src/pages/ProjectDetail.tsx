@@ -1,5 +1,4 @@
-import { Helmet } from "react-helmet-async";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "@/lib/router-compat";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -37,44 +36,6 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={project.shortDescription} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={project.title} />
-        <meta property="og:description" content={project.shortDescription} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={url} />
-        <meta property="og:image" content={ogImage} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={project.title} />
-        <meta name="twitter:description" content={project.shortDescription} />
-        <meta name="twitter:image" content={ogImage} />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "@id": `${url}#article`,
-            url,
-            mainEntityOfPage: url,
-            headline: project.title,
-            description: project.shortDescription,
-            image: ogImage,
-            author: { "@type": "Person", name: "Mohamed Ali", url: `${SITE_URL}/` },
-            publisher: {
-              "@type": "Organization",
-              "@id": `${SITE_URL}/#organization`,
-              name: "AI Solutions",
-              url: `${SITE_URL}/`,
-              logo: {
-                "@type": "ImageObject",
-                url: `${SITE_URL}/images/og-cover.jpg`,
-              },
-            },
-          })}
-        </script>
-      </Helmet>
-
       <GeometricBackground />
       <Navbar />
 
@@ -93,7 +54,7 @@ const ProjectDetail = () => {
             </span>
           </div>
 
-          <h1 className="mt-4 text-3xl md:text-4xl font-bold text-foreground leading-tight">
+          <h1 className="mt-4 text-3xl md:text-4xl font-bold text-foreground leading-tight md:leading-[2.5rem]">
             {project.title}
           </h1>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
@@ -133,7 +94,7 @@ const ProjectDetail = () => {
                 href="https://ai-marketing-solutions.lovable.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:scale-105 transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:scale-105 transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Try the Live Dashboard Demo <span aria-hidden="true">→</span>
               </a>
@@ -172,14 +133,14 @@ const ProjectDetail = () => {
             <button
               type="button"
               onClick={() => setContactType("demo")}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:scale-105 transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:scale-105 transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               Request a Demo
             </button>
             <button
               type="button"
               onClick={() => setContactType("meeting")}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border text-sm font-medium text-foreground hover:border-primary/40 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border text-sm font-medium text-foreground hover:border-primary/40 transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               Book a Meeting
             </button>

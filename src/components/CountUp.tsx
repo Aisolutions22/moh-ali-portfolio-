@@ -10,13 +10,17 @@ interface CountUpProps {
 
 /** Scroll-triggered count-up number. Respects prefers-reduced-motion. */
 const CountUp = ({ target, suffix = "", active, duration = 1400, className }: CountUpProps) => {
-  const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const [value, setValue] = useState(reduced ? target : 0);
+  // The server and the first client render show the final number; the count-up
+  // only runs in the browser once the stat scrolls into view.
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
-    if (!active || reduced) {
+    if (!active) {
+      setValue(target);
+      return;
+    }
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
       setValue(target);
       return;
     }
@@ -29,7 +33,7 @@ const CountUp = ({ target, suffix = "", active, duration = 1400, className }: Co
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, target, duration, reduced]);
+  }, [active, target, duration]);
 
   return (
     <span className={`font-mono tabular-nums ${className ?? ""}`}>

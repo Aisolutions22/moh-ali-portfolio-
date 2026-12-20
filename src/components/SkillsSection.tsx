@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import { Compass, Target, type LucideIcon } from "lucide-react";
 
@@ -64,7 +64,7 @@ const cardCapabilities: CardCapability[] = [
   },
 ];
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 const SkillsSection = () => (
   <section id="capabilities" className="py-24 px-6">

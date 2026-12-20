@@ -1,41 +1,43 @@
+# ترقية الموقع إلى TanStack Start (عرض الصفحات من السيرفر)
 
+## الهدف
+كل صفحة ترجع من السيرفر بمحتواها الكامل (النص الظاهر، العنوان، الوصف، canonical، Open Graph، JSON-LD) من غير ما البوت يحتاج يشغّل JavaScript، والموقع يفضل شكله وسلوكه زي النهارده بالظبط. بدون نشر: المراجعة في المعاينة والنشر منك.
 
-## Plan: Hero Section Visual Overhaul
+## اللي لقيته في الفحص (قراءة فقط)
+- 4 صفحات + صفحة "غير موجود": `/`، `/projects`، `/projects/:slug`، `/blog/what-is-n8n-ai-automation`.
+- مفيش مكتبة تمنع العرض من السيرفر، ومفيش كود بيقرا المتصفح وقت تحميل الملفات.
+- العدادات بتبدأ حالياً من 0، فلازم تتعدل عشان السيرفر يطلّع الأرقام النهائية.
+- الألوان والحركات المخصصة (التوهج، التدرجات، badge-pulse، cta-shimmer، shimmer) لازم تتنقل يدوياً لملف الستايل الجديد.
+- وظيفة إيميلات تسجيل الدخول (auth-email-hook) موجودة وهتفضل زي ما هي.
 
-### 1. Replace GeometricBackground with Animated Circles + Orange Glow
+## الخطوات
+1. بدء الترقية الرسمية من Lovable والتأكد إن الموقع بيتبني سليم قبل أي تغيير.
+2. تبديل هيكل المشروع بقوالب الترقية الرسمية، ثم إعادة تطبيق كل الألوان والخطوط والحركات المخصصة كما هي.
+3. تحويل الصفحات الأربعة لملفات صفحات بنفس الروابط حرفياً، وكل الـ slugs في `src/lib/projects.ts` بدون أي تغيير.
+4. نقل العناوين والوصف والـ canonical والـ Open Graph والـ JSON-LD من `index.html` ومن Helmet لكل صفحة لتتعرض من السيرفر، بنفس النص من غير إعادة صياغة.
+5. العدادات: السيرفر يطلّع الأرقام النهائية (32+، 10+، 8 Countries، 100%)، وحركة العدّ تشتغل بعد تحميل الصفحة في المتصفح فقط.
+6. أي رابط غير موجود (ومنه slug مشروع غير موجود) يرجّع حالة 404 حقيقية بنفس صفحة "غير موجود" الحالية.
+7. Google Analytics: يفضل شغال على الدومين الحقيقي بس، ويبعت page_view عند أول تحميل ومع كل تنقل.
+8. الحفاظ على التمرير لأول الصفحة عند التنقل والتمرير للأقسام.
+9. ملفات `public` (llms.txt، sitemap.xml، robots.txt، الـ CV، الصور) تفضل بنفس المسار والمحتوى.
+10. التحقق من كل معايير القبول الثمانية وكتابة النتيجة نجح/فشل لكل واحد، مع قائمة الملفات ورقم الـ commit.
 
-**File: `src/components/GeometricBackground.tsx`** — Complete rewrite.
+## اللي مش هيتلمس
+التصميم والنصوص والصور، الروابط، الدومين والـ www والـ DNS، قاعدة البيانات وصلاحياتها، ووظيفة الإيميلات.
 
-- Remove all hexagon/line SVG logic.
-- Add a fixed fullscreen container with a highly visible radial gradient background: `bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-orange-200/80 via-orange-50/40 to-white`.
-- Add 6+ `motion.div` circles with:
-  - Large sizes (`w-64 h-64`, `w-80 h-80`, `w-96 h-96`)
-  - Sharp borders: `border-[3px] border-orange-500/60 bg-transparent rounded-full`
-  - Framer Motion `animate` with significant x/y translation (±200px), scale oscillation, and rotation over 15-25s infinite loops
-  - Each circle at different starting positions (absolute, top/left percentages)
+## نقاط لازم تعرفها قبل الموافقة
+- الترقية الرسمية بتنقل نظام الستايل (Tailwind) لإصداره الأحدث كجزء إجباري منها. ده أكبر مصدر محتمل لفروق شكلية بسيطة (ظلال، حواف، حدود)، فهراجع كل الصفحات بالعين على الموبايل والديسكتوب وأصلّح أي فرق.
+- مكتبة التنقل القديمة (React Router) هتتشال، وبكده التنبيه الأمني المتوسط اللي كان فاضل عليها هيختفي.
+- ملف `wrangler.jsonc` القديم بتاع Cloudflare مش مستخدم؛ هسيبه زي ما هو إلا لو منع البناء.
+- شهادة "لا أخطاء hydration" هتتأكد بفتح كل صفحة في متصفح وقراءة الـ console.
+- لو حصل أي مشكلة، تقدر ترجّع رسالة الترقية من تاريخ المحادثة والموقع يرجع زي ما كان. الموقع المنشور مش هيتأثر لحد ما تنشر بنفسك.
 
-### 2. Redesign the "Available for new projects" Badge
-
-**File: `src/components/HeroSection.tsx`** — Modify the badge div (line 6-9).
-
-- Restyle to a futuristic look: gradient border, dark semi-transparent background (`bg-slate-900/80 text-white`), rounded-full with padding.
-- Add animated glowing aura via `box-shadow` with orange/blue pulse (CSS animation or inline style).
-- Add a CSS shimmer effect — a `@keyframes shimmer` in `index.css` that sweeps a white highlight across the badge using a pseudo-element or gradient overlay.
-
-### 3. Change "Systems" to Electric Blue
-
-**File: `src/components/HeroSection.tsx`** — Modify the h1 (line 11-12).
-
-- Change from: `We Build <span className="text-gradient">AI Automation Systems</span>`
-- Change to: `We Build <span className="text-gradient">AI Automation</span>{" "}<span className="text-[#0052FF]">Systems</span>`
-- This keeps "We Build" dark, "AI Automation" in the orange gradient, and "Systems" in electric blue.
-
-### 4. Add Shimmer Keyframes to CSS
-
-**File: `src/index.css`** — Add a `@keyframes shimmer` animation and a `.shimmer-badge` utility class that creates a moving highlight effect.
-
-### Files Modified
-- `src/components/GeometricBackground.tsx` (rewrite)
-- `src/components/HeroSection.tsx` (badge + headline)
-- `src/index.css` (shimmer animation)
-
+## تفاصيل تقنية
+- المسار: skill `migrate-to-tanstack` (start_migration → preflight build → scaffold → routes → head() → gates → `.lovable/project.json` → record_migration_complete).
+- ملفات الصفحات: `src/routes/__root.tsx`، `index.tsx`، `projects.index.tsx`، `projects.$slug.tsx`، `blog.what-is-n8n-ai-automation.tsx`؛ `notFoundComponent` على الجذر و`throw notFound()` في loader المشروع (يرجّع slug فقط، بيانات قابلة للتسلسل).
+- Helmet → `head()` لكل route؛ JSON-LD الـ @graph العام في `__root.tsx`، والخاص بكل صفحة في route بتاعها.
+- `CountUp`: الحالة الابتدائية = `target`، والحركة تبدأ داخل `useEffect` عند ظهور القسم؛ `matchMedia` يتقرا داخل الـ effect فقط.
+- `analytics.ts`: `initAnalytics()` داخل `useEffect` في الجذر، و`usePageViews` على `useLocation` بتاع TanStack Router.
+- TypeScript هيبقى strict؛ إصلاح أخطاء الأنواع (~37 موضع) بدون تغيير السلوك.
+- طبقات معالجة أخطاء SSR الخمسة تتشحن كاملة (`server.ts`، `start.ts`، `error-capture.ts`، `vite.config.ts`، `errorComponent`).
+- التحقق: `bun run build`، `curl` للـ HTML الخام للرئيسية و3 مشاريع، `curl -I` لرابط عشوائي (404)، Playwright للـ console ولطلبات GA، وفحص الأمان.

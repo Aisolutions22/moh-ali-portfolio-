@@ -127,7 +127,7 @@ const Projects = () => (
     </main>
 
     <footer className="py-8 text-center text-sm text-muted-foreground border-t border-border">
-      © 2026 AI Solutions. Engineered for Growth by Mohamed Ali. All Rights Reserved.
+      © 2026 AI Solutions Egypt. Engineered for Growth by Mohamed Ali. All Rights Reserved.
     </footer>
   </div>
 );

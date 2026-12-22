@@ -7,7 +7,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 
-const WHATSAPP_NUMBER = "201007292223";
+const WHATSAPP_NUMBER = "201038290203";
 
 export interface ProjectContactModalProps {
   type: "demo" | "meeting";

@@ -17,9 +17,9 @@ const WhatsAppIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const WHATSAPP_URL = "https://wa.me/201007292223";
+const WHATSAPP_URL = "https://wa.me/201038290203";
 const LINKEDIN_URL = "https://www.linkedin.com/in/moh-ali-ai-solutions/";
-const FACEBOOK_URL = "https://www.facebook.com/share/1Cd3zk5ZU7/";
+const FACEBOOK_URL = "https://www.facebook.com/aisolutionsegypt";
 const CV_URL = "/downloads/mohamed-ali-cv.pdf";
 const CV_FILENAME = "Mohamed Ali.pdf";
 

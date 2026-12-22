@@ -62,7 +62,7 @@ const SITE_GRAPH = {
       url: "https://aisolutions-n8n.com/",
       image: "https://aisolutions-n8n.com/images/og-cover.jpg",
       founder: { "@id": "https://aisolutions-n8n.com/#person" },
-      telephone: "+201007292223",
+      telephone: "+201038290203",
       areaServed: [
         "Egypt",
         "Saudi Arabia",
@@ -130,7 +130,7 @@ const SITE_GRAPH = {
           name: "How can I contact Mohamed Ali?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Via WhatsApp at +20 100 729 2223 or LinkedIn at linkedin.com/in/moh-ali-ai-solutions.",
+            text: "Via WhatsApp at +20 103 829 0203, email at moh.ali@aisolutions-egypt.com, or LinkedIn at linkedin.com/in/moh-ali-ai-solutions.",
           },
         },
       ],

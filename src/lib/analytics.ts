@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "@/lib/router-compat";
+import { useRouterState } from "@tanstack/react-router";
 
 declare global {
   interface Window {
@@ -35,23 +35,40 @@ export const initAnalytics = () => {
   window.gtag("config", MEASUREMENT_ID, { send_page_view: false });
 };
 
+// The page's own title, read from the matched routes' head() — the deepest route that
+// sets one wins. document.title is not used: on client-side navigation the router updates
+// it only after this hook runs, so it would still hold the previous page's title.
+const selectPageView = (s: {
+  status: string;
+  resolvedLocation?: { pathname: string; searchStr: string };
+  matches: Array<{ meta?: unknown }>;
+}) => {
+  let title: string | undefined;
+  for (const match of s.matches) {
+    for (const tag of (match.meta as Array<{ title?: unknown } | undefined>) ?? []) {
+      if (typeof tag?.title === "string") title = tag.title;
+    }
+  }
+  const loc = s.resolvedLocation;
+  return {
+    idle: s.status === "idle",
+    path: loc ? loc.pathname + loc.searchStr : null,
+    title,
+  };
+};
+
 export const usePageViews = () => {
-  const location = useLocation();
+  const { idle, path, title } = useRouterState({ select: selectPageView, structuralSharing: true });
   useEffect(() => {
-    // Browser-only: loads the tag on the first page view, then reports every navigation.
+    // Browser-only: loads the tag on the first page view, then reports every finished navigation.
     initAnalytics();
-    if (!initialized || !window.gtag) return;
-    const path = location.pathname + location.search;
+    if (!initialized || !window.gtag || !idle || !path) return;
     if (path === lastReportedPath) return;
     lastReportedPath = path;
-    // The router writes the new page's <title> after this effect runs, so wait one tick
-    // before reading it; otherwise a navigation is reported with the previous page's title.
-    window.setTimeout(() => {
-      window.gtag?.("event", "page_view", {
-        page_path: path,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
-    }, 0);
-  }, [location.pathname, location.search]);
+    window.gtag("event", "page_view", {
+      page_path: path,
+      page_location: window.location.href,
+      page_title: title ?? document.title,
+    });
+  }, [idle, path, title]);
 };

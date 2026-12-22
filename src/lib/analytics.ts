@@ -44,10 +44,14 @@ export const usePageViews = () => {
     const path = location.pathname + location.search;
     if (path === lastReportedPath) return;
     lastReportedPath = path;
-    window.gtag("event", "page_view", {
-      page_path: path,
-      page_location: window.location.href,
-      page_title: document.title,
-    });
+    // The router writes the new page's <title> after this effect runs, so wait one tick
+    // before reading it; otherwise a navigation is reported with the previous page's title.
+    window.setTimeout(() => {
+      window.gtag?.("event", "page_view", {
+        page_path: path,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }, 0);
   }, [location.pathname, location.search]);
 };

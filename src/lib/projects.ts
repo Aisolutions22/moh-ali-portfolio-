@@ -7,6 +7,8 @@ export interface Project {
   images: string[];
   videoUrl?: string;
   tags: string[];
+  links?: { label: string; url: string; primary?: boolean }[];
+  highlights?: { title: string; items: string[] };
   flagship?: boolean;
   featured?: boolean;
 }
@@ -35,6 +37,40 @@ export const projects: Project[] = [
     videoUrl: "",
     tags: ["AI", "n8n", "Shopify", "WooCommerce", "Marketing AI"],
     flagship: true,
+  },
+  {
+    slug: "clinical-rag-adhd-study-companion",
+    sector: "Healthcare · Responsible AI",
+    title: "Clinical RAG — ADHD Study Companion",
+    shortDescription:
+      "An evidence-grounded AI system for ADHD study support, built with my team at a 40-hour AI hackathon, with a live assistant that answers only from NIMH sources.",
+    fullDescription: [
+      "Generic chatbots answer health-adjacent questions confidently and without sources. For people with ADHD traits, who need structure more than more noise, that is the wrong tool. At the AI Hackathons (August 2026), powered by CREATIVA, ITIDA and TIEC in partnership with Orange Digital Center and INSTANT, I built, with my team, a Clinical RAG system that answers only from curated evidence and says so when the evidence is not there.",
+      "We built the working system in Antigravity: we loaded files from trusted sources, indexed them and built the RAG pipeline on top. The design combines semantic and keyword search (vector + BM25, fused with Reciprocal Rank Fusion), a domain guardrail that blocks out-of-scope questions before retrieval, and an output check that blocks claims the evidence does not support. The full architecture, PRD and evaluation plan are documented in an interactive explorer.",
+      "Two parts are live for anyone to try. The ADHD Study Assistant answers study and focus questions in Arabic or English from a fixed library of two U.S. National Institute of Mental Health (NIMH) publications, shows the passages it used, and refuses questions about medication or diagnosis. Self Tutor is a calm study companion with tasks, a focus timer, reminders and an ADHD support mode; it stores everything in the browser and collects no data.",
+    ],
+    images: [
+      "/images/projects/clinical-rag-adhd-study-companion.webp",
+      "/images/projects/clinical-rag-adhd-study-companion-app.webp",
+      "/images/projects/clinical-rag-adhd-study-companion-architecture.webp",
+    ],
+    tags: ["RAG", "Responsible AI", "Healthcare", "ADHD", "Hybrid Search", "pgvector", "Hackathon 2026"],
+    links: [
+      { label: "Try the ADHD Study Assistant", url: "https://adhd-study-flow-friend.lovable.app", primary: true },
+      { label: "Open Self Tutor", url: "https://self-tutor.lovable.app" },
+      { label: "See the architecture", url: "https://clinical-rag.lovable.app" },
+    ],
+    highlights: {
+      title: "Responsible AI by design",
+      items: [
+        "Every answer comes from the source library and shows the passages it used.",
+        "When nothing relevant is found, it says so instead of guessing.",
+        "Non-diagnostic by design: no diagnosis, no medication or treatment advice.",
+        "Read-only library: visitors ask questions but never upload files, so no personal or health data enters the system.",
+        "A daily limit of 20 questions per visitor keeps the live demo fair.",
+        "Evaluation metrics (Recall@K, MRR, groundedness) are defined; no measured value is claimed yet.",
+      ],
+    },
   },
   {
     slug: "lead-generation-engine",

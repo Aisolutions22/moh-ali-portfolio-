@@ -38,11 +38,11 @@ const stats: Stat[] = [
   },
   {
     label: "Markets Covered",
-    target: 8,
+    target: 7,
     suffix: "",
     unit: "Countries",
     icon: Globe2,
-    lead: "Live deployments across Egypt, Saudi Arabia, UAE, Kuwait, Jordan, Qatar, Turkey, and Germany",
+    lead: "Live deployments across Egypt, Saudi Arabia, UAE, Qatar, Palestine, Turkey, and Morocco",
     body: "— built to support both Arabic and English operations, with real understanding of how each market differs.",
   },
   {

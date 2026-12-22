@@ -67,10 +67,10 @@ const SITE_GRAPH = {
         "Egypt",
         "Saudi Arabia",
         "United Arab Emirates",
-        "Kuwait",
         "Qatar",
-        "Jordan",
-        "Middle East",
+        "Palestine",
+        "Turkey",
+        "Morocco",
       ],
       description:
         "AI automation agency building n8n workflows, AI sales agents, WhatsApp/Instagram chatbots and GTM systems for businesses in Egypt and the Gulf.",
@@ -122,7 +122,7 @@ const SITE_GRAPH = {
           name: "Which countries does AI Solutions serve?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Egypt, Saudi Arabia, UAE, Kuwait, Qatar, Jordan and the wider Arab world.",
+            text: "Egypt, Saudi Arabia, the UAE, Qatar, Palestine, Turkey and Morocco.",
           },
         },
         {

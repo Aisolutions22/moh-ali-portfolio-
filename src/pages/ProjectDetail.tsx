@@ -1,6 +1,6 @@
 import { Link, useParams } from "@/lib/router-compat";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GeometricBackground from "@/components/GeometricBackground";
 import ProjectContactModal from "@/components/ProjectContactModal";
@@ -72,40 +72,11 @@ const ProjectDetail = () => {
             ))}
           </div>
 
-          {project.links && (
-            <>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                {project.links.map((link) => (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-sm font-medium transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:w-auto ${
-                      link.primary
-                        ? "bg-primary text-primary-foreground hover:scale-105 transition-transform motion-reduce:transform-none motion-reduce:transition-none"
-                        : "border border-border text-foreground hover:border-primary/40"
-                    }`}
-                  >
-                    {link.label}
-                    <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-              {project.sector.startsWith("Healthcare") && (
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Educational information about study and focus. Not medical advice.
-                </p>
-              )}
-            </>
-          )}
-
           <img
             src={project.images[0]}
             alt={`${project.title} main visual`}
             width={1600}
             height={900}
-            fetchPriority={project.slug === "clinical-rag-adhd-study-companion" ? "high" : undefined}
             className="mt-10 w-full h-auto rounded-2xl border border-border/60"
           />
 
@@ -116,29 +87,6 @@ const ProjectDetail = () => {
               </p>
             ))}
           </div>
-
-          {project.highlights && (
-            <section className="mt-10 rounded-2xl glass-card border border-primary/30 p-6 sm:p-8">
-              <h2 className="text-xl font-semibold text-foreground">{project.highlights.title}</h2>
-              <ul className="mt-5 space-y-3">
-                {project.highlights.items.map((item) => (
-                  <li
-                    key={item}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm leading-relaxed text-muted-foreground"
-                  >
-                    <Check size={16} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {project.slug === "clinical-rag-adhd-study-companion" && (
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Certificate of Attendance &amp; Performance · AI Hackathons, Aug 16–20, 2026 · 40 hours · score 88.5
-            </p>
-          )}
 
           {project.slug === "ai-marketing-ecommerce-automation" && (
             <div className="mt-10">

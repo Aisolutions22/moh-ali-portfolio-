@@ -22,7 +22,7 @@ const FONTS_URL =
 
 const SITE_TITLE = "Mohamed Ali | AI Automation & GTM Specialist — Egypt & GCC";
 const SOCIAL_DESCRIPTION =
-  "Mohamed Ali, Founder of AI Solutions. 32+ automation & AI systems delivered across 10 industries in Egypt, the Gulf, and the Arab world — from lead-gen engines to full AI sales agents.";
+  "Mohamed Ali, Founder of AI Solutions Egypt. 32+ automation & AI systems delivered across 10 industries in Egypt, the Gulf, and the Arab world — from lead-gen engines to full AI sales agents.";
 
 const NOT_FOUND_TITLE = "Page Not Found (404) | Mohamed Ali";
 const NOT_FOUND_DESCRIPTION =
@@ -34,8 +34,8 @@ const SITE_GRAPH = {
     {
       "@type": "Person",
       "@id": "https://aisolutions-n8n.com/#person",
-      name: "Mohamed Ali",
-      alternateName: "محمد علي",
+      name: "Mohamed Ali Hafez",
+      alternateName: ["Mohamed Ali", "محمد علي حافظ"],
       url: "https://aisolutions-n8n.com/",
       jobTitle: "GTM Strategist & AI Systems Architect",
       worksFor: { "@id": "https://aisolutions-n8n.com/#organization" },
@@ -58,8 +58,13 @@ const SITE_GRAPH = {
     {
       "@type": "ProfessionalService",
       "@id": "https://aisolutions-n8n.com/#organization",
-      name: "AI Solutions",
-      url: "https://aisolutions-n8n.com/",
+      name: "AI Solutions Egypt",
+      email: "moh.ali@aisolutions-egypt.com",
+      sameAs: [
+        "https://www.facebook.com/aisolutionsegypt",
+        "https://www.youtube.com/@AIAutomationLab-n8n",
+        "https://www.linkedin.com/company/ai-solutions-for-n8n-smart-agents",
+      ],
       image: "https://aisolutions-n8n.com/images/og-cover.jpg",
       founder: { "@id": "https://aisolutions-n8n.com/#person" },
       telephone: "+201038290203",
@@ -103,15 +108,15 @@ const SITE_GRAPH = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "Who is Mohamed Ali of AI Solutions?",
+          name: "Who is Mohamed Ali Hafez of AI Solutions Egypt?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Mohamed Ali is the founder of AI Solutions, a GTM strategist and AI systems architect in Egypt with 13+ years of commercial leadership, who has delivered 32+ AI automation systems across 10 industries in Egypt and the Gulf.",
+            text: "Mohamed Ali Hafez (محمد علي حافظ) is the founder of AI Solutions Egypt, a GTM strategist and AI systems architect in Egypt with 13+ years of commercial leadership, who has delivered 32+ AI automation systems across 10 industries in Egypt and the Gulf.",
           },
         },
         {
           "@type": "Question",
-          name: "What does AI Solutions build?",
+          name: "What does AI Solutions Egypt build?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "n8n automation workflows, AI sales agents on WhatsApp, Instagram and Messenger, lead generation engines, clinic booking systems, contract risk analysis and e-commerce order automation.",
@@ -119,7 +124,7 @@ const SITE_GRAPH = {
         },
         {
           "@type": "Question",
-          name: "Which countries does AI Solutions serve?",
+          name: "Which countries does AI Solutions Egypt serve?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "Egypt, Saudi Arabia, the UAE, Qatar, Palestine, Turkey and Morocco.",
@@ -193,9 +198,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "description",
           content:
-            "Mohamed Ali, Founder of AI Solutions. 32+ AI automation systems delivered across 10 industries in Egypt, the Gulf, and the Arab world.",
+            "Mohamed Ali, Founder of AI Solutions Egypt. 32+ AI automation systems delivered across 10 industries in Egypt, the Gulf, and the Arab world.",
         },
-        { name: "author", content: "Mohamed Ali" },
+        { name: "author", content: "Mohamed Ali Hafez" },
         {
           name: "google-site-verification",
           content: "GtVlqcLimVXZP7ceeB_X7nzcg7jF0ZLEIGhX7ZDXWAc",

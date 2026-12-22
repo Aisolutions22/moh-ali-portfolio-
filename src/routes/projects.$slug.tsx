@@ -48,12 +48,11 @@ export const Route = createFileRoute("/projects/$slug")({
             headline: project.title,
             description: project.shortDescription,
             image: ogImage,
-            author: { "@type": "Person", name: "Mohamed Ali", url: `${SITE_URL}/` },
+            author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Mohamed Ali Hafez", url: `${SITE_URL}/` },
             publisher: {
               "@type": "Organization",
               "@id": `${SITE_URL}/#organization`,
-              name: "AI Solutions",
-              url: `${SITE_URL}/`,
+              name: "AI Solutions Egypt",
               logo: {
                 "@type": "ImageObject",
                 url: `${SITE_URL}/images/og-cover.jpg`,

@@ -29,7 +29,7 @@ export const Route = createFileRoute("/blog/what-is-n8n-ai-automation")({
           "@type": "Article",
           headline: "What Is n8n for AI Automation?",
           description: DESCRIPTION,
-          author: { "@type": "Person", name: "Mohamed Ali" },
+          author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Mohamed Ali Hafez", url: `${SITE_URL}/` },
           mainEntityOfPage: `${SITE_URL}${PATH}`,
           image: `${SITE_URL}/images/og-cover.jpg`,
         }),

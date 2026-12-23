@@ -111,7 +111,7 @@ const SITE_GRAPH = {
           name: "Who is Mohamed Ali Hafez of AI Solutions Egypt?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Mohamed Ali Hafez (محمد علي حافظ) is the founder of AI Solutions Egypt, a GTM strategist and AI systems architect in Egypt with 13+ years of commercial leadership, who has delivered 32+ AI automation systems across 10 industries in Egypt and the Gulf.",
+            text: "Mohamed Ali Hafez is the founder of AI Solutions Egypt, a GTM strategist and AI systems architect in Egypt with 13+ years of commercial leadership, who has delivered 32+ AI automation systems across 10 industries in Egypt and the Gulf.",
           },
         },
         {

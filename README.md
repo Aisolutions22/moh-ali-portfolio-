@@ -4,7 +4,7 @@ Personal portfolio site for **Mohamed Ali (Abo Malek)**, Founder of AI Solutions
 
 **Live site:** [aisolutions-n8n.com](https://aisolutions-n8n.com)
 
-> This is the personal/founder-voice property, intentionally separate from the AI Solutions company site (`aisolutions22.cloud`). Keeping the two voices distinct is a deliberate brand decision — see [Architecture Decisions](#architecture-decisions).
+> This is the personal/founder-voice property, intentionally separate from the AI Solutions Egypt company site ([aisolutions-egypt.com](https://aisolutions-egypt.com)). Keeping the two voices distinct is a deliberate brand decision — see [Architecture Decisions](#architecture-decisions).
 
 ---
 
@@ -23,7 +23,7 @@ Personal portfolio site for **Mohamed Ali (Abo Malek)**, Founder of AI Solutions
 
 ## Hosting & Deployment
 
-This project is **not** hosted on Lovable's own domain infrastructure (the workspace is on the Lite/Free plan, which does not support custom domains). Instead:
+Built in Lovable, synced to GitHub and served from Cloudflare Workers on a custom domain:
 
 ```
 Lovable (build/edit) → GitHub (this repo) → Cloudflare Workers (Git integration) → aisolutions-n8n.com
@@ -109,10 +109,14 @@ This project prioritizes lightweight interaction over decorative motion:
 
 ## Architecture Decisions
 
-- **Personal vs. company voice:** deliberately separated from `aisolutions22.cloud` to keep both brands clear and undiluted.
+- **Personal vs. company voice:** deliberately separated from the company site (`aisolutions-egypt.com`) to keep both brands clear and undiluted.
 - **No external links to company site:** all project/case-study content is self-hosted within this domain rather than linking out to `ai-solutions-22.lovable.app`, to preserve visitor trust and SEO authority.
 - **Prompts for AI-assisted edits (Lovable) are written in English**, since site content is English-first and Arabic-language prompts have previously caused Arabic text to leak into English sections.
 
 ## Contact
 
-Founder: Mohamed Ali (Abo Malek) — AI Solutions
+Founder: Mohamed Ali Hafez (Abo Malek), AI Solutions Egypt
+
+- Website: [aisolutions-n8n.com](https://aisolutions-n8n.com)
+- Company: [aisolutions-egypt.com](https://aisolutions-egypt.com)
+- LinkedIn: [moh-ali-ai-solutions](https://www.linkedin.com/in/moh-ali-ai-solutions)

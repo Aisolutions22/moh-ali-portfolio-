@@ -203,6 +203,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           crossOrigin: "anonymous",
           fetchPriority: "high",
         },
+        { rel: "icon", type: "image/png", href: "/favicon.png" },
         { rel: "stylesheet", href: appCss },
         { rel: "alternate", type: "text/plain", title: "LLMs", href: "/llms.txt" },
       ],

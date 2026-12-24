@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X, Linkedin, Facebook, Download } from "lucide-react";
 import { Link } from "@/lib/router-compat";
-import logo from "@/assets/logo.webp";
+import iconAsset from "@/assets/icon-color.png.asset.json";
 
 const navLinks = [
   { label: "Home", href: "/#hero" },
@@ -31,8 +31,8 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-2.5 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src={logo} alt="AI Solutions Logo" width={52} height={48} className="h-11 w-auto" />
-          <span className="text-lg font-bold tracking-tight text-foreground">AI Solutions</span>
+          <img src={iconAsset.url} alt="Mohamed Ali logo" width={44} height={44} className="h-9 w-auto md:h-11" />
+          <span className="text-lg font-bold tracking-tight text-foreground">Mohamed Ali</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">

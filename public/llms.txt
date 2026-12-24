@@ -18,6 +18,7 @@ custom web apps built with Lovable (Vibe Coding).
 ## Pages
 
 - [Home](https://aisolutions-n8n.com/): Overview, capabilities, process, contact.
+- [n8n Automation Expert in Egypt](https://aisolutions-n8n.com/n8n-expert-egypt): What he builds with n8n, real projects, how a project starts, FAQ.
 - [What is n8n AI automation](https://aisolutions-n8n.com/blog/what-is-n8n-ai-automation): Guide article.
 - [CV (PDF)](https://aisolutions-n8n.com/downloads/mohamed-ali-cv.pdf): Full résumé.
 
@@ -26,6 +27,7 @@ custom web apps built with Lovable (Vibe Coding).
 محمد علي حافظ خبير في تطوير الأعمال والأتمتة بالذكاء الاصطناعي في القاهرة، ومؤسس AI Solutions Egypt. لديه أكثر من 13 عاماً في مبيعات وتوزيع الأدوية وخبرة عملية على SAP، ويبني أنظمة أتمتة باستخدام n8n وLovable لمشاريع التحول الرقمي في مصر والخليج.
 
 - [الرئيسية بالعربية](https://aisolutions-n8n.com/ar): الخدمات، والخلفية التجارية، والمشاريع، والأسئلة الشائعة.
+- [خبير أتمتة n8n في مصر](https://aisolutions-n8n.com/ar/n8n-expert-egypt): ماذا يبني بـ n8n، ومشاريع حقيقية، وكيف يبدأ المشروع.
 
 ## Projects
 

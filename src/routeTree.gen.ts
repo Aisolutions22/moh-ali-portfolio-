@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as N8nExpertEgyptRouteImport } from './routes/n8n-expert-egypt'
 import { Route as ArIndexRouteImport } from './routes/ar.index'
+import { Route as ArN8nExpertEgyptRouteImport } from './routes/ar.n8n-expert-egypt'
 import { Route as BlogWhatIsN8nAiAutomationRouteImport } from './routes/blog.what-is-n8n-ai-automation'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
@@ -20,9 +22,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const N8nExpertEgyptRoute = N8nExpertEgyptRouteImport.update({
+  id: '/n8n-expert-egypt',
+  path: '/n8n-expert-egypt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArIndexRoute = ArIndexRouteImport.update({
   id: '/ar/',
   path: '/ar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArN8nExpertEgyptRoute = ArN8nExpertEgyptRouteImport.update({
+  id: '/ar/n8n-expert-egypt',
+  path: '/ar/n8n-expert-egypt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogWhatIsN8nAiAutomationRoute =
@@ -44,6 +56,8 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
+  '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/ar/': typeof ArIndexRoute
@@ -51,6 +65,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
+  '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/ar': typeof ArIndexRoute
@@ -59,6 +75,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
+  '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/ar/': typeof ArIndexRoute
@@ -68,6 +86,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/n8n-expert-egypt'
+    | '/ar/n8n-expert-egypt'
     | '/blog/what-is-n8n-ai-automation'
     | '/projects/$slug'
     | '/ar/'
@@ -75,6 +95,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/n8n-expert-egypt'
+    | '/ar/n8n-expert-egypt'
     | '/blog/what-is-n8n-ai-automation'
     | '/projects/$slug'
     | '/ar'
@@ -82,6 +104,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/n8n-expert-egypt'
+    | '/ar/n8n-expert-egypt'
     | '/blog/what-is-n8n-ai-automation'
     | '/projects/$slug'
     | '/ar/'
@@ -90,6 +114,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  N8nExpertEgyptRoute: typeof N8nExpertEgyptRoute
+  ArN8nExpertEgyptRoute: typeof ArN8nExpertEgyptRoute
   BlogWhatIsN8nAiAutomationRoute: typeof BlogWhatIsN8nAiAutomationRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ArIndexRoute: typeof ArIndexRoute
@@ -105,11 +131,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/n8n-expert-egypt': {
+      id: '/n8n-expert-egypt'
+      path: '/n8n-expert-egypt'
+      fullPath: '/n8n-expert-egypt'
+      preLoaderRoute: typeof N8nExpertEgyptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ar/': {
       id: '/ar/'
       path: '/ar'
       fullPath: '/ar/'
       preLoaderRoute: typeof ArIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/n8n-expert-egypt': {
+      id: '/ar/n8n-expert-egypt'
+      path: '/ar/n8n-expert-egypt'
+      fullPath: '/ar/n8n-expert-egypt'
+      preLoaderRoute: typeof ArN8nExpertEgyptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/what-is-n8n-ai-automation': {
@@ -138,6 +178,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  N8nExpertEgyptRoute: N8nExpertEgyptRoute,
+  ArN8nExpertEgyptRoute: ArN8nExpertEgyptRoute,
   BlogWhatIsN8nAiAutomationRoute: BlogWhatIsN8nAiAutomationRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ArIndexRoute: ArIndexRoute,

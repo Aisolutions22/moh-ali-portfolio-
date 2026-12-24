@@ -94,7 +94,7 @@ const ProjectContactModal = ({
         <DialogHeader className="text-left space-y-2">
           <DialogTitle className="font-almarai text-lg font-bold">{heading}</DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
-            We'll get back to you within 6 hours.
+            We'll get back to you within 2 hours.
           </DialogDescription>
         </DialogHeader>
 

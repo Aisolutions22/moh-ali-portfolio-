@@ -61,8 +61,9 @@ describe("delegated contact measurement", () => {
     view.unmount();
     const link = document.createElement("a");
     link.href = "https://wa.me/201038290203";
+    link.addEventListener("click", (event) => event.preventDefault());
     document.body.appendChild(link);
-    link.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     link.remove();
     expect(window.gtag).not.toHaveBeenCalled();
   });

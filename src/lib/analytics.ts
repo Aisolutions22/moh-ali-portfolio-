@@ -52,6 +52,15 @@ export const handleContactClick = (event: MouseEvent) => {
     else if (url.protocol === "mailto:") eventName = "email_click";
     else if (url.hostname === "linkedin.com" || url.hostname.endsWith(".linkedin.com") || url.hostname === "lnkd.in") eventName = "linkedin_click";
     else if (url.origin === window.location.origin && url.pathname === "/downloads/mohamed-ali-cv.pdf") eventName = "cv_download";
+    else if (control.getAttribute("data-analytics-event") === "outbound_click" &&
+      (url.protocol === "https:" || url.protocol === "http:") && url.origin !== window.location.origin) {
+      window.gtag("event", "outbound_click", {
+        page_path: window.location.pathname,
+        link_url: `${url.origin}${url.pathname}`,
+        project_title: control.getAttribute("data-analytics-project") ?? "",
+      });
+      return;
+    }
   } else if (control.getAttribute("data-analytics-event") === "whatsapp_click") {
     eventName = "whatsapp_click";
   }

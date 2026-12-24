@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GeometricBackground from "@/components/GeometricBackground";
 import { projects } from "@/lib/projects";
+import VibeCodingSection from "@/components/VibeCodingSection";
 
 const Projects = () => (
   <div className="min-h-screen">
@@ -10,6 +11,7 @@ const Projects = () => (
     <Navbar />
 
     <main className="pt-28 pb-24 px-6">
+      <VibeCodingSection onProjectsPage />
       <div className="max-w-6xl mx-auto">
         <div className="glass-card border border-border/60 rounded-2xl p-8 md:p-10 mb-12">
           <span className="inline-block text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 mb-4">

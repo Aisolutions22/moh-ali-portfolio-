@@ -13,12 +13,6 @@ export interface Project {
   featured?: boolean;
 }
 
-const N8N_IMG = "/images/capabilities/n8n-architecture.webp";
-const LOVABLE_IMG = "/images/capabilities/vibe-coding-lovable.webp";
-const DASH_1 = "/images/vibe-coding/dashboard-1.webp";
-const DASH_2 = "/images/vibe-coding/dashboard-2.webp";
-const DASH_3 = "/images/vibe-coding/dashboard-3.webp";
-
 // NOTE: "AI-Driven Marketing & E-commerce Automation System" must always remain
 // the first item here and keep flagship: true. Never remove it.
 export const projects: Project[] = [
@@ -97,7 +91,7 @@ export const projects: Project[] = [
       "Product data, pricing, and stock live in Supabase, so the agent never quotes an unavailable item. Qualified conversations are handed to a human with the full transcript and a summary attached.",
       "Response time dropped from hours to seconds, and the store keeps converting overnight and on weekends without staffing changes.",
     ],
-    images: [DASH_2, "/images/projects/ai-sales-agent-instagram-messenger-workflow.webp"],
+    images: ["/images/projects/ai-sales-agent-instagram-messenger-workflow.webp"],
     tags: ["n8n", "OpenAI", "OpenRouter", "Supabase", "Messenger", "Instagram"],
   },
   {
@@ -145,7 +139,7 @@ export const projects: Project[] = [
       "Automated reminders cut no-shows, and post-treatment follow-up messages go out on a schedule tied to the procedure type — recall visits, hygiene appointments, and check-ins all handled without staff involvement.",
       "The front desk stopped spending its day on the phone and started spending it with patients in the room.",
     ],
-    images: ["/images/projects/dental-clinic-automation.webp", DASH_2],
+    images: ["/images/projects/dental-clinic-automation.webp"],
     tags: ["n8n", "Supabase", "WhatsApp Business API"],
   },
   {

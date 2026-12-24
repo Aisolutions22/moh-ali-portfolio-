@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Projects from "@/pages/Projects";
 import { SITE_URL } from "@/lib/projects";
+import { lovableShowcaseSchema } from "@/lib/lovable-projects";
 
 export const Route = createFileRoute("/projects/")({
   head: () => ({
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/projects/")({
       { name: "twitter:image", content: `${SITE_URL}/images/og-cover.jpg` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/projects` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(lovableShowcaseSchema("/projects")) }],
   }),
   component: Projects,
 });

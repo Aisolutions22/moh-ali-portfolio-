@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Home", href: "/#hero" },
   { label: "Capabilities", href: "/#capabilities" },
   { label: "Projects", href: "/projects" },
+  { label: "Lovable", href: "/#vibe-coding-projects" },
 ];
 
 

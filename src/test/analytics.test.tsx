@@ -15,6 +15,82 @@ afterEach(() => {
 });
 
 describe("delegated contact measurement", () => {
+  it.each(["screenshot", "Visit live site"])(
+    "reports showcase %s clicks once without query parameters",
+    (text) => {
+      window.gtag = vi.fn();
+      const view = render(
+        <>
+          <Tracking />
+          <a
+            href="https://wirgan.lovable.app/?private=value#details"
+            data-analytics-event="outbound_click"
+            data-analytics-project="Wirgan Voyage"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+          >
+            <span>{text}</span>
+          </a>
+        </>,
+      );
+      fireEvent.click(view.getByText(text));
+      expect(window.gtag).toHaveBeenCalledExactlyOnceWith(
+        "event",
+        "outbound_click",
+        {
+          page_path: window.location.pathname,
+          link_url: "https://wirgan.lovable.app/",
+          project_title: "Wirgan Voyage",
+        },
+      );
+    },
+  );
+
+  it.each([
+    "/projects/clinical-rag-adhd-study-companion",
+    "mailto:example@example.com",
+    "javascript:void(0)",
+  ])("does not send an outbound event for %s", (href) => {
+    window.gtag = vi.fn();
+    const view = render(
+      <>
+        <Tracking />
+        <a
+          href={href}
+          data-analytics-event="outbound_click"
+          onClick={(e) => e.preventDefault()}
+        >
+          Project
+        </a>
+      </>,
+    );
+    fireEvent.click(view.getByText("Project"));
+    expect(window.gtag).not.toHaveBeenCalledWith(
+      "event",
+      "outbound_click",
+      expect.anything(),
+    );
+  });
+
+  it("ignores showcase clicks when gtag is not loaded", () => {
+    const view = render(
+      <>
+        <Tracking />
+        <a
+          href="https://wirgan.lovable.app"
+          data-analytics-event="outbound_click"
+          onClick={(e) => e.preventDefault()}
+        >
+          Project
+        </a>
+      </>,
+    );
+    expect(() => fireEvent.click(view.getByText("Project"))).not.toThrow();
+    expect(window.dataLayer).toBeUndefined();
+  });
+
   it.each([
     ["https://wa.me/201038290203", "whatsapp_click"],
     ["mailto:moh.ali@aisolutions-egypt.com", "email_click"],

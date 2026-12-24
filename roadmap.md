@@ -1,9 +1,7 @@
 # Current tasks
 
-- [x] Update homepage search metadata, Cairo positioning, and Person structured data.
-- [x] Share FAQ content between visible homepage answers and homepage structured data.
-- [x] Add three existing case-study cards and correct the clinic project title.
-- [x] Add Talks & Events and a site-wide WhatsApp button without redesigning.
-- [x] Replace the private-name-blurred screenshot byte for byte.
-- [x] Add delegated contact and CV click measurement.
-- [x] Run tests and production build; verify server HTML and desktop/mobile behavior.
+- [x] Replace dashboard mockups with the eight real-project cards and unchanged screenshots.
+- [x] Share the showcase on /projects and add the Lovable navigation link.
+- [x] Add shared ItemList structured data and delegated outbound click measurement.
+- [x] Remove mockup references, files and unused image constants.
+- [x] Run build and tests; verify desktop, tablet, mobile, server HTML, reduced motion and outbound clicks.

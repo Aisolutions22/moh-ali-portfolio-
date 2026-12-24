@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
 import { SITE_URL } from "@/lib/projects";
-import { SITE_TITLE, SITE_DESCRIPTION, homeFaqSchema } from "@/lib/site-content";
+import { SITE_TITLE, SITE_DESCRIPTION, homeAlternates, homeFaqSchema } from "@/lib/site-content";
 import { lovableShowcaseSchema } from "@/lib/lovable-projects";
 
 export const Route = createFileRoute("/")({
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: `${SITE_URL}/` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }, ...homeAlternates],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(lovableShowcaseSchema("/")) },
       { type: "application/ld+json", children: JSON.stringify(homeFaqSchema) },

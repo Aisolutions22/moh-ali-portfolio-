@@ -165,6 +165,15 @@
     min-height: 100vh;
   }
 
+  /* Arabic pages: the same two typefaces as the company site. */
+  html[lang="ar"] body {
+    font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+  }
+
+  html[lang="ar"] :is(h1, h2, h3) {
+    font-family: 'Almarai', 'IBM Plex Sans Arabic', sans-serif;
+  }
+
   /* Buttons kept the pointer cursor in the previous setup. */
   button:not(:disabled),
   [role="button"]:not(:disabled) {

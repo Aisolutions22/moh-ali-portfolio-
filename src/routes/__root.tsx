@@ -6,6 +6,7 @@ import {
   Scripts,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -14,6 +15,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 import { usePageViews, useContactClickTracking } from "@/lib/analytics";
 import { COMPANY_REF, FOUNDER_BIO, FOUNDER_TITLE, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site-content";
+import { AR_FOUNDER_BIO, AR_FOUNDER_TITLE } from "@/lib/arabic-content";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import NotFound from "@/pages/NotFound";
@@ -54,6 +56,20 @@ const SITE_GRAPH = {
       address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
     },
   ],
+};
+
+// Arabic pages live under /ar. They describe the same person (same @id) in Arabic.
+const isArabicRoute = (matches: Array<{ routeId: string }>) => matches.some((m) => m.routeId.startsWith("/ar/"));
+
+const SITE_GRAPH_AR = {
+  ...SITE_GRAPH,
+  "@graph": SITE_GRAPH["@graph"].map((person) => ({
+    ...person,
+    name: "محمد علي حافظ",
+    alternateName: ["محمد علي", "Mohamed Ali Hafez", "Mohamed Ali"],
+    jobTitle: AR_FOUNDER_TITLE,
+    description: `محمد علي حافظ ${AR_FOUNDER_BIO}`,
+  })),
 };
 
 // Loads the web fonts after first paint, exactly as the previous index.html did.
@@ -157,7 +173,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       scripts: [
         { children: FONT_LOADER },
-        { type: "application/ld+json", children: JSON.stringify(SITE_GRAPH) },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(isArabicRoute(matches as Array<{ routeId: string }>) ? SITE_GRAPH_AR : SITE_GRAPH),
+        },
       ],
     };
   },
@@ -168,8 +187,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const arabic = useRouterState({ select: (s) => isArabicRoute(s.matches) });
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={arabic ? "ar" : "en"} dir={arabic ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <HeadContent />
         <noscript>
@@ -194,6 +214,7 @@ const RouteEffects = () => {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const arabic = useRouterState({ select: (s) => isArabicRoute(s.matches) });
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -202,7 +223,7 @@ function RootComponent() {
         <Sonner />
         <RouteEffects />
         <Outlet />
-        <FloatingWhatsApp />
+        <FloatingWhatsApp {...(arabic ? { label: "راسل محمد علي على واتساب" } : {})} />
       </TooltipProvider>
     </QueryClientProvider>
   );

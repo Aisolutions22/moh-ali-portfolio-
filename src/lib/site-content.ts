@@ -47,3 +47,10 @@ export const homeFaqSchema = {
     acceptedAnswer: { "@type": "Answer", text: answer },
   })),
 };
+
+// The English and Arabic home pages point to each other, so Google shows each reader the right one.
+export const homeAlternates = [
+  { rel: "alternate", hrefLang: "en", href: "https://aisolutions-n8n.com/" },
+  { rel: "alternate", hrefLang: "ar", href: "https://aisolutions-n8n.com/ar" },
+  { rel: "alternate", hrefLang: "x-default", href: "https://aisolutions-n8n.com/" },
+];

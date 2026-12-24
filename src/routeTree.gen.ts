@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArIndexRouteImport } from './routes/ar.index'
 import { Route as BlogWhatIsN8nAiAutomationRouteImport } from './routes/blog.what-is-n8n-ai-automation'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
@@ -17,6 +18,11 @@ import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArIndexRoute = ArIndexRouteImport.update({
+  id: '/ar/',
+  path: '/ar/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogWhatIsN8nAiAutomationRoute =
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/ar/': typeof ArIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/ar': typeof ArIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
@@ -53,19 +61,30 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/ar/': typeof ArIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/blog/what-is-n8n-ai-automation' | '/projects/$slug' | '/projects/'
+    | '/'
+    | '/blog/what-is-n8n-ai-automation'
+    | '/projects/$slug'
+    | '/ar/'
+    | '/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blog/what-is-n8n-ai-automation' | '/projects/$slug' | '/projects'
+  to:
+    | '/'
+    | '/blog/what-is-n8n-ai-automation'
+    | '/projects/$slug'
+    | '/ar'
+    | '/projects'
   id:
     | '__root__'
     | '/'
     | '/blog/what-is-n8n-ai-automation'
     | '/projects/$slug'
+    | '/ar/'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
@@ -73,6 +92,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogWhatIsN8nAiAutomationRoute: typeof BlogWhatIsN8nAiAutomationRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
+  ArIndexRoute: typeof ArIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
@@ -83,6 +103,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/': {
+      id: '/ar/'
+      path: '/ar'
+      fullPath: '/ar/'
+      preLoaderRoute: typeof ArIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/what-is-n8n-ai-automation': {
@@ -113,6 +140,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogWhatIsN8nAiAutomationRoute: BlogWhatIsN8nAiAutomationRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
+  ArIndexRoute: ArIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport

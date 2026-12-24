@@ -53,6 +53,10 @@ export const projects: Project[] = [
       { label: "Try the ADHD Study Assistant", url: "https://adhd-study-flow-friend.lovable.app", primary: true },
       { label: "Open Self Tutor", url: "https://self-tutor.lovable.app" },
       { label: "See the architecture", url: "https://clinical-rag.lovable.app" },
+      {
+        label: "Read the story on LinkedIn",
+        url: "https://www.linkedin.com/posts/moh-ali-ai-solutions_clinicalrag-ai-adhd-activity-7495720123669057536-CXCQ",
+      },
     ],
     highlights: {
       title: "Responsible AI by design",

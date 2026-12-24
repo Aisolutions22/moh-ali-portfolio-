@@ -70,7 +70,7 @@ const Navbar = ({ locale = "en", switchHref }: { locale?: "en" | "ar"; switchHre
           <span className="text-lg font-bold tracking-tight text-foreground">{t.brand}</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {t.links.map((l) => (
             <Link
               key={l.href}
@@ -134,7 +134,7 @@ const Navbar = ({ locale = "en", switchHref }: { locale?: "en" | "ar"; switchHre
           </Link>
         </div>
 
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-4 lg:hidden">
           <Link
             to={languageHref}
             lang={t.switchLang}
@@ -150,7 +150,7 @@ const Navbar = ({ locale = "en", switchHref }: { locale?: "en" | "ar"; switchHre
       </div>
 
       {open && (
-        <div className="md:hidden glass-card border-t border-border/50 px-6 py-4 space-y-3">
+        <div className="lg:hidden bg-background border-t border-border/50 px-6 py-4 space-y-3 shadow-lg">
           {t.links.map((l) => (
             <Link
               key={l.href}

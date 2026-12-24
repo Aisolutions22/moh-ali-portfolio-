@@ -84,7 +84,7 @@ const ProjectDetail = () => {
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-sm font-medium transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:w-auto ${
                       link.primary
                         ? "bg-primary text-primary-foreground hover:scale-105 transition-transform motion-reduce:transform-none motion-reduce:transition-none"
-                        : "border border-border text-foreground hover:border-primary/40"
+                        : "border border-primary bg-background text-primary hover:bg-primary hover:text-primary-foreground"
                     }`}
                   >
                     {link.label}
@@ -192,7 +192,7 @@ const ProjectDetail = () => {
             <button
               type="button"
               onClick={() => setContactType("meeting")}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border text-sm font-medium text-foreground hover:border-primary/40 transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-primary bg-background text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               Book a Meeting
             </button>
@@ -222,7 +222,7 @@ const ProjectDetail = () => {
               </Link>
               <Link
                 to="/#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border text-sm font-medium text-foreground hover:border-primary/40 transition-colors duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-primary bg-background text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
               >
                 Get in touch
               </Link>

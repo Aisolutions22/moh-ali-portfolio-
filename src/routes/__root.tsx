@@ -118,7 +118,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           content: "GtVlqcLimVXZP7ceeB_X7nzcg7jF0ZLEIGhX7ZDXWAc",
         },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: "https://aisolutions-n8n.com/" },
         { property: "og:title", content: SITE_TITLE },
         { property: "og:description", content: SITE_DESCRIPTION },
         { property: "og:image", content: "https://aisolutions-n8n.com/images/og-cover.jpg" },

@@ -35,6 +35,36 @@ export const initAnalytics = () => {
   window.gtag("config", MEASUREMENT_ID, { send_page_view: false });
 };
 
+// Capture clicks before menu handlers stop propagation. Never send contact
+// messages, email addresses, or query parameters to Analytics.
+export const handleContactClick = (event: MouseEvent) => {
+  if (typeof window.gtag !== "function") return;
+  const target = event.target instanceof Element
+    ? event.target
+    : event.target instanceof Node ? event.target.parentElement : null;
+  const control = target?.closest("a[href], button[data-analytics-event]");
+  if (!control || control.matches(":disabled")) return;
+
+  let eventName: string | undefined;
+  if (control instanceof HTMLAnchorElement) {
+    const url = new URL(control.href, window.location.href);
+    if (url.hostname === "wa.me") eventName = "whatsapp_click";
+    else if (url.protocol === "mailto:") eventName = "email_click";
+    else if (url.hostname === "linkedin.com" || url.hostname.endsWith(".linkedin.com") || url.hostname === "lnkd.in") eventName = "linkedin_click";
+    else if (url.origin === window.location.origin && url.pathname === "/downloads/mohamed-ali-cv.pdf") eventName = "cv_download";
+  } else if (control.getAttribute("data-analytics-event") === "whatsapp_click") {
+    eventName = "whatsapp_click";
+  }
+  if (eventName) window.gtag("event", eventName, { page_path: window.location.pathname });
+};
+
+export const useContactClickTracking = () => {
+  useEffect(() => {
+    document.addEventListener("click", handleContactClick, true);
+    return () => document.removeEventListener("click", handleContactClick, true);
+  }, []);
+};
+
 // The page's own title, read from the matched routes' head() — the deepest route that
 // sets one wins. document.title is not used: on client-side navigation the router updates
 // it only after this hook runs, so it would still hold the previous page's title.

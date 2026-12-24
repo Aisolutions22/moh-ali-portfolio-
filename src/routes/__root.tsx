@@ -12,17 +12,15 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
-import { usePageViews } from "@/lib/analytics";
+import { usePageViews, useContactClickTracking } from "@/lib/analytics";
+import { SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site-content";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import NotFound from "@/pages/NotFound";
 import appCss from "../styles.css?url";
 
 const FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Almarai:wght@400;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap";
-
-const SITE_TITLE = "Mohamed Ali | AI Automation & GTM Specialist — Egypt & GCC";
-const SOCIAL_DESCRIPTION =
-  "Mohamed Ali, Founder of AI Solutions Egypt. 32+ automation & AI systems delivered across 10 industries in Egypt, the Gulf, and the Arab world — from lead-gen engines to full AI sales agents.";
 
 const NOT_FOUND_TITLE = "Page Not Found (404) | Mohamed Ali";
 const NOT_FOUND_DESCRIPTION =
@@ -39,7 +37,9 @@ const SITE_GRAPH = {
       url: "https://aisolutions-n8n.com/",
       jobTitle: "GTM Strategist & AI Systems Architect",
       worksFor: { "@id": "https://aisolutions-n8n.com/#organization" },
-      sameAs: ["https://www.linkedin.com/in/moh-ali-ai-solutions/"],
+      description: "Mohamed Ali, AI automation consultant, AI Solutions Egypt, Cairo.",
+      homeLocation: { "@type": "Place", name: "Cairo" },
+      sameAs: ["https://www.linkedin.com/in/moh-ali-ai-solutions/", "https://github.com/Aisolutions22"],
       knowsAbout: [
         "AI Automation",
         "n8n Workflows",
@@ -53,7 +53,7 @@ const SITE_GRAPH = {
         "Vibe Coding",
         "Lovable",
       ],
-      address: { "@type": "PostalAddress", addressCountry: "EG" },
+      address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
     },
     {
       "@type": "ProfessionalService",
@@ -103,43 +103,7 @@ const SITE_GRAPH = {
         ],
       },
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Who is Mohamed Ali Hafez of AI Solutions Egypt?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Mohamed Ali Hafez is the founder of AI Solutions Egypt, a GTM strategist and AI systems architect in Egypt with 13+ years of commercial leadership, who has delivered 32+ AI automation systems across 10 industries in Egypt and the Gulf.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What does AI Solutions Egypt build?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "n8n automation workflows, AI sales agents on WhatsApp, Instagram and Messenger, lead generation engines, clinic booking systems, contract risk analysis and e-commerce order automation.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Which countries does AI Solutions Egypt serve?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Egypt, Saudi Arabia, the UAE, Qatar, Palestine, Turkey and Morocco.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How can I contact Mohamed Ali?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Via WhatsApp at +20 103 829 0203, email at moh.ali@aisolutions-egypt.com, or LinkedIn at linkedin.com/in/moh-ali-ai-solutions.",
-          },
-        },
-      ],
-    },
+
   ],
 };
 
@@ -197,8 +161,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { title: SITE_TITLE },
         {
           name: "description",
-          content:
-            "Mohamed Ali, Founder of AI Solutions Egypt. 32+ AI automation systems delivered across 10 industries in Egypt, the Gulf, and the Arab world.",
+          content: SITE_DESCRIPTION,
         },
         { name: "author", content: "Mohamed Ali Hafez" },
         {
@@ -208,17 +171,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://aisolutions-n8n.com/" },
         { property: "og:title", content: SITE_TITLE },
-        { property: "og:description", content: SOCIAL_DESCRIPTION },
+        { property: "og:description", content: SITE_DESCRIPTION },
         { property: "og:image", content: "https://aisolutions-n8n.com/images/og-cover.jpg" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: SITE_TITLE },
-        { name: "twitter:description", content: SOCIAL_DESCRIPTION },
+        { name: "twitter:description", content: SITE_DESCRIPTION },
         { name: "twitter:image", content: "https://aisolutions-n8n.com/images/og-cover.jpg" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
         { name: "theme-color", content: "#f5f5f5" },
-        { property: "og:site_name", content: "AI Solutions — Mohamed Ali" },
+        { property: "og:site_name", content: "Mohamed Ali — AI Solutions Egypt" },
         { property: "og:locale", content: "en_US" },
-        { property: "og:locale:alternate", content: "ar_EG" },
         ...(notFound
           ? [
               { title: NOT_FOUND_TITLE },
@@ -277,6 +239,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 const RouteEffects = () => {
   useScrollToHash();
   usePageViews();
+  useContactClickTracking();
   return null;
 };
 
@@ -290,6 +253,7 @@ function RootComponent() {
         <Sonner />
         <RouteEffects />
         <Outlet />
+        <FloatingWhatsApp />
       </TooltipProvider>
     </QueryClientProvider>
   );

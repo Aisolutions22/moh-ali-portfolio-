@@ -1,6 +1,9 @@
 # Current tasks
 
-- [x] Add the Clinical RAG case study and its three optimized images.
-- [x] Render its external links, responsible-AI highlights, and credential line.
-- [x] Add the case study to the sitemap and llms.txt.
-- [x] Run the build and tests, then verify and capture desktop and mobile pages.
+- [x] Update homepage search metadata, Cairo positioning, and Person structured data.
+- [x] Share FAQ content between visible homepage answers and homepage structured data.
+- [x] Add three existing case-study cards and correct the clinic project title.
+- [x] Add Talks & Events and a site-wide WhatsApp button without redesigning.
+- [x] Replace the private-name-blurred screenshot byte for byte.
+- [x] Add delegated contact and CV click measurement.
+- [x] Run tests and production build; verify server HTML and desktop/mobile behavior.

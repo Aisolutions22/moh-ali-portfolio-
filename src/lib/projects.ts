@@ -137,7 +137,7 @@ export const projects: Project[] = [
   {
     slug: "dental-clinic-automation",
     sector: "Healthcare",
-    title: "Ai booking automation for clinics - Omni channel in one dashboard",
+    title: "AI Booking Automation for Clinics — Omni-channel Dashboard",
     shortDescription:
       "End-to-end booking, reminders, and patient follow-up — without a daily admin burden.",
     fullDescription: [

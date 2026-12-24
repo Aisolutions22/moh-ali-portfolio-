@@ -1,5 +1,12 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
+import { projects } from "@/lib/projects";
+
+const caseStudies = [
+  "ai-marketing-ecommerce-automation",
+  "clinical-rag-adhd-study-companion",
+  "lead-generation-engine",
+].flatMap((slug) => projects.filter((project) => project.slug === slug));
 
 const AboutSection = () => (
   <section id="about" className="py-24 px-6">
@@ -34,6 +41,20 @@ const AboutSection = () => (
           industrial, commercial, and service sectors in the Gulf, the Arab world, and Egypt.
           Each case study below includes the actual n8n workflow behind it — not just the outcome, but exactly how it was built.
         </p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        {caseStudies.map((project) => (
+          <Link key={project.slug} to={`/projects/${project.slug}`} className="glass-card border border-border/60 rounded-2xl overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300">
+            <div className="aspect-video bg-muted overflow-hidden">
+              <img src={project.images[0]} alt={project.title} width={1600} height={900} loading="lazy" className="w-full h-full object-cover" />
+            </div>
+            <div className="p-6">
+              <span className="text-xs font-semibold text-primary">{project.sector}</span>
+              <h3 className="text-lg font-bold text-foreground mt-2 mb-3">{project.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{project.shortDescription}</p>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   </section>

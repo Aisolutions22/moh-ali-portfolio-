@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const FloatingWhatsApp = () => (
   <a
@@ -6,9 +6,9 @@ const FloatingWhatsApp = () => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with Mohamed Ali on WhatsApp"
-    className="fixed right-6 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:scale-105 transition-transform duration-300 motion-reduce:transform-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+    className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-40 inline-flex h-13 w-13 md:h-14 md:w-14 items-center justify-center rounded-full bg-[#1da851] text-white shadow-[0_8px_24px_rgba(29,168,81,0.35)] hover:scale-105 transition-transform duration-300 motion-reduce:transform-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
   >
-    <MessageCircle size={26} aria-hidden="true" />
+    <WhatsAppIcon size={30} />
   </a>
 );
 

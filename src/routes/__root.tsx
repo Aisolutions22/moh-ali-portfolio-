@@ -13,7 +13,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 import { usePageViews, useContactClickTracking } from "@/lib/analytics";
-import { COMPANY_REF, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site-content";
+import { COMPANY_REF, FOUNDER_BIO, FOUNDER_TITLE, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site-content";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import NotFound from "@/pages/NotFound";
@@ -35,23 +35,21 @@ const SITE_GRAPH = {
       name: "Mohamed Ali Hafez",
       alternateName: ["Mohamed Ali", "محمد علي حافظ"],
       url: "https://aisolutions-n8n.com/",
-      jobTitle: "GTM Strategist & AI Systems Architect",
+      jobTitle: FOUNDER_TITLE,
       worksFor: COMPANY_REF,
-      description: "Mohamed Ali, AI automation consultant, AI Solutions Egypt, Cairo.",
+      description: `Mohamed Ali Hafez is ${FOUNDER_BIO}`,
       homeLocation: { "@type": "Place", name: "Cairo" },
       sameAs: ["https://www.linkedin.com/in/moh-ali-ai-solutions/", "https://github.com/Aisolutions22"],
       knowsAbout: [
+        "Business Development",
         "AI Automation",
-        "n8n Workflows",
-        "AI Sales Agents",
-        "WhatsApp Business API",
-        "Go-To-Market Strategy",
-        "B2B Sales",
-        "Pharma Commercial Leadership",
-        "Government Tenders",
-        "Supply Chain Automation",
-        "Vibe Coding",
+        "n8n",
         "Lovable",
+        "SAP",
+        "Digital Transformation",
+        "Pharmaceutical Sales & Distribution",
+        "Go-To-Market Strategy",
+        "WhatsApp AI Agents",
       ],
       address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
     },

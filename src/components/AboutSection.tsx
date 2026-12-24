@@ -37,7 +37,7 @@ const AboutSection = () => (
         <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">Projects Overview</h2>
 
         <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
-          I'm Mohamed Ali, <CompanyLink /> | Automation &amp; AI Specialist. I build practical
+          I'm Mohamed Ali, <CompanyLink /> and a business development &amp; AI automation consultant. I build practical
           AI systems that replace manual operations with measurable business results — across
           industrial, commercial, and service sectors in the Gulf, the Arab world, and Egypt.
           Each case study below includes the actual n8n workflow behind it — not just the outcome, but exactly how it was built.

@@ -10,13 +10,19 @@ export const COMPANY_REF = {
   url: `${COMPANY_URL}/`,
 };
 
-export const SITE_TITLE = "Mohamed Ali | n8n & AI Automation Consultant in Cairo, Egypt";
-export const SITE_DESCRIPTION = "Mohamed Ali, n8n and AI automation consultant in Cairo, Egypt. Founder of AI Solutions Egypt: 32+ automation systems across 10 industries in Egypt and the Gulf.";
+export const SITE_TITLE = "Mohamed Ali | Business Development & AI Automation Consultant";
+export const SITE_DESCRIPTION = "Business development and AI automation consultant in Cairo, Egypt, and founder of AI Solutions Egypt. 13+ years in pharma sales, SAP, n8n and Lovable.";
+
+// The founder's description, word for word the same on both sites (decision P54). The page shows
+// "Mohamed Ali"; the full name "Mohamed Ali Hafez" is used in the schema, llms.txt and the CV.
+export const FOUNDER_TITLE = "Business Development & AI Automation Consultant";
+export const FOUNDER_BIO =
+  "a business development and AI automation consultant in Cairo, Egypt, and the founder of AI Solutions Egypt. He has 13+ years in pharmaceutical sales and distribution, hands-on experience with SAP, and builds AI automation with n8n and Lovable for digital transformation projects in Egypt and the Gulf.";
 
 export const homeFaqs = [
   {
-    question: "Who is Mohamed Ali Hafez of AI Solutions Egypt?",
-    answer: "Mohamed Ali Hafez is the founder of AI Solutions Egypt, a GTM strategist and AI systems architect in Egypt with 13+ years of commercial leadership, who has delivered 32+ AI automation systems across 10 industries in Egypt and the Gulf.",
+    question: "Who is Mohamed Ali, founder of AI Solutions Egypt?",
+    answer: `Mohamed Ali is ${FOUNDER_BIO}`,
   },
   {
     question: "What does AI Solutions Egypt build?",

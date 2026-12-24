@@ -12,7 +12,7 @@ const HeroSection = () => {
       {/* Badge */}
       <div className="shimmer-badge pulse-badge inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/80 text-white mb-6 shadow-[0_0_20px_hsl(var(--glow-accent)/0.4),0_0_40px_rgba(0,82,255,0.2)]">
         <ShieldCheck size={16} className="text-emerald-400" />
-        <span className="text-sm font-medium tracking-wide">GTM Strategist · AI Systems Architect · Builder</span>
+        <span className="text-sm font-medium tracking-wide">Business Development &amp; AI Automation Consultant</span>
       </div>
 
       {/* Headline */}
@@ -22,7 +22,7 @@ const HeroSection = () => {
       </h1>
 
       <p className="mt-4 text-primary text-sm sm:text-base font-medium">
-        n8n &amp; AI automation consultant · Cairo, Egypt
+        n8n · Lovable · SAP · Digital Transformation · Cairo,&nbsp;Egypt
       </p>
 
       {/* Founder Intro */}

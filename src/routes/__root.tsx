@@ -13,7 +13,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 import { usePageViews, useContactClickTracking } from "@/lib/analytics";
-import { SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site-content";
+import { COMPANY_REF, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site-content";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import NotFound from "@/pages/NotFound";
@@ -36,7 +36,7 @@ const SITE_GRAPH = {
       alternateName: ["Mohamed Ali", "محمد علي حافظ"],
       url: "https://aisolutions-n8n.com/",
       jobTitle: "GTM Strategist & AI Systems Architect",
-      worksFor: { "@id": "https://aisolutions-n8n.com/#organization" },
+      worksFor: COMPANY_REF,
       description: "Mohamed Ali, AI automation consultant, AI Solutions Egypt, Cairo.",
       homeLocation: { "@type": "Place", name: "Cairo" },
       sameAs: ["https://www.linkedin.com/in/moh-ali-ai-solutions/", "https://github.com/Aisolutions22"],
@@ -55,55 +55,6 @@ const SITE_GRAPH = {
       ],
       address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
     },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://aisolutions-n8n.com/#organization",
-      name: "AI Solutions Egypt",
-      email: "moh.ali@aisolutions-egypt.com",
-      sameAs: [
-        "https://www.facebook.com/aisolutionsegypt",
-        "https://www.youtube.com/@AIAutomationLab-n8n",
-        "https://www.linkedin.com/company/ai-solutions-for-n8n-smart-agents",
-      ],
-      image: "https://aisolutions-n8n.com/images/og-cover.jpg",
-      founder: { "@id": "https://aisolutions-n8n.com/#person" },
-      telephone: "+201038290203",
-      areaServed: [
-        "Egypt",
-        "Saudi Arabia",
-        "United Arab Emirates",
-        "Qatar",
-        "Palestine",
-        "Turkey",
-        "Morocco",
-      ],
-      description:
-        "AI automation agency building n8n workflows, AI sales agents, WhatsApp/Instagram chatbots and GTM systems for businesses in Egypt and the Gulf.",
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "AI Automation Services",
-        itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "n8n Workflow Automation" } },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "AI Sales Agents (WhatsApp, Instagram, Messenger)",
-            },
-          },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Lead Generation Systems" } },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Go-To-Market & B2B Sales Strategy" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Custom Web Apps (Vibe Coding)" },
-          },
-        ],
-      },
-    },
-
   ],
 };
 

@@ -1,3 +1,15 @@
+export const COMPANY_NAME = "AI Solutions Egypt";
+export const COMPANY_URL = "https://aisolutions-egypt.com";
+
+// The company is defined on its own site only. This is a reference to that entity, with its
+// name and URL so the page still makes sense when it is read on its own.
+export const COMPANY_REF = {
+  "@type": "Organization",
+  "@id": `${COMPANY_URL}/#organization`,
+  name: COMPANY_NAME,
+  url: `${COMPANY_URL}/`,
+};
+
 export const SITE_TITLE = "Mohamed Ali | n8n & AI Automation Consultant in Cairo, Egypt";
 export const SITE_DESCRIPTION = "Mohamed Ali, n8n and AI automation consultant in Cairo, Egypt. Founder of AI Solutions Egypt: 32+ automation systems across 10 industries in Egypt and the Gulf.";
 

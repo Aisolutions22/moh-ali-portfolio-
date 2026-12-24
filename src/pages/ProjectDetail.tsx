@@ -2,6 +2,7 @@ import { Link, useParams } from "@/lib/router-compat";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import CompanyLink from "@/components/CompanyLink";
 import GeometricBackground from "@/components/GeometricBackground";
 import ProjectContactModal from "@/components/ProjectContactModal";
 import { getProjectBySlug, SITE_URL } from "@/lib/projects";
@@ -232,7 +233,10 @@ const ProjectDetail = () => {
       </main>
 
       <footer className="py-8 text-center text-sm text-muted-foreground border-t border-border">
-        © 2026 AI Solutions Egypt. Engineered for Growth by Mohamed Ali. All Rights Reserved.
+        <p>© 2026 AI Solutions Egypt. Engineered for Growth by Mohamed Ali. All Rights Reserved.</p>
+        <p className="mt-2">
+          <CompanyLink />
+        </p>
       </footer>
     </div>
   );

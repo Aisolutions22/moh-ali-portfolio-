@@ -1,3 +1,5 @@
+import { Link } from "@/lib/router-compat";
+
 const TalksSection = () => (
   <section id="talks" className="py-24 px-6">
     <div className="max-w-6xl mx-auto">
@@ -6,18 +8,23 @@ const TalksSection = () => (
         <article className="glass-card border border-border/60 rounded-2xl p-6">
           <p className="text-sm font-medium text-primary mb-3">22 Aug 2026</p>
           <h3 className="text-lg font-semibold text-foreground mb-3">Google I/O Extended New Cairo ’26</h3>
-          <p className="text-muted-foreground leading-relaxed">Short talk</p>
+          <p className="text-muted-foreground leading-relaxed">Short talk introducing Karim Nabil’s session</p>
+          <a href="https://gdg.community.dev/events/details/google-gdg-new-cairo-presents-google-io-extended-new-cairo-1/" target="_blank" rel="noopener noreferrer" className="inline-flex mt-4 text-primary font-medium underline underline-offset-4">Event page</a>
         </article>
         <article className="glass-card border border-border/60 rounded-2xl p-6">
           <p className="text-sm font-medium text-primary mb-3">16–20 Aug 2026</p>
           <h3 className="text-lg font-semibold text-foreground mb-3">AI Hackathons (CREATIVA, ITIDA and TIEC with Orange Digital Center)</h3>
           <p className="text-muted-foreground leading-relaxed">Built the Clinical RAG study companion with my team</p>
+          <Link to="/projects/clinical-rag-adhd-study-companion" className="inline-flex mt-4 text-primary font-medium underline underline-offset-4">See the project</Link>
         </article>
         <article className="glass-card border border-border/60 rounded-2xl p-6">
-          <p className="text-sm font-medium text-primary mb-3">3 Aug 2026</p>
+          <p className="text-sm font-medium text-primary mb-3">31 Jul 2026</p>
           <h3 className="text-lg font-semibold text-foreground mb-3">n8n Cairo Meetup #2</h3>
-          <p className="text-muted-foreground leading-relaxed">Speaker: "Beyond Chatbots: End-to-End Learning"</p>
-          <a href="https://lnkd.in/p/e2RMGsQN" target="_blank" rel="noopener noreferrer" className="inline-flex mt-4 text-primary font-medium underline underline-offset-4">See the post</a>
+          <p className="text-muted-foreground leading-relaxed">Speaker: "Beyond Chatbots: End-to-End Learning", one of 8 builders selected for the showcase</p>
+          <div className="flex flex-wrap gap-x-5">
+            <a href="https://luma.com/n8n-qm4x" target="_blank" rel="noopener noreferrer" className="inline-flex mt-4 text-primary font-medium underline underline-offset-4">Event page</a>
+            <a href="https://lnkd.in/p/e2RMGsQN" target="_blank" rel="noopener noreferrer" className="inline-flex mt-4 text-primary font-medium underline underline-offset-4">See the post</a>
+          </div>
         </article>
       </div>
     </div>

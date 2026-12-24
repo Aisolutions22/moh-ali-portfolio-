@@ -95,7 +95,7 @@ const ImpactStats = () => {
             {/* static accent gradient + icon */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.06] via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-sky-500/[0.07] via-transparent to-transparent"
             />
             <s.icon
               aria-hidden="true"

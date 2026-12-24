@@ -1,36 +1,122 @@
-import { motion } from "framer-motion";
+/**
+ * Site background: soft blue light at the top, and thin circuit lines on both sides
+ * taken from the lines and nodes inside the brain in the logo. Decorative only.
+ * Lines show from 1280px up and stay inside the free margin beside the 72rem content column.
+ */
+type Trace = {
+  d: string;
+  x: number;
+  y: number;
+  accent?: boolean;
+  pulse?: number;
+};
 
-const circles = [
-  { size: "w-24 h-24", top: "8%", left: "15%", duration: 16, x: [0, 120, -80, 60, 0], y: [0, -90, 70, -40, 0], scale: [1, 1.02, 0.98, 1] },
-  { size: "w-36 h-36", top: "25%", left: "60%", duration: 18, x: [0, -130, 90, -50, 0], y: [0, 80, -110, 30, 0], scale: [1, 0.97, 1.03, 1] },
-  { size: "w-20 h-20", top: "50%", left: "10%", duration: 15, x: [0, 150, -60, 100, 0], y: [0, -60, 120, -80, 0], scale: [1, 1.03, 0.97, 1] },
-  { size: "w-32 h-32", top: "55%", left: "75%", duration: 19, x: [0, -100, 140, -70, 0], y: [0, 70, -50, 90, 0], scale: [1, 0.98, 1.02, 1] },
-  { size: "w-28 h-28", top: "30%", left: "40%", duration: 17, x: [0, 80, -120, 40, 0], y: [0, -100, 60, -30, 0], scale: [1, 1.02, 0.98, 1] },
-  { size: "w-22 h-22", top: "70%", left: "30%", duration: 16, x: [0, -70, 110, -90, 0], y: [0, 90, -70, 50, 0], scale: [1, 0.97, 1.04, 1] },
-  { size: "w-26 h-26", top: "15%", left: "80%", duration: 18, x: [0, -90, 60, -110, 0], y: [0, 60, -100, 40, 0], scale: [1, 1.03, 0.97, 1] },
-  { size: "w-20 h-20", top: "45%", left: "55%", duration: 15, x: [0, 100, -80, 120, 0], y: [0, -80, 100, -60, 0], scale: [1, 0.98, 1.03, 1] },
-  { size: "w-32 h-32", top: "65%", left: "50%", duration: 20, x: [0, -60, 130, -40, 0], y: [0, 50, -90, 70, 0], scale: [1, 1.02, 0.97, 1] },
-  { size: "w-24 h-24", top: "80%", left: "20%", duration: 17, x: [0, 90, -100, 70, 0], y: [0, -70, 80, -50, 0], scale: [1, 0.98, 1.02, 1] },
+const left: Trace[] = [
+  { d: "M0 118H44L90 164H138", x: 138, y: 164, pulse: 9 },
+  { d: "M0 138H36L82 184H104", x: 104, y: 184, accent: true },
+  { d: "M0 158H28L74 204H80", x: 80, y: 204 },
+  { d: "M0 436H58L96 398H132", x: 132, y: 398 },
+  { d: "M0 456H66L104 418H110", x: 110, y: 418 },
+  { d: "M0 676H38L84 722H134", x: 134, y: 722, accent: true, pulse: 12 },
+  { d: "M0 696H30L76 742H100", x: 100, y: 742 },
 ];
 
+const right: Trace[] = [
+  { d: "M0 292H52L92 252H136", x: 136, y: 252 },
+  { d: "M0 312H60L100 272H108", x: 108, y: 272, accent: true },
+  { d: "M0 520H40L86 566H138", x: 138, y: 566, pulse: 10 },
+  { d: "M0 540H32L78 586H102", x: 102, y: 586 },
+  { d: "M0 560H24L70 606H76", x: 76, y: 606 },
+];
+
+// The drawing is 17.8vh wide (160 x 900). On narrower screens it slides outwards instead of going behind the text.
+const sideOffset = "min(0px, calc((100vw - 72rem) / 2 - 17.8vh - 1rem))";
+
+const Traces = ({
+  id,
+  items,
+  side,
+}: {
+  id: string;
+  items: Trace[];
+  side: "left" | "right";
+}) => (
+  <svg
+    viewBox="0 0 160 900"
+    className={`absolute top-0 hidden h-full w-auto xl:block ${side === "right" ? "-scale-x-100" : ""}`}
+    style={{ [side]: sideOffset }}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient
+        id={id}
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="900"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0" stopColor="#1fb4ec" />
+        <stop offset="1" stopColor="#1f5fae" />
+      </linearGradient>
+    </defs>
+    <g
+      fill="none"
+      stroke={`url(#${id})`}
+      strokeWidth="1.4"
+      strokeOpacity="0.36"
+      strokeLinejoin="round"
+    >
+      {items.map((t) => (
+        <path key={t.d} d={t.d} />
+      ))}
+    </g>
+    {items.map((t) => (
+      <rect
+        key={t.d}
+        x={t.x}
+        y={t.y - 4}
+        width="8"
+        height="8"
+        rx="2"
+        fill={t.accent ? "#f97316" : `url(#${id})`}
+        fillOpacity={t.accent ? 0.75 : 0.5}
+      />
+    ))}
+    {items.map((t) =>
+      t.pulse ? (
+        <circle
+          key={t.d}
+          r="2.4"
+          fill={t.accent ? "#f97316" : "#1fb4ec"}
+          className="motion-reduce:hidden"
+        >
+          <animateMotion
+            dur={`${t.pulse}s`}
+            repeatCount="indefinite"
+            path={t.d}
+          />
+        </circle>
+      ) : null,
+    )}
+  </svg>
+);
+
 const GeometricBackground = () => (
-  <div className="fixed inset-0 overflow-hidden pointer-events-none" style={{ zIndex: -1 }}>
+  <div
+    className="fixed inset-0 overflow-hidden pointer-events-none"
+    style={{ zIndex: -1 }}
+  >
     <div
       className="absolute inset-0"
       style={{
         backgroundImage:
-          "linear-gradient(to right, white 0%, hsl(var(--gradient-peach-light)) 40%, hsl(var(--gradient-peach)) 50%, hsl(var(--gradient-peach-light)) 60%, white 100%)",
+          "radial-gradient(70rem 34rem at 50% -12rem, rgb(31 180 236 / 0.2), transparent 72%), linear-gradient(to bottom, #f6fbfe, #ffffff 55%)",
       }}
     />
-    {circles.map((c, i) => (
-      <motion.div
-        key={i}
-        className={`absolute ${c.size} rounded-full border-[1px] border-orange-400/30 bg-transparent`}
-        style={{ top: c.top, left: c.left }}
-        animate={{ x: c.x, y: c.y, scale: c.scale, rotate: [0, 180, 360] }}
-        transition={{ duration: c.duration, repeat: Infinity, ease: "easeInOut" }}
-      />
-    ))}
+    <Traces id="traces-left" items={left} side="left" />
+    <Traces id="traces-right" items={right} side="right" />
   </div>
 );
 

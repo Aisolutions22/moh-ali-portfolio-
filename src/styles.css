@@ -324,6 +324,17 @@
   white-space: nowrap;
 }
 
+/* For labels too long to stand side by side on a phone. */
+.hero-cta-long {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 349px) {
+  .hero-cta {
+    grid-template-columns: 1fr;
+  }
+}
+
 .hero-scene {
   width: 100%;
   max-width: 520px;
@@ -357,7 +368,7 @@
 
   /* The picture sets the height of the row and the buttons sit at its foot, so nothing jumps if the
      text wraps differently when the web fonts arrive. */
-  .hero-split .ns {
+  .hero-split :is(.ns, .rx) {
     min-height: 576px;
   }
 
@@ -398,6 +409,13 @@
 
 .hero-stack > .hero-text {
   order: 1;
+}
+
+/* On phones the long text comes after the picture, and reads better from the start of the line. */
+@media (max-width: 639px) {
+  .hero-text {
+    text-align: start;
+  }
 }
 
 @media (min-width: 640px) {
@@ -831,6 +849,231 @@
   }
 }
 
+/* Prescription: the pharma plan written by hand on a prescription pad. */
+@font-face {
+  font-family: "Rx Hand";
+  src: url("/fonts/aref-ruqaa-700.woff2") format("woff2");
+  font-display: block;
+  unicode-range: U+0600-06FF;
+}
+
+@font-face {
+  font-family: "Rx Hand";
+  src: url("/fonts/caveat-700.woff2") format("woff2");
+  font-display: block;
+  unicode-range: U+0020-007E, U+2019;
+}
+
+.rx {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 26px 16px 16px;
+  text-align: start;
+  background: linear-gradient(165deg, #cfe6f8, #8fc1e8);
+  box-shadow: 0 24px 60px -24px rgb(8 26 53 / 0.45);
+}
+
+.rx-strip {
+  position: absolute;
+  z-index: -1;
+  bottom: 38px;
+  inset-inline-end: -46px;
+  width: 250px;
+  rotate: -24deg;
+  filter: drop-shadow(0 8px 10px rgb(8 26 53 / 0.22));
+}
+
+.rx-paper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 12px solid #b8480a;
+  border-radius: 5px 5px 3px 3px;
+  padding: 16px 18px 18px;
+  color: #26354a;
+  background: #fffefa;
+  rotate: -1.2deg;
+  /* The rest of the pad shows under the page. */
+  box-shadow:
+    0 3px 0 -1px #f1f3f2,
+    0 4px 0 -1px #c5d3de,
+    0 7px 0 -2px #f1f3f2,
+    0 8px 0 -2px #b7c8d6,
+    0 22px 34px -14px rgb(8 26 53 / 0.4);
+}
+
+.rx-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rx-head p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.rx-head strong {
+  display: block;
+  font-family: "Almarai", "Inter", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0b2547;
+}
+
+.rx-head svg {
+  width: 46px;
+  flex: none;
+}
+
+.rx-head path {
+  fill: none;
+  stroke: #b8480a;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: rx-draw 0.55s 0.1s ease-out both;
+}
+
+.rx-patient {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  border-block: 1px solid #ccd8e2;
+  padding-block: 9px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.rx-patient div {
+  display: flex;
+  gap: 8px;
+}
+
+.rx-patient dt {
+  flex: none;
+  font-weight: 700;
+  color: #0b2547;
+}
+
+.rx-items {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.rx-items li {
+  display: grid;
+}
+
+.rx-items strong {
+  justify-self: start;
+  font-family: "Rx Hand", cursive;
+  font-size: 1.6rem;
+  line-height: 1.45;
+  color: #14559a;
+  animation: rx-write 0.7s linear both;
+}
+
+.rx-items span {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  animation: ns-appear 0.4s both;
+  animation-delay: inherit;
+}
+
+html[lang="ar"] .rx-items strong {
+  font-size: 1.75rem;
+  animation-name: rx-write-rtl;
+}
+
+.rx-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  padding-inline-end: 118px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #0b2547;
+}
+
+.rx-stamp {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  display: grid;
+  border: 3px double #b8480a;
+  border-radius: 10px;
+  padding: 5px 13px 7px;
+  text-align: center;
+  font-family: "Almarai", "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #b8480a;
+  rotate: -9deg;
+  animation: rx-stamp 0.35s 4.6s cubic-bezier(0.3, 0, 0.4, 1) both;
+}
+
+.rx-stamp b {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.rx figcaption {
+  max-width: 62%;
+  margin-top: 26px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #0b2547;
+}
+
+@keyframes rx-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rx-write {
+  from {
+    clip-path: inset(-20% 100% -20% -4%);
+  }
+  to {
+    clip-path: inset(-20% -4% -20% -4%);
+  }
+}
+
+@keyframes rx-write-rtl {
+  from {
+    clip-path: inset(-20% -4% -20% 100%);
+  }
+  to {
+    clip-path: inset(-20% -4% -20% -4%);
+  }
+}
+
+@keyframes rx-stamp {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 @media (min-width: 640px) {
   .ns {
     padding: 28px 28px 18px;
@@ -838,6 +1081,14 @@
 
   .ns-title {
     font-size: 1.5rem;
+  }
+
+  .rx {
+    padding: 30px 34px 18px;
+  }
+
+  .rx-paper {
+    padding: 20px 26px 22px;
   }
 }
 
@@ -848,9 +1099,10 @@
 
   .ns::before,
   .ns *,
+  .rx *,
   .wf-canvas,
   .wf-label {
-    animation: none;
+    animation: none !important;
   }
 
   .wf-view {

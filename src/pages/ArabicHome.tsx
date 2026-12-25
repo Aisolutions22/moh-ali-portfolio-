@@ -16,6 +16,8 @@ import {
   ContactBlock,
   Dotted,
   FaqAccordion,
+  LineList,
+  NumbersPanel,
   Section,
   Steps,
   WHATSAPP_URL,
@@ -165,37 +167,15 @@ const Services = () => (
 const Background = () => (
   <Section id="background" title="خلفية تجارية قبل التقنية">
     <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-center">
-      <ul className="space-y-6">
-        {arBackground.map((item) => (
-          <li key={item.title} className="border-s-2 border-primary/50 ps-5">
-            <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
-            <p className="mt-1.5 leading-relaxed text-muted-foreground">
-              {item.text}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-700 shadow-xl">
-        {arBackgroundNumbers.map((n) => (
-          <div
-            key={n.label}
-            className="flex flex-col-reverse justify-end gap-2.5 bg-slate-900 p-5 md:p-7"
-          >
-            <dt className="text-sm leading-relaxed text-slate-300">
-              {n.label}
-            </dt>
-            <dd className="whitespace-nowrap font-almarai text-2xl font-extrabold leading-none text-white md:text-3xl">
-              <bdi dir={/^\d+\+$/.test(n.value) ? "ltr" : undefined}>
-                {n.value}
-              </bdi>{" "}
-              <span className="text-base font-bold text-orange-300">
-                {n.unit}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <LineList items={arBackground} />
+      <NumbersPanel items={arBackgroundNumbers} />
     </div>
+    <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+      <Link to="/ar/pharma-ai-consultant-egypt" className={linkClass}>
+        الذكاء الاصطناعي لمبيعات الأدوية{" "}
+        <ArrowLeft size={15} aria-hidden="true" />
+      </Link>
+    </p>
   </Section>
 );
 

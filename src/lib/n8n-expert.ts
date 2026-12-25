@@ -1,77 +1,14 @@
-import { SITE_URL } from "@/lib/projects";
-import type { Faq } from "@/lib/arabic-content";
+import { MEETUP_POSTER } from "@/lib/arabic-content";
+import type { ExpertContent, ExpertPaths, Locale } from "@/lib/expert-page";
 
-// The n8n expert page in Arabic and English (decision P44). Each version is written for its own
-// readers, not translated word for word. Texts live in file 07 of the "My Website" folder.
-export const N8N_EXPERT_PATHS = {
+export const N8N_EXPERT_PATHS: ExpertPaths = {
   en: "/n8n-expert-egypt",
   ar: "/ar/n8n-expert-egypt",
-} as const;
+};
 
-export const n8nExpertAlternates = [
-  {
-    rel: "alternate",
-    hrefLang: "en",
-    href: `${SITE_URL}${N8N_EXPERT_PATHS.en}`,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "ar",
-    href: `${SITE_URL}${N8N_EXPERT_PATHS.ar}`,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "x-default",
-    href: `${SITE_URL}${N8N_EXPERT_PATHS.en}`,
-  },
-];
-
-interface Item {
-  title?: string;
-  text: string;
-}
-
-export interface N8nExpertContent {
-  metaTitle: string;
-  metaDescription: string;
-  h1: string;
-  tagline: string[];
-  intro: string;
-  ctaPrimary: string;
-  ctaSecondary: string;
-  whenTitle: string;
-  when: string[];
-  buildTitle: string;
-  build: Item[];
-  projectsTitle: string;
-  projectsLink: string;
-  toolsLabel: string;
-  projects: {
-    slug: string;
-    title: string;
-    sector: string;
-    text: string;
-    tools: string;
-  }[];
-  hostingTitle: string;
-  hosting: string;
-  startTitle: string;
-  start: Item[];
-  whyTitle: string;
-  whyImageAlt: string;
-  why: string[];
-  faqTitle: string;
-  faqs: Faq[];
-  contactTitle: string;
-  contactText: string;
-  contactButton: string;
-  companyLabel: string;
-  companyHref: string;
-  homeLabel: string;
-}
-
-export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
+export const n8nExpert: Record<Locale, ExpertContent> = {
   ar: {
+    serviceType: "n8n automation",
     metaTitle: "خبير أتمتة n8n في مصر: وكلاء واتساب وربط الأنظمة | محمد علي",
     metaDescription:
       "خبير أتمتة n8n في القاهرة: وكلاء واتساب، وربط المتجر والـ CRM، وقوائم عملاء كل صباح. شاهد مشاريع حقيقية بمسارات العمل، وابدأ بنموذج تجريبي مجاني.",
@@ -117,8 +54,6 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
       },
     ],
     projectsTitle: "مشاريع حقيقية على n8n",
-    projectsLink: "مسار العمل والتفاصيل (بالإنجليزية)",
-    toolsLabel: "الأدوات",
     projects: [
       {
         slug: "whatsapp-business-sales-agent",
@@ -156,9 +91,8 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
         tools: "n8n، وSupabase، وWhatsApp Business API",
       },
     ],
-    hostingTitle: "n8n السحابي أم على سيرفر شركتك؟",
-    hosting:
-      "النسخة السحابية أسرع في البداية، وصيانتها على n8n. أما التشغيل على سيرفرك فيعطيك تحكماً أكبر في البيانات، ويحتاج إلى من يتابع السيرفر والنسخ الاحتياطي. أرشّح لك الأنسب بعد أن أعرف حجم العمليات وحساسية البيانات.",
+    noteTitle: "n8n السحابي أم على سيرفر شركتك؟",
+    note: "النسخة السحابية أسرع في البداية، وصيانتها على n8n. أما التشغيل على سيرفرك فيعطيك تحكماً أكبر في البيانات، ويحتاج إلى من يتابع السيرفر والنسخ الاحتياطي. أرشّح لك الأنسب بعد أن أعرف حجم العمليات وحساسية البيانات.",
     startTitle: "كيف نبدأ؟",
     start: [
       {
@@ -171,7 +105,10 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
       { title: "التسليم", text: "شرح لفريقك، ومتابعة بعد التشغيل." },
     ],
     whyTitle: "لماذا تتعامل معي؟",
-    whyImageAlt: "محمد علي متحدثاً في n8n Cairo Meetup #2، 31 يوليو 2026",
+    whyImage: {
+      src: MEETUP_POSTER,
+      alt: "محمد علي متحدثاً في n8n Cairo Meetup #2، 31 يوليو 2026",
+    },
     why: [
       "أفهم المبيعات والتشغيل قبل التقنية: أكثر من 13 عاماً في مبيعات وتوزيع الأدوية، وقيادة مبيعات بمستهدف سنوي 1.2 مليار جنيه.",
       "خبرة عملية على SAP وأنظمة ERP وCRM، فأعرف كيف تُدخل البيانات فعلاً كل يوم.",
@@ -227,9 +164,9 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
     contactButton: "ابدأ على واتساب",
     companyLabel: "شركة أتمتة n8n في مصر: AI Solutions Egypt",
     companyHref: "https://aisolutions-egypt.com/services/n8n-automation",
-    homeLabel: "الرئيسية",
   },
   en: {
+    serviceType: "n8n automation",
     metaTitle: "n8n Expert in Egypt: AI Agents & Integrations | Mohamed Ali",
     metaDescription:
       "n8n automation expert in Cairo: WhatsApp AI agents, CRM and store integrations, and a daily lead list. See real workflows and start with a free demo.",
@@ -275,8 +212,6 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
       },
     ],
     projectsTitle: "Real n8n projects",
-    projectsLink: "See the workflow",
-    toolsLabel: "Tools",
     projects: [
       {
         slug: "whatsapp-business-sales-agent",
@@ -314,9 +249,8 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
         tools: "n8n, Supabase, WhatsApp Business API",
       },
     ],
-    hostingTitle: "n8n Cloud or your own server?",
-    hosting:
-      "n8n Cloud is quicker to start, and n8n maintains it for you. Running n8n on your own server gives you more control over your data, but someone has to look after the server and the backups. I recommend one of them once I know your volume and how sensitive the data is.",
+    noteTitle: "n8n Cloud or your own server?",
+    note: "n8n Cloud is quicker to start, and n8n maintains it for you. Running n8n on your own server gives you more control over your data, but someone has to look after the server and the backups. I recommend one of them once I know your volume and how sensitive the data is.",
     startTitle: "How we start",
     start: [
       {
@@ -338,7 +272,10 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
       },
     ],
     whyTitle: "Why work with me?",
-    whyImageAlt: "Mohamed Ali, speaker at n8n Cairo Meetup #2, 31 July 2026",
+    whyImage: {
+      src: MEETUP_POSTER,
+      alt: "Mohamed Ali, speaker at n8n Cairo Meetup #2, 31 July 2026",
+    },
     why: [
       "I come from sales and operations, not only technology: 13+ years in pharmaceutical sales and distribution, including leading sales against an annual target of EGP 1.2 billion.",
       "Hands-on experience with SAP, ERP and CRM systems, so I know how data is really entered every day.",
@@ -385,7 +322,7 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
       {
         question: "Who does the work?",
         answer:
-          "I follow it myself from the first session to handover, and it is delivered through my company, AI Solutions Egypt.",
+          "I lead it myself from the first session to handover, and it is delivered through my company, AI Solutions Egypt.",
       },
     ],
     contactTitle: "Have a repetitive process? Try automating it first.",
@@ -394,59 +331,5 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
     contactButton: "Start on WhatsApp",
     companyLabel: "n8n automation company in Egypt: AI Solutions Egypt",
     companyHref: "https://aisolutions-egypt.com/en/services/n8n-automation",
-    homeLabel: "Home",
   },
-};
-
-export const n8nExpertSchema = (locale: "en" | "ar") => {
-  const c = n8nExpert[locale];
-  const url = `${SITE_URL}${N8N_EXPERT_PATHS[locale]}`;
-  const home = locale === "ar" ? `${SITE_URL}/ar` : `${SITE_URL}/`;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${url}#webpage`,
-        url,
-        name: c.metaTitle,
-        description: c.metaDescription,
-        inLanguage: locale,
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@id": `${url}#service` },
-        breadcrumb: { "@id": `${url}#breadcrumb` },
-      },
-      {
-        "@type": "Service",
-        "@id": `${url}#service`,
-        name: c.h1,
-        serviceType: "n8n automation",
-        description: c.metaDescription,
-        url,
-        provider: { "@id": `${SITE_URL}/#person` },
-        areaServed: [
-          "Egypt",
-          "Saudi Arabia",
-          "United Arab Emirates",
-          "Qatar",
-        ].map((name) => ({
-          "@type": "Country",
-          name,
-        })),
-        availableChannel: {
-          "@type": "ServiceChannel",
-          serviceUrl: "https://wa.me/201038290203",
-          availableLanguage: ["ar", "en"],
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: c.homeLabel, item: home },
-          { "@type": "ListItem", position: 2, name: c.h1, item: url },
-        ],
-      },
-    ],
-  };
 };

@@ -3,7 +3,7 @@ import { Check, ChevronDown, Facebook, Linkedin, Mail } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { Faq } from "@/lib/arabic-content";
 
-// Building blocks shared by the Arabic home and the n8n expert pages. Everything is plain HTML
+// Building blocks shared by the Arabic home, the expertise pages and the About pages. Everything is plain HTML
 // from the server: no text waits for a scroll animation. Spacing uses logical properties
 // (ps-, start-), so the same block works right-to-left and left-to-right.
 export const WHATSAPP_URL = "https://wa.me/201038290203";
@@ -58,6 +58,54 @@ export const CheckList = ({
       </li>
     ))}
   </ul>
+);
+
+/** Titles with a line beside them, for a short list of facts. */
+export const LineList = ({
+  items,
+}: {
+  items: { title: string; text: string }[];
+}) => (
+  <ul className="space-y-6">
+    {items.map((item) => (
+      <li key={item.title} className="border-s-2 border-primary/50 ps-5">
+        <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
+        <p className="mt-1.5 leading-relaxed text-muted-foreground">
+          {item.text}
+        </p>
+      </li>
+    ))}
+  </ul>
+);
+
+export const NumbersPanel = ({
+  items,
+}: {
+  items: { value: string; unit?: string; label: string }[];
+}) => (
+  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-700 shadow-xl">
+    {items.map((n) => (
+      <div
+        key={n.label}
+        className="flex flex-col-reverse justify-end gap-2.5 bg-slate-900 p-5 md:p-7"
+      >
+        <dt className="text-sm leading-relaxed text-slate-300">{n.label}</dt>
+        <dd className="font-almarai text-2xl font-extrabold leading-tight text-white md:text-3xl">
+          <bdi
+            className="whitespace-nowrap"
+            dir={/^\d+\+$/.test(n.value) ? "ltr" : undefined}
+          >
+            {n.value}
+          </bdi>
+          {n.unit && (
+            <span className="ms-1.5 inline-block text-base font-bold text-orange-300">
+              {n.unit}
+            </span>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
 );
 
 export const Steps = ({
@@ -178,6 +226,27 @@ export const ContactBlock = ({
     </section>
   );
 };
+
+/** His photo, name and title, above the headline of a page. */
+export const PersonLine = ({
+  name,
+  role,
+  alt,
+}: {
+  name: string;
+  role: string;
+  alt: string;
+}) => (
+  <div className="hero-id">
+    <img src="/images/mohamed-ali.webp" alt={alt} width={354} height={354} />
+    <p className="leading-snug">
+      <strong className="block font-almarai text-xl font-extrabold text-foreground">
+        {name}
+      </strong>
+      <span className="text-muted-foreground">{role}</span>
+    </p>
+  </div>
+);
 
 /** "a · b · c" where every part keeps its own direction, so Latin names stay in reading order. */
 export const Dotted = ({

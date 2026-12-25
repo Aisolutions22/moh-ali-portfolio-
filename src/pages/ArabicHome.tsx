@@ -12,6 +12,7 @@ import {
   FaqAccordion,
   LineList,
   NumbersPanel,
+  PersonLine,
   Section,
   Steps,
   WHATSAPP_URL,
@@ -40,22 +41,11 @@ const Hero = () => (
     <div className="mx-auto w-full max-w-6xl">
       <div className="hero-split">
         <div className="hero-head">
-          <div className="hero-id">
-            <img
-              src="/images/mohamed-ali.webp"
-              alt="محمد علي، مؤسس AI Solutions Egypt"
-              width={354}
-              height={354}
-            />
-            <p className="leading-snug">
-              <strong className="block font-almarai text-xl font-extrabold text-foreground">
-                محمد علي
-              </strong>
-              <span className="text-muted-foreground">
-                مؤسس AI Solutions Egypt
-              </span>
-            </p>
-          </div>
+          <PersonLine
+            name="محمد علي"
+            role="مؤسس AI Solutions Egypt"
+            alt="محمد علي، مؤسس AI Solutions Egypt"
+          />
           <h1 className="mt-5 text-[min(7vw,3rem)] font-extrabold leading-[1.35] text-foreground lg:text-[min(3.45vw,3rem)]">
             <span className="block whitespace-nowrap">
               خبير تطوير أعمال وأتمتة

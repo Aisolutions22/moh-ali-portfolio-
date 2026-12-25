@@ -10,7 +10,12 @@ import {
   type ExpertPaths,
   type Locale,
 } from "@/lib/expert-page";
-import { COMPANY_REF, FOUNDER_BIO, FOUNDER_TITLE } from "@/lib/site-content";
+import {
+  COMPANY_REF,
+  FOUNDER_BIO,
+  FOUNDER_TITLE,
+  LOVABLE_PROFILE_URL,
+} from "@/lib/site-content";
 
 export const ABOUT_PATHS: ExpertPaths = { en: "/about", ar: "/ar/about" };
 
@@ -170,8 +175,9 @@ export const about: Record<Locale, AboutContent> = {
       },
       { label: "اللغات", value: "العربية (اللغة الأم)، والإنجليزية (ممتاز)" },
       {
-        label: "التعليم",
-        value: "بكالوريوس إدارة أعمال، قسم المحاسبة",
+        label: "الاعتماد",
+        value:
+          "Lovable Certified Expert لبناء المواقع والتطبيقات، حتى ديسمبر 2027",
       },
     ],
     careerTitle: "الرحلة بالتفصيل",
@@ -296,8 +302,12 @@ export const about: Record<Locale, AboutContent> = {
       { year: "2022", text: "التميز المهني وقيم الشركة، Inspire Pharma" },
       { year: "2020", text: "أفضل أداء، Inspire Pharma" },
     ],
-    learningTitle: "التعليم والتدريب",
+    learningTitle: "التعليم والاعتماد",
     learning: [
+      {
+        year: "2026",
+        text: "Lovable Certified Expert لبناء المواقع والتطبيقات",
+      },
       {
         year: "2014",
         text: "بكالوريوس إدارة الأعمال (محاسبة)، أكاديمية القاهرة الجديدة",
@@ -420,8 +430,9 @@ export const about: Record<Locale, AboutContent> = {
       { label: "Tools", value: "n8n, Lovable, SAP, WhatsApp Business API" },
       { label: "Languages", value: "Arabic (native), English (excellent)" },
       {
-        label: "Education",
-        value: "Bachelor of Business Administration, Accounting",
+        label: "Certified",
+        value:
+          "Lovable Certified Expert, Website builder and App builder, until December 2027",
       },
     ],
     careerTitle: "The journey in detail",
@@ -549,8 +560,12 @@ export const about: Record<Locale, AboutContent> = {
       },
       { year: "2020", text: "Best performance, Inspire Pharma" },
     ],
-    learningTitle: "Education and training",
+    learningTitle: "Education and certification",
     learning: [
+      {
+        year: "2026",
+        text: "Lovable Certified Expert, Website builder and App builder",
+      },
       {
         year: "2014",
         text: "Bachelor of Business Administration (Accounting), New Cairo Academy",
@@ -631,6 +646,19 @@ const aboutSchema = (locale: Locale) => {
             name: arabic ? "أكاديمية القاهرة الجديدة" : "New Cairo Academy",
           },
           award: page.awards.map((a) => `${a.text} (${a.year})`),
+          hasCredential: {
+            "@type": "EducationalOccupationalCredential",
+            name: "Lovable Certified Expert, Website builder and App builder",
+            credentialCategory: "certification",
+            recognizedBy: {
+              "@type": "Organization",
+              name: "Lovable",
+              url: "https://lovable.dev",
+            },
+            dateCreated: "2026-12-24",
+            expires: "2027-12-24",
+            url: LOVABLE_PROFILE_URL,
+          },
           knowsLanguage: ["ar", "en"],
           sameAs: [
             "https://www.linkedin.com/in/moh-ali-ai-solutions/",

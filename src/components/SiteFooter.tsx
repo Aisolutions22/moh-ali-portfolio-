@@ -1,5 +1,6 @@
 import iconAsset from "@/assets/icon-color.png.asset.json";
 import CompanyLink from "@/components/CompanyLink";
+import LovableBadge from "@/components/LovableBadge";
 import { Link } from "@/lib/router-compat";
 import {
   CV_FILENAME,
@@ -101,6 +102,7 @@ const SiteFooter = ({
               <CompanyLink />
             )}
           </p>
+          <LovableBadge className="-ms-3 mt-5 block h-14 w-fit" />
         </div>
 
         <Column title={t.pages}>

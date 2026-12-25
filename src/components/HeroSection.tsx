@@ -2,28 +2,18 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import ImpactStats from "./ImpactStats";
 import NightShift from "./NightShift";
+import { PersonLine } from "./PageBlocks";
 
 const HeroSection = () => (
   <section id="hero" className="px-6 pb-10 pt-24 md:pt-28">
     <div className="mx-auto w-full max-w-6xl">
       <div className="hero-split">
         <div className="hero-head">
-          <div className="hero-id">
-            <img
-              src="/images/mohamed-ali.webp"
-              alt="Mohamed Ali, founder of AI Solutions Egypt"
-              width={354}
-              height={354}
-            />
-            <p className="leading-snug">
-              <strong className="block text-xl font-extrabold text-foreground">
-                Mohamed Ali
-              </strong>
-              <span className="text-muted-foreground">
-                Business Development &amp; AI Automation Consultant
-              </span>
-            </p>
-          </div>
+          <PersonLine
+            name="Mohamed Ali"
+            role="Business Development & AI Automation Consultant"
+            alt="Mohamed Ali, founder of AI Solutions Egypt"
+          />
           <h1 className="mt-5 text-[min(5.9vw,2.55rem)] font-extrabold leading-tight text-foreground lg:text-[min(2.85vw,2.55rem)]">
             <span className="block">I Design The Strategy,</span>{" "}
             <span className="block">Build The AI Systems,</span>{" "}

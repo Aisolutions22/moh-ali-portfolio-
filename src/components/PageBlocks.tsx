@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Check, ChevronDown, Facebook, Linkedin, Mail } from "lucide-react";
+import LovableBadge from "@/components/LovableBadge";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { Faq } from "@/lib/arabic-content";
 
@@ -239,12 +240,16 @@ export const PersonLine = ({
 }) => (
   <div className="hero-id">
     <img src="/images/mohamed-ali.webp" alt={alt} width={354} height={354} />
-    <p className="leading-snug">
-      <strong className="block font-almarai text-xl font-extrabold text-foreground">
-        {name}
-      </strong>
-      <span className="text-muted-foreground">{role}</span>
-    </p>
+    <div>
+      <p className="leading-snug">
+        <strong className="block font-almarai text-xl font-extrabold text-foreground">
+          {name}
+        </strong>
+        <span className="text-muted-foreground">{role}</span>
+      </p>
+      {/* On phones the header has no room for the badge, so it stands here. */}
+      <LovableBadge className="-ms-2 mt-2.5 block h-9 w-fit sm:hidden" />
+    </div>
   </div>
 );
 

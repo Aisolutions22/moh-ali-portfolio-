@@ -3,7 +3,9 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import GeometricBackground from "@/components/GeometricBackground";
+import { ContactBlock } from "@/components/PageBlocks";
 import { projects } from "@/lib/projects";
+import { lovableProjects } from "@/lib/lovable-projects";
 import VibeCodingSection from "@/components/VibeCodingSection";
 
 const Projects = () => (
@@ -11,9 +13,30 @@ const Projects = () => (
     <GeometricBackground />
     <Navbar switchHref="/ar/projects" />
 
-    <main className="pt-28 pb-24 px-6">
+    <main className="px-6 pt-28 md:pt-32">
+      <header className="mx-auto mb-14 max-w-6xl">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-6xl">All Projects</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Apps and websites built with Lovable, and 10 case studies of AI agents and automation, each with the system
+          behind it.
+        </p>
+        <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-3">
+          {[
+            { label: "Built with Lovable", count: lovableProjects.length, href: "#vibe-coding-projects" },
+            { label: "Case studies", count: projects.length, href: "#case-studies" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-primary hover:text-primary"
+            >
+              {item.label} <span className="text-muted-foreground">{item.count}</span>
+            </a>
+          ))}
+        </nav>
+      </header>
       <VibeCodingSection onProjectsPage />
-      <div className="max-w-6xl mx-auto">
+      <div id="case-studies" className="mx-auto max-w-6xl scroll-mt-24">
         <div className="glass-card border border-border/60 rounded-2xl p-8 md:p-10 mb-12">
           <span className="inline-block text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 mb-4">
             n8n Automation Workflows
@@ -23,10 +46,7 @@ const Projects = () => (
             Top 10 Case Studies — Selected from 32+ Projects
           </p>
 
-          <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-2">
-            Case Studies
-          </p>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">All Projects</h1>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Case Studies</h2>
           <p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">
             Production automation and AI agent systems, built end-to-end. Open any project to read
             the full case study.
@@ -65,9 +85,9 @@ const Projects = () => (
                     <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full">
                       {p.sector}
                     </span>
-                    <h2 className="mt-4 font-semibold text-lg text-foreground leading-snug">
+                    <h3 className="mt-4 font-semibold text-lg text-foreground leading-snug">
                       {p.title}
-                    </h2>
+                    </h3>
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {p.shortDescription}
                     </p>
@@ -110,9 +130,9 @@ const Projects = () => (
                   <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full">
                     {p.sector}
                   </span>
-                  <h2 className="mt-4 font-semibold text-lg text-foreground leading-snug">
+                  <h3 className="mt-4 font-semibold text-lg text-foreground leading-snug">
                     {p.title}
-                  </h2>
+                  </h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                     {p.shortDescription}
                   </p>
@@ -127,6 +147,12 @@ const Projects = () => (
         </div>
 
       </div>
+      <ContactBlock
+        locale="en"
+        title="Want a system like one of these?"
+        text="Tell me which project is closest to what you need, and I'll tell you what would suit your business."
+        button="Message me on WhatsApp"
+      />
     </main>
 
     <SiteFooter switchHref="/ar/projects" />

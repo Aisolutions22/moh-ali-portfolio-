@@ -3,12 +3,12 @@ import {
   ArrowUpLeft,
   Compass,
   LayoutGrid,
-  ShieldCheck,
   Target,
   Workflow,
 } from "lucide-react";
 import GeometricBackground from "@/components/GeometricBackground";
 import Navbar from "@/components/Navbar";
+import NightShift from "@/components/NightShift";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import {
   CheckList,
@@ -40,58 +40,78 @@ const linkClass =
   "inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4 hover:no-underline";
 
 const Hero = () => (
-  <section id="hero" className="px-6 pb-10 pt-24 text-center md:pt-28">
+  <section id="hero" className="px-6 pb-10 pt-24 md:pt-28">
     <div className="mx-auto w-full max-w-6xl">
-      <p className="inline-flex items-center gap-2 rounded-full bg-slate-900/85 px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_20px_hsl(var(--glow-accent)/0.35)]">
-        <ShieldCheck
-          size={16}
-          className="text-emerald-400"
-          aria-hidden="true"
-        />
-        مؤسس AI Solutions Egypt
-      </p>
-      <h1
-        className="mx-auto mt-6 max-w-4xl text-balance font-extrabold leading-[1.35] text-foreground"
-        style={{ fontSize: "clamp(1.85rem, 5vw, 4rem)" }}
-      >
-        خبير تطوير أعمال وأتمتة بالذكاء الاصطناعي في مصر
-      </h1>
-      <p className="mx-auto mt-4 max-w-3xl text-balance font-almarai text-xl font-bold leading-relaxed text-primary md:text-3xl">
-        أضع الاستراتيجية، وأبني النظام، وأسلّمه بنفسي.
-      </p>
-      <Dotted
-        items={["n8n", "Lovable", "SAP", "التحول الرقمي", "القاهرة"]}
-        className="mt-4 font-medium text-foreground"
-      />
-      <p className="mx-auto mt-5 max-w-3xl leading-loose text-muted-foreground">
-        أنا <strong className="font-semibold text-foreground">محمد علي</strong>،
-        مؤسس AI Solutions Egypt، ومستشار تطوير أعمال وتحول رقمي للشركات في مصر
-        والخليج. عملت أكثر من 13 عاماً في مبيعات وتوزيع الأدوية، وقدت مبيعات
-        بمستهدف سنوي{" "}
-        <strong className="font-semibold text-foreground">
-          1.2 مليار جنيه
-        </strong>
-        ، ورأيت بنفسي كم من الوقت يضيع بين الإكسل والواتساب والمتابعة اليدوية.
-        اليوم أبني أنظمة تنجز هذا العمل: أتمتة بـ n8n، ووكلاء ذكاء اصطناعي على
-        واتساب، وتطبيقات داخلية ولوحات متابعة.
-      </p>
-      <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-        <a
-          href="#projects"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 font-medium text-primary-foreground shadow-[0_0_20px_hsl(var(--ring)/0.35)] transition-colors duration-300 hover:bg-[hsl(var(--hover-deep))]"
-        >
-          شاهد المشاريع <ArrowLeft size={18} aria-hidden="true" />
-        </a>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-primary px-8 py-3.5 font-medium text-primary transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
-        >
-          <WhatsAppIcon size={18} /> تواصل على واتساب
-        </a>
+      <div className="hero-split">
+        <div className="hero-head">
+          <div className="hero-id">
+            <img
+              src="/images/mohamed-ali.webp"
+              alt="محمد علي، مؤسس AI Solutions Egypt"
+              width={354}
+              height={354}
+            />
+            <p className="leading-snug">
+              <strong className="block font-almarai text-xl font-extrabold text-foreground">
+                محمد علي
+              </strong>
+              <span className="text-muted-foreground">
+                مؤسس AI Solutions Egypt
+              </span>
+            </p>
+          </div>
+          <h1 className="mt-5 text-[min(7vw,3rem)] font-extrabold leading-[1.35] text-foreground lg:text-[min(3.45vw,3rem)]">
+            <span className="block whitespace-nowrap">
+              خبير تطوير أعمال وأتمتة
+            </span>{" "}
+            <span className="block whitespace-nowrap">
+              بالذكاء الاصطناعي في مصر
+            </span>
+          </h1>
+          <p className="mt-3 text-balance font-almarai text-xl font-bold leading-relaxed text-primary lg:whitespace-nowrap lg:text-[min(1.9vw,1.5rem)]">
+            أضع الاستراتيجية، وأبني النظام، وأسلّمه بنفسي.
+          </p>
+        </div>
+        <div className="hero-cta">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-3 py-3.5 sm:px-8 font-medium text-primary-foreground shadow-[0_0_20px_hsl(var(--ring)/0.35)] transition-colors duration-300 hover:bg-[hsl(var(--hover-deep))]"
+          >
+            <WhatsAppIcon size={18} /> تواصل على واتساب
+          </a>
+          <a
+            href="#projects"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-primary px-3 py-3.5 sm:px-8 font-medium text-primary transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
+          >
+            شاهد المشاريع <ArrowLeft size={18} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="hero-scene">
+          <NightShift locale="ar" />
+        </div>
+        <div className="hero-text">
+          <p className="text-pretty leading-[1.85] text-muted-foreground">
+            أنا{" "}
+            <strong className="font-semibold text-foreground">محمد علي</strong>،
+            مؤسس AI Solutions Egypt، ومستشار تطوير أعمال وتحول رقمي للشركات في
+            مصر والخليج. عملت أكثر من 13 عاماً في مبيعات وتوزيع الأدوية، وقدت
+            مبيعات بمستهدف سنوي{" "}
+            <strong className="whitespace-nowrap font-semibold text-foreground">
+              1.2 مليار جنيه
+            </strong>
+            ، ورأيت بنفسي كم من الوقت يضيع بين الإكسل والواتساب والمتابعة
+            اليدوية. اليوم أبني أنظمة تنجز هذا العمل: أتمتة بـ n8n، ووكلاء ذكاء
+            اصطناعي على واتساب، وتطبيقات داخلية ولوحات متابعة.
+          </p>
+          <Dotted
+            items={["n8n", "Lovable", "SAP", "التحول الرقمي", "القاهرة"]}
+            className="mt-4 font-medium text-foreground lg:justify-start"
+          />
+        </div>
       </div>
-      <dl className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      <dl className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
         {arStats.map((stat) => (
           <div
             key={stat.label}

@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import GeometricBackground from "@/components/GeometricBackground";
 import Navbar from "@/components/Navbar";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import WorkflowWindow from "@/components/WorkflowWindow";
 import {
   CheckList,
   ContactBlock,
@@ -29,8 +30,11 @@ const N8nExpert = ({ locale }: { locale: "en" | "ar" }) => {
       <GeometricBackground />
       <Navbar locale={locale} switchHref={N8N_EXPERT_PATHS[other]} />
       <main>
-        <section id="hero" className="px-6 pb-8 pt-24 text-center md:pt-32">
-          <div className="mx-auto w-full max-w-4xl">
+        <section
+          id="hero"
+          className="hero-stack px-6 pb-8 pt-24 text-center md:pt-28"
+        >
+          <div className="hero-head">
             <h1
               className="text-balance font-extrabold leading-[1.3] text-foreground"
               style={{ fontSize: "clamp(1.9rem, 5vw, 3.75rem)" }}
@@ -41,26 +45,27 @@ const N8nExpert = ({ locale }: { locale: "en" | "ar" }) => {
               items={c.tagline}
               className="mt-4 font-medium text-primary"
             />
-            <p className="mx-auto mt-5 max-w-3xl leading-loose text-muted-foreground">
-              {c.intro}
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 font-medium text-primary-foreground shadow-[0_0_20px_hsl(var(--ring)/0.35)] transition-colors duration-300 hover:bg-[hsl(var(--hover-deep))]"
-              >
-                <WhatsAppIcon size={18} /> {c.ctaPrimary}
-              </a>
-              <a
-                href="#projects"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary px-8 py-3.5 font-medium text-primary transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
-              >
-                {c.ctaSecondary} <Arrow size={18} aria-hidden="true" />
-              </a>
-            </div>
           </div>
+          <p className="hero-text max-w-3xl leading-loose text-muted-foreground">
+            {c.intro}
+          </p>
+          <div className="hero-cta">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-3 py-3.5 font-medium text-primary-foreground shadow-[0_0_20px_hsl(var(--ring)/0.35)] transition-colors duration-300 hover:bg-[hsl(var(--hover-deep))] sm:px-8"
+            >
+              <WhatsAppIcon size={18} /> {c.ctaPrimary}
+            </a>
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-primary px-3 py-3.5 font-medium text-primary transition-colors duration-300 hover:bg-primary hover:text-primary-foreground sm:px-8"
+            >
+              {c.ctaSecondary} <Arrow size={18} aria-hidden="true" />
+            </a>
+          </div>
+          <WorkflowWindow locale={locale} />
         </section>
 
         <Section id="when" title={c.whenTitle}>

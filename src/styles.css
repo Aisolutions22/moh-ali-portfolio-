@@ -285,3 +285,579 @@
 .cta-shimmer-secondary:hover::after {
   animation-duration: 2s;
 }
+
+/* ---------- Top of the pages: text beside a picture ---------- */
+
+/* Phone: name and headline, buttons, picture, then the long text. From 1024px the picture stands
+   beside the text. */
+.hero-split {
+  display: grid;
+  gap: 24px;
+  text-align: center;
+}
+
+.hero-id {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: start;
+}
+
+.hero-id img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px hsl(var(--primary)), 0 10px 24px -8px rgb(8 26 53 / 0.45);
+}
+
+/* Fixed columns, so nothing moves when the web fonts arrive. */
+.hero-cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: clamp(0.875rem, 3.9vw, 1rem);
+}
+
+.hero-cta > * {
+  white-space: nowrap;
+}
+
+.hero-scene {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .hero-cta {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-split {
+    grid-template: "head scene" auto "text scene" auto "cta scene" 1fr / minmax(0, 1fr) minmax(0, 490px);
+    gap: 24px 56px;
+    align-items: start;
+    text-align: start;
+  }
+
+  .hero-split .hero-id,
+  .hero-split .hero-cta {
+    justify-content: flex-start;
+  }
+
+  .hero-id img {
+    width: 84px;
+    height: 84px;
+  }
+
+  /* The picture sets the height of the row and the buttons sit at its foot, so nothing jumps if the
+     text wraps differently when the web fonts arrive. */
+  .hero-split .ns {
+    min-height: 576px;
+  }
+
+  .hero-split > .hero-head {
+    grid-area: head;
+  }
+
+  .hero-split > .hero-text {
+    grid-area: text;
+  }
+
+  .hero-split > .hero-cta {
+    grid-area: cta;
+    align-self: end;
+  }
+
+  .hero-split > .hero-scene {
+    grid-area: scene;
+  }
+}
+
+/* n8n expert pages: the headline, then the canvas under it. On phones the canvas comes before the
+   long text. */
+.hero-stack {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.hero-stack > * {
+  min-width: 0;
+}
+
+.hero-stack > .hero-cta {
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+
+.hero-stack > .hero-text {
+  order: 1;
+}
+
+@media (min-width: 640px) {
+  .hero-stack > .hero-text {
+    order: 0;
+  }
+}
+
+/* NightShift: one night of work, from the last message to the morning report. */
+.ns {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 24px 18px 16px;
+  text-align: start;
+  color: #fff;
+  background: linear-gradient(180deg, #081a35 0%, #0d2f5e 40%, #3b6fa3 62%, #a7b9c9 74%, #f7cf98 86%, #ee8636 100%);
+  box-shadow: 0 24px 60px -24px rgb(8 26 53 / 0.55);
+}
+
+/* The night covers the whole sky, then lifts for the morning. */
+.ns::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, #081a35, #0b2a54);
+  animation: ns-lift 1.9s 3s ease-in-out both;
+}
+
+.ns-stars {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: -1;
+  width: 100%;
+  height: 260px;
+  color: #d8ecff;
+  opacity: 0.55;
+}
+
+.ns-sun {
+  position: absolute;
+  z-index: -1;
+  bottom: -130px;
+  inset-inline-end: 8%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6dc 0 24%, #ffd98c 50%, #ffb950 70%);
+  box-shadow: 0 0 90px 30px rgb(255 200 110 / 0.55);
+  animation: ns-rise 1.9s 3s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.ns-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: "Almarai", "Inter", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ns-title svg {
+  flex: none;
+  color: #ffe2a6;
+  fill: #ffe2a6;
+}
+
+.ns-events {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+  gap: 18px;
+  padding-inline-start: 78px;
+}
+
+.ns-events::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 63px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.ns-events li {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.ns-events li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  inset-inline-start: -20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.22);
+}
+
+.ns-events time {
+  position: absolute;
+  top: 1px;
+  inset-inline-start: -78px;
+  width: 54px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Dark text, so it waits for the morning light. */
+.ns-morning time,
+.ns-note {
+  color: #081a35;
+  animation: ns-appear 0.8s 3.8s both;
+}
+
+.ns-bubble,
+.ns-card {
+  max-width: 330px;
+  padding: 9px 14px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #14213a;
+  background: #fff;
+  box-shadow: 0 6px 18px -8px rgb(4 14 32 / 0.5);
+  animation: ns-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+}
+
+.ns-bubble strong,
+.ns-card strong {
+  display: block;
+  font-weight: 700;
+}
+
+.ns-bubble strong {
+  font-size: 0.78rem;
+}
+
+.ns-customer {
+  justify-self: start;
+  border-radius: 16px;
+  border-start-start-radius: 4px;
+}
+
+.ns-customer strong {
+  color: #0d5c9e;
+}
+
+.ns-answer {
+  display: grid;
+  justify-items: end;
+}
+
+.ns-answer > * {
+  grid-area: 1 / 1;
+}
+
+.ns-agent {
+  border-radius: 16px;
+  border-start-end-radius: 4px;
+  background: #dcf6d3;
+}
+
+.ns-agent strong {
+  color: #15703a;
+}
+
+.ns-typing {
+  display: flex;
+  gap: 5px;
+  align-self: start;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: #dcf6d3;
+  opacity: 0;
+  animation: ns-typing 0.9s 0.7s linear;
+}
+
+.ns-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #15703a;
+  animation: ns-dot 0.3s 0.7s ease-in-out 4 alternate;
+}
+
+.ns-typing i:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.ns-typing i:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+.ns-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 14px;
+}
+
+.ns-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 3px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.ns-icon-done {
+  background: #1b8a48;
+}
+
+.ns-icon-report {
+  background: hsl(var(--primary));
+}
+
+.ns-note {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+@keyframes ns-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes ns-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ns-typing {
+  12%,
+  88% {
+    opacity: 1;
+  }
+}
+
+@keyframes ns-dot {
+  to {
+    transform: translateY(-4px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes ns-lift {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ns-rise {
+  from {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+}
+
+/* WorkflowWindow: a real n8n canvas with a signal running along its wires, three times, then still. */
+.wf-figure {
+  width: 100%;
+  max-width: 1024px;
+  margin-top: 14px;
+}
+
+.wf {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 60px -28px rgb(8 26 53 / 0.45);
+}
+
+.wf-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-bottom: 1px solid hsl(var(--border));
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.wf-bar svg {
+  color: hsl(var(--primary));
+}
+
+.wf-view {
+  overflow: hidden;
+  background: #f6f6f7;
+}
+
+.wf-canvas {
+  position: relative;
+  width: max(100%, 831px);
+  aspect-ratio: 1646 / 594;
+}
+
+.wf-canvas img,
+.wf-canvas svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Not drawn while it is off the screen. */
+.wf-canvas svg {
+  content-visibility: auto;
+}
+
+.wf-signal {
+  fill: none;
+  stroke: #f97316;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 2.4 200;
+  stroke-dashoffset: 3;
+  animation: wf-signal 15s linear 3;
+}
+
+.wf-signal-result {
+  animation-name: wf-signal-result;
+}
+
+.wf-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  background: #0b2547;
+  box-shadow: 0 6px 16px -6px rgb(8 26 53 / 0.6);
+  animation: wf-reached 15s 3;
+}
+
+.wf-label:nth-of-type(1) {
+  transform: translateY(-50%);
+}
+
+.wf-label:nth-of-type(2) {
+  animation-delay: 5.7s;
+}
+
+.wf-label:nth-of-type(3) {
+  animation-delay: 13s;
+}
+
+@container (max-width: 830px) {
+  .wf-canvas {
+    animation: wf-follow 15s ease-in-out 3;
+  }
+}
+
+@keyframes wf-signal {
+  0% {
+    stroke-dashoffset: 3;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes wf-signal-result {
+  0%,
+  54% {
+    stroke-dashoffset: 3;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Each label lights up when the signal gets to it. */
+@keyframes wf-reached {
+  2%,
+  10% {
+    background: hsl(var(--primary));
+  }
+  0%,
+  14%,
+  100% {
+    background: #0b2547;
+  }
+}
+
+@keyframes wf-follow {
+  0%,
+  10% {
+    transform: none;
+  }
+  34%,
+  48% {
+    transform: translateX(calc(100cqw - 100%));
+  }
+  55%,
+  80% {
+    transform: none;
+  }
+  88%,
+  96% {
+    transform: translateX(max(100cqw - 100%, -34%));
+  }
+}
+
+@media (min-width: 640px) {
+  .ns {
+    padding: 28px 28px 18px;
+  }
+
+  .ns-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns::before {
+    opacity: 0;
+  }
+
+  .ns::before,
+  .ns *,
+  .wf-canvas,
+  .wf-label {
+    animation: none;
+  }
+
+  .wf-view {
+    overflow-x: auto;
+  }
+
+  .wf-signal {
+    display: none;
+  }
+}

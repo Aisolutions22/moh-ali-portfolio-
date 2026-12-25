@@ -12,14 +12,6 @@ export interface LovableProject {
 
 export const lovableProjects: LovableProject[] = [
   {
-    title: "Wirgan Voyage",
-    type: "Web app",
-    description:
-      "Operations platform for an Umrah travel agency: bookings, CRM, payments, secure passport storage and live trip tracking.",
-    image: "/images/lovable/wirgan.webp",
-    url: "https://wirgan.lovable.app",
-  },
-  {
     title: "Crunchy — Restaurant Ordering & Management",
     type: "Web app",
     description:

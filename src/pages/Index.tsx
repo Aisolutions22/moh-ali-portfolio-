@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import CompanyLink from "@/components/CompanyLink";
+import SiteFooter from "@/components/SiteFooter";
 import HeroSection from "@/components/HeroSection";
 import GeometricBackground from "@/components/GeometricBackground";
 
@@ -25,12 +25,7 @@ const Index = () => (
       <FAQSection />
       <ContactSection />
     </main>
-    <footer className="py-8 text-center text-sm text-muted-foreground border-t border-border">
-      <p>© 2026 AI Solutions Egypt. Engineered for Growth by Mohamed Ali. All Rights Reserved.</p>
-      <p className="mt-2">
-        <CompanyLink />
-      </p>
-    </footer>
+    <SiteFooter />
   </div>
 );
 

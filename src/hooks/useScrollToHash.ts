@@ -52,7 +52,8 @@ export const useScrollToHash = () => {
 
     // Case 2: no hash and pathname changed -> instant scroll to top.
     if (pathname !== previousPathname.current) {
-      window.scrollTo(0, 0);
+      // "instant": the stylesheet has smooth scrolling, which would otherwise glide up the new page.
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
 
     previousPathname.current = pathname;

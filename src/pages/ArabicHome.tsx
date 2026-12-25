@@ -9,6 +9,7 @@ import {
 import GeometricBackground from "@/components/GeometricBackground";
 import Navbar from "@/components/Navbar";
 import NightShift from "@/components/NightShift";
+import SiteFooter from "@/components/SiteFooter";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import {
   CheckList,
@@ -32,7 +33,6 @@ import {
   arSteps,
   arTalks,
 } from "@/lib/arabic-content";
-import { COMPANY_NAME, COMPANY_URL } from "@/lib/site-content";
 
 const serviceIcons = [Workflow, Target, Compass, LayoutGrid];
 
@@ -383,21 +383,7 @@ const ArabicHome = () => (
         button="ابدأ على واتساب"
       />
     </main>
-    <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-      <p>
-        <bdi>© 2026 {COMPANY_NAME}</bdi>. محمد علي، جميع الحقوق محفوظة.
-      </p>
-      <p className="mt-2">
-        <a
-          href={COMPANY_URL}
-          target="_blank"
-          rel="noopener"
-          className="font-medium text-primary underline underline-offset-4 hover:no-underline"
-        >
-          مؤسس {COMPANY_NAME}
-        </a>
-      </p>
-    </footer>
+    <SiteFooter locale="ar" />
   </div>
 );
 

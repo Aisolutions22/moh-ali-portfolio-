@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import CompanyLink from "@/components/CompanyLink";
+import SiteFooter from "@/components/SiteFooter";
 import GeometricBackground from "@/components/GeometricBackground";
 import { projects } from "@/lib/projects";
 import VibeCodingSection from "@/components/VibeCodingSection";
@@ -129,12 +129,7 @@ const Projects = () => (
       </div>
     </main>
 
-    <footer className="py-8 text-center text-sm text-muted-foreground border-t border-border">
-      <p>© 2026 AI Solutions Egypt. Engineered for Growth by Mohamed Ali. All Rights Reserved.</p>
-      <p className="mt-2">
-        <CompanyLink />
-      </p>
-    </footer>
+    <SiteFooter />
   </div>
 );
 

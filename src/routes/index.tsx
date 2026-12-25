@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
 import { SITE_URL } from "@/lib/projects";
+import { shareImage } from "@/lib/expert-page";
 import { SITE_TITLE, SITE_DESCRIPTION, homeAlternates, homeFaqSchema } from "@/lib/site-content";
 import { lovableShowcaseSchema } from "@/lib/lovable-projects";
 
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/` },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImage("home", "en", SITE_TITLE),
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }, ...homeAlternates],
     scripts: [

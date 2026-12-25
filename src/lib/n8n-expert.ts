@@ -8,6 +8,7 @@ export const N8N_EXPERT_PATHS: ExpertPaths = {
 
 export const n8nExpert: Record<Locale, ExpertContent> = {
   ar: {
+    share: "n8n",
     serviceType: "n8n automation",
     metaTitle: "خبير أتمتة n8n في مصر: وكلاء واتساب وربط الأنظمة | محمد علي",
     metaDescription:
@@ -166,6 +167,7 @@ export const n8nExpert: Record<Locale, ExpertContent> = {
     companyHref: "https://aisolutions-egypt.com/services/n8n-automation",
   },
   en: {
+    share: "n8n",
     serviceType: "n8n automation",
     metaTitle: "n8n Expert in Egypt: AI Agents & Integrations | Mohamed Ali",
     metaDescription:

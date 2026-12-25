@@ -16,9 +16,9 @@ export const Route = createFileRoute("/blog/what-is-n8n-ai-automation")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
       { property: "og:url", content: `${SITE_URL}${PATH}` },
-      { property: "og:image", content: `${SITE_URL}/images/og-cover.jpg` },
+      { property: "og:image", content: `${SITE_URL}/images/og/n8n-en.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${SITE_URL}/images/og-cover.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}/images/og/n8n-en.jpg` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}${PATH}` }],
     scripts: [
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/blog/what-is-n8n-ai-automation")({
           author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Mohamed Ali Hafez", url: `${SITE_URL}/` },
           publisher: { "@id": `${SITE_URL}/#person` },
           mainEntityOfPage: `${SITE_URL}${PATH}`,
-          image: `${SITE_URL}/images/og-cover.jpg`,
+          image: `${SITE_URL}/images/og/n8n-en.jpg`,
         }),
       },
       {

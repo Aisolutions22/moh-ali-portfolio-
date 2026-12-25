@@ -26,6 +26,8 @@ export interface ExpertProject {
 }
 
 export interface ExpertContent {
+  /** Which share picture the page uses. */
+  share: "n8n" | "pharma";
   metaTitle: string;
   metaDescription: string;
   h1: string;
@@ -68,11 +70,28 @@ export const pageAlternates = (paths: ExpertPaths) => [
   { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}${paths.en}` },
 ];
 
-/** Title, description, canonical, language pair and social preview of a page that has two languages. */
+/** The picture shown when a link to the page is shared (public/images/og, 1200 x 630). */
+export const shareImage = (
+  id: "home" | "about" | "n8n" | "pharma" | "projects",
+  locale: Locale,
+  alt: string,
+) => {
+  const url = `${SITE_URL}/images/og/${id}-${locale}.jpg`;
+  return [
+    { property: "og:image", content: url },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: alt },
+    { name: "twitter:image", content: url },
+  ];
+};
+
+/** Title, description, canonical, language pair and share picture of a page that has two languages. */
 export const pageHead = (
   page: { metaTitle: string; metaDescription: string },
   paths: ExpertPaths,
   locale: Locale,
+  share: Parameters<typeof shareImage>[0],
 ) => {
   const url = `${SITE_URL}${paths[locale]}`;
   return {
@@ -87,6 +106,7 @@ export const pageHead = (
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: page.metaTitle },
       { name: "twitter:description", content: page.metaDescription },
+      ...shareImage(share, locale, page.metaTitle),
     ],
     links: [{ rel: "canonical", href: url }, ...pageAlternates(paths)],
   };
@@ -151,7 +171,7 @@ export const expertHead = (
 ) => {
   const url = `${SITE_URL}${paths[locale]}`;
   return {
-    ...pageHead(content, paths, locale),
+    ...pageHead(content, paths, locale, content.share),
     scripts: [
       expertSchema(content, url, locale),
       faqSchema(content.faqs, url, locale),

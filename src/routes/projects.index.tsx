@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Projects from "@/pages/Projects";
 import { SITE_URL } from "@/lib/projects";
-import { pageAlternates } from "@/lib/expert-page";
+import { pageAlternates, shareImage } from "@/lib/expert-page";
 import { PROJECTS_PATHS } from "@/lib/arabic-projects";
 import { lovableShowcaseSchema } from "@/lib/lovable-projects";
 
@@ -21,9 +21,8 @@ export const Route = createFileRoute("/projects/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/projects` },
-      { property: "og:image", content: `${SITE_URL}/images/og-cover.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${SITE_URL}/images/og-cover.jpg` },
+      ...shareImage("projects", "en", "Projects by Mohamed Ali"),
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/projects` }, ...pageAlternates(PROJECTS_PATHS)],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(lovableShowcaseSchema("/projects")) }],

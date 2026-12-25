@@ -105,7 +105,7 @@ const automation = (
 ).map(({ slug, ...project }): ArProject => ({
   ...project,
   id: slug,
-  image: getProjectBySlug(slug)?.images[0] ?? "/images/og-cover.jpg",
+  image: getProjectBySlug(slug)?.images[0] ?? "/images/og/projects-ar.jpg",
   tool: "n8n",
   to: `/projects/${slug}`,
 }));
@@ -149,7 +149,7 @@ export const arProjectsPage = {
 };
 
 export const arProjectsHead = () => ({
-  ...pageHead(arProjectsPage, PROJECTS_PATHS, "ar"),
+  ...pageHead(arProjectsPage, PROJECTS_PATHS, "ar", "projects"),
   scripts: [
     {
       "@context": "https://schema.org",

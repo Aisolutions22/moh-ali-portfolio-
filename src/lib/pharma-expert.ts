@@ -9,6 +9,7 @@ export const PHARMA_EXPERT_PATHS: ExpertPaths = {
 // every project below says which sector it really comes from.
 export const pharmaExpert: Record<Locale, ExpertContent> = {
   ar: {
+    share: "pharma",
     serviceType: "AI and automation for pharmaceutical sales and distribution",
     metaTitle: "الذكاء الاصطناعي لمبيعات الأدوية في مصر | محمد علي",
     metaDescription:
@@ -196,6 +197,7 @@ export const pharmaExpert: Record<Locale, ExpertContent> = {
     companyHref: "https://aisolutions-egypt.com",
   },
   en: {
+    share: "pharma",
     serviceType: "AI and automation for pharmaceutical sales and distribution",
     metaTitle: "Pharma AI Consultant in Egypt: Sales & Supply | Mohamed Ali",
     metaDescription:

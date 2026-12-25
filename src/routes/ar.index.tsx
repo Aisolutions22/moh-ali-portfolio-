@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import ArabicHome from "@/pages/ArabicHome";
 import { SITE_URL } from "@/lib/projects";
+import { shareImage } from "@/lib/expert-page";
 import {
   AR_HOME_URL,
   AR_SITE_DESCRIPTION,
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/ar/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: AR_SITE_TITLE },
       { name: "twitter:description", content: AR_SITE_DESCRIPTION },
+      ...shareImage("home", "ar", AR_SITE_TITLE),
     ],
     links: [{ rel: "canonical", href: AR_HOME_URL }, ...homeAlternates],
     scripts: [

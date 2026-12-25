@@ -644,7 +644,7 @@ const aboutSchema = (locale: Locale) => {
 };
 
 export const aboutHead = (locale: Locale) => ({
-  ...pageHead(about[locale], ABOUT_PATHS, locale),
+  ...pageHead(about[locale], ABOUT_PATHS, locale, "about"),
   scripts: [
     {
       type: "application/ld+json",

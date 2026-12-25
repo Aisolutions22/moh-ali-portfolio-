@@ -10,9 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as N8nExpertEgyptRouteImport } from './routes/n8n-expert-egypt'
+import { Route as PharmaAiConsultantEgyptRouteImport } from './routes/pharma-ai-consultant-egypt'
 import { Route as ArIndexRouteImport } from './routes/ar.index'
+import { Route as ArAboutRouteImport } from './routes/ar.about'
 import { Route as ArN8nExpertEgyptRouteImport } from './routes/ar.n8n-expert-egypt'
+import { Route as ArPharmaAiConsultantEgyptRouteImport } from './routes/ar.pharma-ai-consultant-egypt'
+import { Route as ArProjectsRouteImport } from './routes/ar.projects'
 import { Route as BlogWhatIsN8nAiAutomationRouteImport } from './routes/blog.what-is-n8n-ai-automation'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
@@ -22,9 +27,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const N8nExpertEgyptRoute = N8nExpertEgyptRouteImport.update({
   id: '/n8n-expert-egypt',
   path: '/n8n-expert-egypt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PharmaAiConsultantEgyptRoute = PharmaAiConsultantEgyptRouteImport.update({
+  id: '/pharma-ai-consultant-egypt',
+  path: '/pharma-ai-consultant-egypt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArIndexRoute = ArIndexRouteImport.update({
@@ -32,9 +47,25 @@ const ArIndexRoute = ArIndexRouteImport.update({
   path: '/ar/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArAboutRoute = ArAboutRouteImport.update({
+  id: '/ar/about',
+  path: '/ar/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArN8nExpertEgyptRoute = ArN8nExpertEgyptRouteImport.update({
   id: '/ar/n8n-expert-egypt',
   path: '/ar/n8n-expert-egypt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArPharmaAiConsultantEgyptRoute =
+  ArPharmaAiConsultantEgyptRouteImport.update({
+    id: '/ar/pharma-ai-consultant-egypt',
+    path: '/ar/pharma-ai-consultant-egypt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ArProjectsRoute = ArProjectsRouteImport.update({
+  id: '/ar/projects',
+  path: '/ar/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogWhatIsN8nAiAutomationRoute =
@@ -56,8 +87,13 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
+  '/pharma-ai-consultant-egypt': typeof PharmaAiConsultantEgyptRoute
+  '/ar/about': typeof ArAboutRoute
   '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
+  '/ar/pharma-ai-consultant-egypt': typeof ArPharmaAiConsultantEgyptRoute
+  '/ar/projects': typeof ArProjectsRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/ar/': typeof ArIndexRoute
@@ -65,8 +101,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
+  '/pharma-ai-consultant-egypt': typeof PharmaAiConsultantEgyptRoute
+  '/ar/about': typeof ArAboutRoute
   '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
+  '/ar/pharma-ai-consultant-egypt': typeof ArPharmaAiConsultantEgyptRoute
+  '/ar/projects': typeof ArProjectsRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/ar': typeof ArIndexRoute
@@ -75,8 +116,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
+  '/pharma-ai-consultant-egypt': typeof PharmaAiConsultantEgyptRoute
+  '/ar/about': typeof ArAboutRoute
   '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
+  '/ar/pharma-ai-consultant-egypt': typeof ArPharmaAiConsultantEgyptRoute
+  '/ar/projects': typeof ArProjectsRoute
   '/blog/what-is-n8n-ai-automation': typeof BlogWhatIsN8nAiAutomationRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/ar/': typeof ArIndexRoute
@@ -86,8 +132,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/n8n-expert-egypt'
+    | '/pharma-ai-consultant-egypt'
+    | '/ar/about'
     | '/ar/n8n-expert-egypt'
+    | '/ar/pharma-ai-consultant-egypt'
+    | '/ar/projects'
     | '/blog/what-is-n8n-ai-automation'
     | '/projects/$slug'
     | '/ar/'
@@ -95,8 +146,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/n8n-expert-egypt'
+    | '/pharma-ai-consultant-egypt'
+    | '/ar/about'
     | '/ar/n8n-expert-egypt'
+    | '/ar/pharma-ai-consultant-egypt'
+    | '/ar/projects'
     | '/blog/what-is-n8n-ai-automation'
     | '/projects/$slug'
     | '/ar'
@@ -104,8 +160,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/n8n-expert-egypt'
+    | '/pharma-ai-consultant-egypt'
+    | '/ar/about'
     | '/ar/n8n-expert-egypt'
+    | '/ar/pharma-ai-consultant-egypt'
+    | '/ar/projects'
     | '/blog/what-is-n8n-ai-automation'
     | '/projects/$slug'
     | '/ar/'
@@ -114,8 +175,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   N8nExpertEgyptRoute: typeof N8nExpertEgyptRoute
+  PharmaAiConsultantEgyptRoute: typeof PharmaAiConsultantEgyptRoute
+  ArAboutRoute: typeof ArAboutRoute
   ArN8nExpertEgyptRoute: typeof ArN8nExpertEgyptRoute
+  ArPharmaAiConsultantEgyptRoute: typeof ArPharmaAiConsultantEgyptRoute
+  ArProjectsRoute: typeof ArProjectsRoute
   BlogWhatIsN8nAiAutomationRoute: typeof BlogWhatIsN8nAiAutomationRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ArIndexRoute: typeof ArIndexRoute
@@ -131,11 +197,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/n8n-expert-egypt': {
       id: '/n8n-expert-egypt'
       path: '/n8n-expert-egypt'
       fullPath: '/n8n-expert-egypt'
       preLoaderRoute: typeof N8nExpertEgyptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pharma-ai-consultant-egypt': {
+      id: '/pharma-ai-consultant-egypt'
+      path: '/pharma-ai-consultant-egypt'
+      fullPath: '/pharma-ai-consultant-egypt'
+      preLoaderRoute: typeof PharmaAiConsultantEgyptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ar/': {
@@ -145,11 +225,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ar/about': {
+      id: '/ar/about'
+      path: '/ar/about'
+      fullPath: '/ar/about'
+      preLoaderRoute: typeof ArAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ar/n8n-expert-egypt': {
       id: '/ar/n8n-expert-egypt'
       path: '/ar/n8n-expert-egypt'
       fullPath: '/ar/n8n-expert-egypt'
       preLoaderRoute: typeof ArN8nExpertEgyptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/pharma-ai-consultant-egypt': {
+      id: '/ar/pharma-ai-consultant-egypt'
+      path: '/ar/pharma-ai-consultant-egypt'
+      fullPath: '/ar/pharma-ai-consultant-egypt'
+      preLoaderRoute: typeof ArPharmaAiConsultantEgyptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/projects': {
+      id: '/ar/projects'
+      path: '/ar/projects'
+      fullPath: '/ar/projects'
+      preLoaderRoute: typeof ArProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/what-is-n8n-ai-automation': {
@@ -178,8 +279,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   N8nExpertEgyptRoute: N8nExpertEgyptRoute,
+  PharmaAiConsultantEgyptRoute: PharmaAiConsultantEgyptRoute,
+  ArAboutRoute: ArAboutRoute,
   ArN8nExpertEgyptRoute: ArN8nExpertEgyptRoute,
+  ArPharmaAiConsultantEgyptRoute: ArPharmaAiConsultantEgyptRoute,
+  ArProjectsRoute: ArProjectsRoute,
   BlogWhatIsN8nAiAutomationRoute: BlogWhatIsN8nAiAutomationRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ArIndexRoute: ArIndexRoute,

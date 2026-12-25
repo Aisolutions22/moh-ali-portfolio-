@@ -1,11 +1,5 @@
-import {
-  ArrowLeft,
-  ArrowUpLeft,
-  Compass,
-  LayoutGrid,
-  Target,
-  Workflow,
-} from "lucide-react";
+import { ArrowLeft, Compass, LayoutGrid, Target, Workflow } from "lucide-react";
+import ArabicProjectCard from "@/components/ArabicProjectCard";
 import GeometricBackground from "@/components/GeometricBackground";
 import Navbar from "@/components/Navbar";
 import NightShift from "@/components/NightShift";
@@ -27,7 +21,6 @@ import {
   arBackground,
   arBackgroundNumbers,
   arFaqs,
-  arLovableProjects,
   arNeeds,
   arSelectedProjects,
   arServices,
@@ -35,6 +28,7 @@ import {
   arSteps,
   arTalks,
 } from "@/lib/arabic-content";
+import { arProjects } from "@/lib/arabic-projects";
 
 const serviceIcons = [Workflow, Target, Compass, LayoutGrid];
 
@@ -216,8 +210,8 @@ const SelectedProjects = () => (
       ))}
     </div>
     <p className="mt-8 text-center">
-      <Link to="/projects" className={linkClass}>
-        كل المشاريع (بالإنجليزية) <ArrowLeft size={15} aria-hidden="true" />
+      <Link to="/ar/projects" className={linkClass}>
+        كل المشاريع <ArrowLeft size={15} aria-hidden="true" />
       </Link>
     </p>
   </Section>
@@ -226,63 +220,11 @@ const SelectedProjects = () => (
 const LovableProjects = () => (
   <Section id="lovable" title="أنظمة بنيتها بـ Lovable">
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {arLovableProjects.map((project) => (
-        <article
-          key={project.title}
-          className="glass-card flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border/60"
-        >
-          <div className="aspect-[8/5] w-full overflow-hidden bg-muted">
-            <img
-              src={project.image}
-              alt={`صورة من ${project.title}`}
-              width={1200}
-              height={750}
-              loading="lazy"
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <div className="flex flex-1 flex-col p-5">
-            <span className="self-start rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              {project.type}
-            </span>
-            <h3 className="mt-3 text-base font-bold text-foreground">
-              <bdi>{project.title}</bdi>
-            </h3>
-            <p className="mb-5 mt-2 text-sm leading-relaxed text-muted-foreground">
-              {project.text}
-            </p>
-            {(project.url || project.caseStudy || project.private) && (
-              <div className="mt-auto flex flex-wrap items-center gap-3">
-                {project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-analytics-event="outbound_click"
-                    data-analytics-project={project.title}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-                  >
-                    زيارة الموقع <ArrowUpLeft size={14} aria-hidden="true" />
-                  </a>
-                )}
-                {project.caseStudy && (
-                  <Link
-                    to={project.caseStudy}
-                    className="inline-flex items-center rounded-full border border-primary px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
-                  >
-                    التفاصيل بالإنجليزية
-                  </Link>
-                )}
-                {project.private && (
-                  <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
-                    منصة خاصة
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-        </article>
-      ))}
+      {arProjects
+        .filter((project) => project.tool === "Lovable")
+        .map((project) => (
+          <ArabicProjectCard key={project.id} project={project} />
+        ))}
     </div>
   </Section>
 );

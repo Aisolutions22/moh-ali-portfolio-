@@ -9,7 +9,7 @@ import VibeCodingSection from "@/components/VibeCodingSection";
 const Projects = () => (
   <div className="min-h-screen">
     <GeometricBackground />
-    <Navbar />
+    <Navbar switchHref="/ar/projects" />
 
     <main className="pt-28 pb-24 px-6">
       <VibeCodingSection onProjectsPage />
@@ -129,7 +129,7 @@ const Projects = () => (
       </div>
     </main>
 
-    <SiteFooter />
+    <SiteFooter switchHref="/ar/projects" />
   </div>
 );
 

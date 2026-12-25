@@ -32,6 +32,7 @@ custom web apps built with Lovable (Vibe Coding).
 - [عن محمد علي](https://aisolutions-n8n.com/ar/about): نظرة سريعة، والمسيرة من 2010 حتى اليوم، والمهارات، والفعاليات، والجوائز، والتعليم.
 - [خبير أتمتة n8n في مصر](https://aisolutions-n8n.com/ar/n8n-expert-egypt): ماذا يبني بـ n8n، ومشاريع حقيقية، وكيف يبدأ المشروع.
 - [الذكاء الاصطناعي لمبيعات الأدوية](https://aisolutions-n8n.com/ar/pharma-ai-consultant-egypt): أتمتة وذكاء اصطناعي لشركات وموزعي الأدوية، وخبرته في السوق، وقواعد الأمان.
+- [المشاريع](https://aisolutions-n8n.com/ar/projects): 20 مشروعاً، مقسمة حسب الاحتياج.
 
 ## Projects
 

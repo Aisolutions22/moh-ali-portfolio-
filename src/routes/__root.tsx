@@ -37,6 +37,7 @@ const SITE_GRAPH = {
       name: "Mohamed Ali Hafez",
       alternateName: ["Mohamed Ali", "محمد علي حافظ"],
       url: "https://aisolutions-n8n.com/",
+      image: "https://aisolutions-n8n.com/images/mohamed-ali.webp",
       jobTitle: FOUNDER_TITLE,
       worksFor: COMPANY_REF,
       description: `Mohamed Ali Hafez is ${FOUNDER_BIO}`,

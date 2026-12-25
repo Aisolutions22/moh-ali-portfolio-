@@ -171,6 +171,9 @@ const Background = () => (
       <NumbersPanel items={arBackgroundNumbers} />
     </div>
     <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+      <Link to="/ar/about" className={linkClass}>
+        رحلتي من البداية <ArrowLeft size={15} aria-hidden="true" />
+      </Link>
       <Link to="/ar/pharma-ai-consultant-egypt" className={linkClass}>
         الذكاء الاصطناعي لمبيعات الأدوية{" "}
         <ArrowLeft size={15} aria-hidden="true" />

@@ -18,6 +18,7 @@ custom web apps built with Lovable (Vibe Coding).
 ## Pages
 
 - [Home](https://aisolutions-n8n.com/): Overview, capabilities, process, contact.
+- [About Mohamed Ali](https://aisolutions-n8n.com/about): Key facts, full career from 2010 to today, skills, talks, awards, education.
 - [n8n Automation Expert in Egypt](https://aisolutions-n8n.com/n8n-expert-egypt): What he builds with n8n, real projects, how a project starts, FAQ.
 - [Pharma AI Consultant in Egypt](https://aisolutions-n8n.com/pharma-ai-consultant-egypt): AI and automation for pharma sales and distribution, his record in the market, safety rules, FAQ.
 - [What is n8n AI automation](https://aisolutions-n8n.com/blog/what-is-n8n-ai-automation): Guide article.
@@ -28,6 +29,7 @@ custom web apps built with Lovable (Vibe Coding).
 محمد علي حافظ خبير في تطوير الأعمال والأتمتة بالذكاء الاصطناعي في القاهرة، ومؤسس AI Solutions Egypt. لديه أكثر من 13 عاماً في مبيعات وتوزيع الأدوية وخبرة عملية على SAP، ويبني أنظمة أتمتة باستخدام n8n وLovable لمشاريع التحول الرقمي في مصر والخليج.
 
 - [الرئيسية بالعربية](https://aisolutions-n8n.com/ar): الخدمات، والخلفية التجارية، والمشاريع، والأسئلة الشائعة.
+- [عن محمد علي](https://aisolutions-n8n.com/ar/about): نظرة سريعة، والمسيرة من 2010 حتى اليوم، والمهارات، والفعاليات، والجوائز، والتعليم.
 - [خبير أتمتة n8n في مصر](https://aisolutions-n8n.com/ar/n8n-expert-egypt): ماذا يبني بـ n8n، ومشاريع حقيقية، وكيف يبدأ المشروع.
 - [الذكاء الاصطناعي لمبيعات الأدوية](https://aisolutions-n8n.com/ar/pharma-ai-consultant-egypt): أتمتة وذكاء اصطناعي لشركات وموزعي الأدوية، وخبرته في السوق، وقواعد الأمان.
 

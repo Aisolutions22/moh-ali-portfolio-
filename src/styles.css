@@ -368,7 +368,7 @@
 
   /* The picture sets the height of the row and the buttons sit at its foot, so nothing jumps if the
      text wraps differently when the web fonts arrive. */
-  .hero-split :is(.ns, .rx) {
+  .hero-split :is(.ns, .rx, .jm) {
     min-height: 576px;
   }
 
@@ -1074,6 +1074,282 @@ html[lang="ar"] .rx-items strong {
   }
 }
 
+/* JourneyMap: the career as a metro map. Blue is sales, orange is systems and AI. */
+.jm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #cfe1ef;
+  border-radius: 28px;
+  padding: 22px 16px 14px;
+  text-align: start;
+  color: #0b2547;
+  background: #f4f9fd;
+  box-shadow: 0 24px 60px -28px rgb(8 26 53 / 0.45);
+}
+
+/* The Nile, as on every Cairo metro map. */
+.jm-nile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.jm-nile path {
+  fill: none;
+  stroke: #dcecf8;
+  stroke-width: 74;
+}
+
+.jm figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.jm figcaption strong {
+  flex-basis: 100%;
+  font-family: "Almarai", "Inter", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.jm figcaption span::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 8px;
+  margin-inline-end: 7px;
+  border-radius: 4px;
+  vertical-align: 1px;
+  background: #1277bd;
+}
+
+.jm figcaption .jm-systems::before {
+  background: #f07b22;
+}
+
+.jm-map {
+  position: relative;
+  margin-block: auto;
+  padding-top: 8px;
+}
+
+.jm-lines {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 0;
+}
+
+html[lang="ar"] .jm-lines {
+  transform: scaleX(-1);
+}
+
+.jm-lines path {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.jm-lines .jm-track {
+  stroke: #d3e1ec;
+}
+
+.jm-line {
+  stroke-dasharray: 1;
+  animation: rx-draw 4.4s 0.2s linear both;
+}
+
+.jm-lines .jm-line-systems {
+  stroke: #f07b22;
+}
+
+.jm-lines .jm-line-sales {
+  stroke: #1277bd;
+  animation-duration: 3.52s;
+  animation-delay: 1.08s;
+}
+
+.jm li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 78px;
+  padding-inline-start: 112px;
+  line-height: 1.45;
+}
+
+.jm li strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.jm li span {
+  font-size: 0.875rem;
+  color: #42566e;
+}
+
+/* The year is the station sign. */
+.jm time {
+  position: absolute;
+  top: calc(50% - 15px);
+  inset-inline-start: 25px;
+  width: 50px;
+  height: 30px;
+  border: 3px solid #0b2547;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  animation: jm-stop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.4) both;
+}
+
+.jm .jm-systems-stop time {
+  inset-inline-start: 5px;
+  border-color: #f07b22;
+}
+
+.jm .jm-sales-stop time {
+  inset-inline-start: 45px;
+  border-color: #1277bd;
+}
+
+.jm li:last-child time {
+  color: #fff;
+  background: #0b2547;
+}
+
+.jm li:last-child strong {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+@keyframes jm-stop {
+  from {
+    scale: 0.6;
+    opacity: 0.45;
+  }
+}
+
+/* The career in detail, in the colours of the same two lines. */
+.career li {
+  --stop: #1277bd;
+  position: relative;
+  display: grid;
+  gap: 6px 40px;
+  padding-bottom: 34px;
+  padding-inline-start: 34px;
+}
+
+.career li.career-systems {
+  --stop: #f07b22;
+}
+
+.career li.career-both {
+  --stop: linear-gradient(180deg, #1277bd 50%, #f07b22 50%);
+}
+
+.career li::before,
+.career li::after {
+  content: "";
+  position: absolute;
+}
+
+.career li::before {
+  top: 14px;
+  bottom: -14px;
+  inset-inline-start: 7px;
+  width: 2px;
+  background: #d3e1ec;
+}
+
+.career li:last-child {
+  padding-bottom: 0;
+}
+
+.career li:last-child::before {
+  display: none;
+}
+
+.career li::after {
+  top: 5px;
+  inset-inline-start: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--stop);
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.career-dates {
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.skill-group {
+  border-top: 6px solid #1277bd;
+  padding-top: 16px;
+}
+
+.skill-systems {
+  border-color: #f07b22;
+}
+
+.skill-both {
+  border-image: linear-gradient(to left, #f07b22 50%, #1277bd 50%) 1;
+}
+
+html[dir="ltr"] .skill-both {
+  border-image: linear-gradient(to right, #1277bd 50%, #f07b22 50%) 1;
+}
+
+.ask-ai {
+  display: grid;
+  gap: 26px;
+  align-items: center;
+  border-radius: 28px;
+  padding: 34px 24px;
+  color: #fff;
+  background:
+    radial-gradient(420px 260px at 100% 110%, rgb(240 123 34 / 0.75), transparent 70%),
+    radial-gradient(460px 300px at 0% 0%, rgb(31 180 236 / 0.4), transparent 70%),
+    #0b2547;
+}
+
+.ask-ai ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ask-ai a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 15px 18px;
+  font-weight: 600;
+  color: #0b2547;
+  background: #fff;
+  transition: background-color 0.25s;
+}
+
+.ask-ai a:hover {
+  background: #ffe6d1;
+}
+
 @media (min-width: 640px) {
   .ns {
     padding: 28px 28px 18px;
@@ -1090,6 +1366,25 @@ html[lang="ar"] .rx-items strong {
   .rx-paper {
     padding: 20px 26px 22px;
   }
+
+  .jm {
+    padding: 26px 26px 18px;
+  }
+
+  .jm figcaption strong {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .career li {
+    grid-template-columns: 210px 1fr;
+  }
+
+  .ask-ai {
+    grid-template-columns: 1fr minmax(0, 420px);
+    padding: 48px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1100,6 +1395,7 @@ html[lang="ar"] .rx-items strong {
   .ns::before,
   .ns *,
   .rx *,
+  .jm *,
   .wf-canvas,
   .wf-label {
     animation: none !important;

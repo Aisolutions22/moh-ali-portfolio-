@@ -206,7 +206,20 @@ export const arSteps = [
   },
 ];
 
+export const MEETUP_POSTER = "/images/capabilities/n8n-architecture.webp";
+
+// The first one has his speaker poster and takes the full width.
 export const arTalks = [
+  {
+    date: "31 يوليو 2026",
+    title: "n8n Cairo Meetup #2",
+    text: "متحدث: «Beyond Chatbots: End-to-End Learning»، وكنت واحداً من 8 مشاركين اختيروا للعرض.",
+    image: MEETUP_POSTER,
+    links: [
+      { label: "صفحة الفعالية", href: "https://luma.com/n8n-qm4x" },
+      { label: "المنشور", href: "https://lnkd.in/p/e2RMGsQN" },
+    ],
+  },
   {
     date: "22 أغسطس 2026",
     title: "Google I/O Extended New Cairo",
@@ -229,19 +242,11 @@ export const arTalks = [
       },
     ],
   },
-  {
-    date: "31 يوليو 2026",
-    title: "n8n Cairo Meetup #2",
-    text: "متحدث: «Beyond Chatbots: End-to-End Learning»، وكنت واحداً من 8 مشاركين اختيروا للعرض.",
-    links: [
-      { label: "صفحة الفعالية", href: "https://luma.com/n8n-qm4x" },
-      { label: "المنشور", href: "https://lnkd.in/p/e2RMGsQN" },
-    ],
-  },
 ] as {
   date: string;
   title: string;
   text: string;
+  image?: string;
   links: { label: string; href?: string; to?: string }[];
 }[];
 

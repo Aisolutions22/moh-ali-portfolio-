@@ -13,6 +13,7 @@ import {
   WHATSAPP_URL,
 } from "@/components/PageBlocks";
 import { Link } from "@/lib/router-compat";
+import { MEETUP_POSTER } from "@/lib/arabic-content";
 import { n8nExpert, N8N_EXPERT_PATHS } from "@/lib/n8n-expert";
 import { projects } from "@/lib/projects";
 import { COMPANY_NAME } from "@/lib/site-content";
@@ -158,7 +159,17 @@ const N8nExpert = ({ locale }: { locale: "en" | "ar" }) => {
         </Section>
 
         <Section id="why" title={c.whyTitle}>
-          <CheckList items={c.why} />
+          <div className="grid items-center gap-6 lg:grid-cols-2">
+            <img
+              src={MEETUP_POSTER}
+              alt={c.whyImageAlt}
+              width={1920}
+              height={1080}
+              loading="lazy"
+              className="aspect-video w-full rounded-2xl object-cover"
+            />
+            <CheckList items={c.why} columns={false} />
+          </div>
         </Section>
 
         <Section id="faq" title={c.faqTitle} narrow>

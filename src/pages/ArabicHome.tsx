@@ -306,36 +306,50 @@ const LovableProjects = () => (
 
 const Talks = () => (
   <Section id="talks" title="فعاليات ومشاركات">
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+    <div className="grid gap-6 md:grid-cols-2">
       {arTalks.map((talk) => (
         <article
           key={talk.title}
-          className="glass-card rounded-2xl border border-border/60 p-6"
+          className={`glass-card overflow-hidden rounded-2xl border border-border/60 ${
+            talk.image ? "md:col-span-2 md:grid md:grid-cols-2" : ""
+          }`}
         >
-          <p className="mb-3 text-sm font-medium text-primary">{talk.date}</p>
-          <h3 className="mb-3 text-lg font-bold text-foreground">
-            <bdi>{talk.title}</bdi>
-          </h3>
-          <p className="leading-relaxed text-muted-foreground">{talk.text}</p>
-          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            {talk.links.map((link) =>
-              link.to ? (
-                <Link key={link.label} to={link.to} className={linkClass}>
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  {link.label}
-                </a>
-              ),
-            )}
-          </p>
+          {talk.image && (
+            <img
+              src={talk.image}
+              alt="محمد علي متحدثاً في n8n Cairo Meetup #2، 31 يوليو 2026"
+              width={1920}
+              height={1080}
+              loading="lazy"
+              className="aspect-video w-full object-cover"
+            />
+          )}
+          <div className="self-center p-6 md:p-8">
+            <p className="mb-3 text-sm font-medium text-primary">{talk.date}</p>
+            <h3 className="mb-3 text-lg font-bold text-foreground md:text-xl">
+              <bdi>{talk.title}</bdi>
+            </h3>
+            <p className="leading-relaxed text-muted-foreground">{talk.text}</p>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              {talk.links.map((link) =>
+                link.to ? (
+                  <Link key={link.label} to={link.to} className={linkClass}>
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {link.label}
+                  </a>
+                ),
+              )}
+            </p>
+          </div>
         </article>
       ))}
     </div>

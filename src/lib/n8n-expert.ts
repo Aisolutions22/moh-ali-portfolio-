@@ -58,6 +58,7 @@ export interface N8nExpertContent {
   startTitle: string;
   start: Item[];
   whyTitle: string;
+  whyImageAlt: string;
   why: string[];
   faqTitle: string;
   faqs: Faq[];
@@ -170,6 +171,7 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
       { title: "التسليم", text: "شرح لفريقك، ومتابعة بعد التشغيل." },
     ],
     whyTitle: "لماذا تتعامل معي؟",
+    whyImageAlt: "محمد علي متحدثاً في n8n Cairo Meetup #2، 31 يوليو 2026",
     why: [
       "أفهم المبيعات والتشغيل قبل التقنية: أكثر من 13 عاماً في مبيعات وتوزيع الأدوية، وقيادة مبيعات بمستهدف سنوي 1.2 مليار جنيه.",
       "خبرة عملية على SAP وأنظمة ERP وCRM، فأعرف كيف تُدخل البيانات فعلاً كل يوم.",
@@ -336,6 +338,7 @@ export const n8nExpert: Record<"en" | "ar", N8nExpertContent> = {
       },
     ],
     whyTitle: "Why work with me?",
+    whyImageAlt: "Mohamed Ali, speaker at n8n Cairo Meetup #2, 31 July 2026",
     why: [
       "I come from sales and operations, not only technology: 13+ years in pharmaceutical sales and distribution, including leading sales against an annual target of EGP 1.2 billion.",
       "Hands-on experience with SAP, ERP and CRM systems, so I know how data is really entered every day.",

@@ -14,7 +14,8 @@ export interface SiteNav {
   servicesLabel: string;
   services: NavItem[];
   projects: NavItem;
-  lovable: NavItem;
+  /** The two halves that open under "Projects". */
+  projectKinds: { lovable: NavItem; n8n: NavItem };
   /** Pages that are only in the footer. */
   more: NavItem[];
   contact: NavItem;
@@ -42,13 +43,29 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
         href: "/pharma-ai-consultant-egypt",
       },
       {
+        label: "Websites and apps",
+        text: "Built with Lovable",
+        href: "/#lovable",
+      },
+      {
         label: "All capabilities",
         text: "From strategy to shipped product",
         href: "/#capabilities",
       },
     ],
     projects: { label: "Projects", href: "/projects" },
-    lovable: { label: "Lovable", href: "/#vibe-coding-projects" },
+    projectKinds: {
+      lovable: {
+        label: "Lovable projects",
+        text: "Websites, apps and stores",
+        href: "/projects#vibe-coding-projects",
+      },
+      n8n: {
+        label: "n8n projects",
+        text: "AI agents and automation",
+        href: "/projects#case-studies",
+      },
+    },
     more: [
       {
         label: "Guide: n8n AI automation",
@@ -80,13 +97,29 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
         href: "/ar/pharma-ai-consultant-egypt",
       },
       {
+        label: "مواقع وتطبيقات",
+        text: "مبنية بـ Lovable",
+        href: "/ar#lovable",
+      },
+      {
         label: "كل الخدمات",
         text: "من الاستراتيجية إلى نظام يعمل",
         href: "/ar#services",
       },
     ],
     projects: { label: "المشاريع", href: "/ar/projects" },
-    lovable: { label: "Lovable", href: "/ar#lovable" },
+    projectKinds: {
+      lovable: {
+        label: "مشاريع Lovable",
+        text: "مواقع وتطبيقات ومتاجر",
+        href: "/ar/projects#lovable",
+      },
+      n8n: {
+        label: "مشاريع n8n",
+        text: "وكلاء ذكاء اصطناعي وأتمتة",
+        href: "/ar/projects#n8n",
+      },
+    },
     more: [
       { label: "فعاليات ومشاركات", href: "/ar#talks" },
       { label: "أسئلة شائعة", href: "/ar#faq" },

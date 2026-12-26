@@ -10,6 +10,7 @@ import {
 import { Link, useLocation } from "@/lib/router-compat";
 import iconAsset from "@/assets/icon-color.png.asset.json";
 import LovableBadge from "@/components/LovableBadge";
+import ProjectHalves from "@/components/ProjectHalves";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import {
   CV_FILENAME,
@@ -51,14 +52,18 @@ const linkClass = (current: boolean) =>
 
 // Opens on hover with a mouse, and on a click or tap everywhere else. The links are always in the
 // HTML, so search engines and AI crawlers see them too.
-const ServicesMenu = ({
+const HeaderMenu = ({
+  id,
   label,
-  items,
-  pathname,
+  current,
+  panelClass,
+  children,
 }: {
+  id: string;
   label: string;
-  items: NavItem[];
-  pathname: string;
+  current: boolean;
+  panelClass: string;
+  children: (close: () => void) => React.ReactNode;
 }) => {
   const [open, setOpen] = useState(false);
   const hovering = useRef(false);
@@ -81,9 +86,9 @@ const ServicesMenu = ({
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="services-menu"
+        aria-controls={id}
         onClick={() => setOpen((o) => hovering.current || !o)}
-        className={`inline-flex items-center gap-1 ${linkClass(items.some((i) => i.href === pathname))}`}
+        className={`inline-flex items-center gap-1 ${linkClass(current)}`}
       >
         {label}
         <ChevronDown
@@ -93,28 +98,12 @@ const ServicesMenu = ({
         />
       </button>
       <div
-        id="services-menu"
-        className={`absolute start-0 top-full pt-3 ${open ? "" : "hidden"}`}
+        id={id}
+        className={`absolute top-full pt-3 ${panelClass} ${open ? "" : "hidden"}`}
       >
-        <ul className="w-72 rounded-2xl border border-border bg-background p-2 shadow-[0_18px_44px_-14px_rgb(8_26_53/0.3)]">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link
-                to={item.href}
-                onClick={() => setOpen(false)}
-                aria-current={item.href === pathname ? "page" : undefined}
-                className="block rounded-xl px-4 py-2.5 transition-colors duration-200 hover:bg-accent"
-              >
-                <span className="block text-sm font-semibold text-foreground">
-                  {item.label}
-                </span>
-                <span className="mt-0.5 block text-sm text-muted-foreground">
-                  {item.text}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="rounded-2xl border border-border bg-background p-2 shadow-[0_18px_44px_-14px_rgb(8_26_53/0.3)]">
+          {children(() => setOpen(false))}
+        </div>
       </div>
     </div>
   );
@@ -169,7 +158,7 @@ const Navbar = ({
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-2.5 flex items-center justify-between">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-7">
           <Link to={nav.home} className="flex items-center gap-2.5">
             <img
               src={iconAsset.url}
@@ -182,17 +171,10 @@ const Navbar = ({
               {nav.brand}
             </span>
           </Link>
-          <LovableBadge className="hidden h-9 sm:block" />
+          <LovableBadge className="hidden h-11 sm:block" />
         </div>
 
         <div className="hidden lg:flex items-center gap-6">
-          <Link
-            to={nav.home}
-            aria-current={pathname === nav.home ? "page" : undefined}
-            className={linkClass(pathname === nav.home)}
-          >
-            {t.home}
-          </Link>
           <Link
             to={nav.about.href}
             aria-current={isCurrent(nav.about.href) ? "page" : undefined}
@@ -200,37 +182,48 @@ const Navbar = ({
           >
             {nav.about.label}
           </Link>
-          <ServicesMenu
+          <HeaderMenu
+            id="services-menu"
             label={nav.servicesLabel}
-            items={nav.services}
-            pathname={pathname}
-          />
-          {[nav.projects, nav.lovable].map((l) => (
-            <Link
-              key={l.href}
-              to={l.href}
-              aria-current={isCurrent(l.href) ? "page" : undefined}
-              className={linkClass(isCurrent(l.href))}
-            >
-              {l.label}
-            </Link>
-          ))}
-
-          {/* From 1280px up; below that the badge takes their place, and they stay in the footer. */}
-          <span className="hidden items-center gap-3.5 xl:flex">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="text-muted-foreground hover:text-primary transition-colors duration-200"
-              >
-                <Icon size={18} />
-              </a>
-            ))}
-          </span>
+            current={nav.services.some((item) => item.href === pathname)}
+            panelClass="start-0 w-72"
+          >
+            {(closeMenu) => (
+              <ul>
+                {nav.services.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      to={item.href}
+                      onClick={closeMenu}
+                      aria-current={item.href === pathname ? "page" : undefined}
+                      className="block rounded-xl px-4 py-2.5 transition-colors duration-200 hover:bg-accent"
+                    >
+                      <span className="block text-sm font-semibold text-foreground">
+                        {item.label}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-muted-foreground">
+                        {item.text}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </HeaderMenu>
+          <HeaderMenu
+            id="projects-menu"
+            label={nav.projects.label}
+            current={isCurrent(nav.projects.href)}
+            panelClass="left-1/2 w-[600px] -translate-x-1/2"
+          >
+            {(closeMenu) => (
+              <ProjectHalves
+                items={nav.projectKinds}
+                locale={locale}
+                onChoose={closeMenu}
+              />
+            )}
+          </HeaderMenu>
           <a
             href={CV_URL}
             download={CV_FILENAME}
@@ -286,9 +279,14 @@ const Navbar = ({
               <MobileLink key={item.href} item={item} inset />
             ))}
           </div>
-          {[nav.projects, nav.lovable].map((item) => (
-            <MobileLink key={item.href} item={item} />
-          ))}
+          <p className="pb-2.5 pt-1.5 font-medium text-foreground">
+            {nav.projects.label}
+          </p>
+          <ProjectHalves
+            items={nav.projectKinds}
+            locale={locale}
+            onChoose={close}
+          />
 
           <div className="mt-4 grid grid-cols-2 gap-3 text-sm font-medium">
             <a
@@ -322,7 +320,7 @@ const Navbar = ({
               </a>
             ))}
           </div>
-          <LovableBadge className="mx-auto mt-5 block h-12 w-fit" />
+          <LovableBadge className="mx-auto mt-4 block h-16 w-fit" />
         </div>
       )}
     </nav>

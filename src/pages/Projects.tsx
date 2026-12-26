@@ -103,7 +103,7 @@ const Projects = () => (
                     <ArrowRight size={14} />
                   </Link>
                   <a
-                    href="https://ai-marketing-solutions.lovable.app/"
+                    href="https://ai-marketing-solutions.lovable.app/?lang=en"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 rounded-full border border-primary text-primary px-4 py-2 text-sm font-medium hover:bg-primary/10 transition-colors"

@@ -88,9 +88,9 @@ export const arBackgroundNumbers = [
 export const arSelectedProjects = [
   {
     slug: "ai-marketing-ecommerce-automation",
-    image: "/images/projects/ai-marketing-ecommerce-automation.webp",
+    image: "/images/projects/ai-marketing-ecommerce-automation-v2.webp",
     title: "نظام تسويق ومتجر إلكتروني بالذكاء الاصطناعي",
-    text: "يربط المتجر (Shopify أو WooCommerce) بوكلاء ذكاء اصطناعي تكتب الحملات وتجدولها، وترد على المهتمين، وتعرض الإيراد وتكلفة العميل في لوحة واحدة.",
+    text: "تصور توضيحي لمتجر إلكتروني: الأتمتة تنفّذ، والذكاء الاصطناعي يقترح، والإنسان يقرّر، والمقياس هو صافي الربح.",
   },
   {
     slug: "whatsapp-business-sales-agent",
@@ -182,8 +182,8 @@ export const arLovableProjects: ArLovableProject[] = [
   {
     title: "AI Marketing Solutions",
     type: "عرض تفاعلي",
-    text: "عرض تفاعلي يقارن التسويق اليدوي بمحرك نمو بالذكاء الاصطناعي، وفيه رحلة العميل وحاسبة للأثر المالي.",
-    image: "/images/lovable/ai-marketing-card.webp",
+    text: "عرض تفاعلي توضيحي: توافق على قرار ميزانية أو ترفضه، وتتابع رحلة الطلب، وتحسب صافي الربح. الأرقام توضيحية.",
+    image: "/images/lovable/ai-marketing-card-v2.webp",
     url: "https://ai-marketing-solutions.lovable.app",
   },
   {

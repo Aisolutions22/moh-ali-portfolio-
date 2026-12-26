@@ -21,13 +21,13 @@ export const projects: Project[] = [
     sector: "AI Marketing",
     title: "AI-Driven Marketing & E-commerce Automation System",
     shortDescription:
-      "A full marketing ecosystem that replaces traditional media buying with an autonomous AI growth engine.",
+      "A concept demo for online stores: automation, an AI agent and a person share the marketing work, with net profit as the number that matters.",
     fullDescription: [
-      "A comprehensive automated marketing ecosystem built to run brand growth without a traditional media-buying team. The system connects the store (Shopify or WooCommerce) to an AI layer that handles audience engagement, content, lead nurturing, and reporting end-to-end.",
-      "Product feeds, customer events, and ad performance data are pulled into n8n workflows, enriched, and passed to AI agents that write and schedule campaign creative, respond to inbound interest across channels, and segment buyers by behaviour rather than static lists.",
-      "Every action is logged to an automated dashboard, so the owner sees revenue, cost per acquisition, and pipeline movement daily without a single manual report. The result is a growth engine that compounds instead of a monthly ad retainer.",
+      "A concept case study for e-commerce owners. A store can sell well and still lose money: a losing ad keeps running overnight, unconfirmed cash-on-delivery orders come back, and ROAS ignores product cost and returns.",
+      "The design splits the work in three. n8n automation collects ad and store numbers, confirms orders on WhatsApp and raises alerts. An AI agent, connected to the tools through MCP with limited permissions, explains what changed and drafts budget proposals and content. A person approves spend changes, publishes the content and runs the campaigns.",
+      "In the live demo you can approve or reject a sample budget decision, follow an order from the ad to a repeat sale, and estimate net profit after product cost, ads and returns, in Arabic or English. It uses sample data, and all figures are illustrative, not client results.",
     ],
-    images: ["/images/projects/ai-marketing-ecommerce-automation.webp", "/images/projects/ai-marketing-ecommerce-automation-workflow.webp"],
+    images: ["/images/projects/ai-marketing-ecommerce-automation-v2.webp", "/images/projects/ai-marketing-ecommerce-automation-workflow-v2.webp"],
     videoUrl: "",
     tags: ["AI", "n8n", "Shopify", "WooCommerce", "Marketing AI"],
     flagship: true,

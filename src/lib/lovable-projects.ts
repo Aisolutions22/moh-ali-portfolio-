@@ -36,6 +36,14 @@ export const lovableProjects: LovableProject[] = [
     private: true,
   },
   {
+    title: "Ai Tasks Solutions",
+    type: "Task management",
+    description:
+      "Arabic-first task system for teams: every task has an owner, a due date and its own thread, with roles for owner, manager and employee, email alerts and a Google Sheets archive.",
+    image: "/images/lovable/ai-tasks.webp",
+    private: true,
+  },
+  {
     title: "Asir Fish Farming — Investor Partnership Platform",
     type: "Web app",
     description:
@@ -66,6 +74,28 @@ export const lovableProjects: LovableProject[] = [
       "Bilingual Arabic/English B2B website for a Saudi AI company, with an AI readiness assessment and an ROI calculator.",
     image: "/images/lovable/you-ai.webp",
     url: "https://you-ai.io",
+  },
+  {
+    title: "My Private AI",
+    type: "AI assistant",
+    description:
+      "An assistant that answers only from your own files: upload a PDF or Word document, ask in Arabic, and see the source in the file with every answer.",
+    image: "/images/lovable/my-private-ai.webp",
+  },
+  {
+    title: "AI Marketing Solutions",
+    type: "Interactive demo",
+    description:
+      "Interactive demo that compares manual marketing with an AI growth engine, with a customer journey and a financial impact calculator.",
+    image: "/images/lovable/ai-marketing.webp",
+    url: "https://ai-marketing-solutions.lovable.app",
+  },
+  {
+    title: "AI Solutions Egypt",
+    type: "Company website",
+    description: "My company's website in Arabic and English: services, industries and case studies.",
+    image: "/images/lovable/ai-solutions-egypt.webp",
+    url: "https://aisolutions-egypt.com",
   },
 ];
 

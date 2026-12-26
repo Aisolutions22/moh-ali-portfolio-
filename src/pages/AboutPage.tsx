@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Download,
 } from "lucide-react";
+import AboutLinks from "@/components/AboutLinks";
 import GeometricBackground from "@/components/GeometricBackground";
 import JourneyMap from "@/components/JourneyMap";
 import LovableBadge from "@/components/LovableBadge";
@@ -157,6 +158,10 @@ const AboutPage = ({ locale }: { locale: Locale }) => {
               <Out size={17} aria-hidden="true" />
             </a>
           </div>
+        </Section>
+
+        <Section id="more" title={c.moreTitle}>
+          <AboutLinks locale={locale} variant="page" />
         </Section>
 
         <Section id="career" title={c.careerTitle}>

@@ -1,3 +1,5 @@
+import { COMPANY_URL } from "@/lib/site-content";
+
 // The map of the site, in one place: the menu and the footer of every page are drawn from it, so
 // both languages keep the same pages in the same order.
 export interface NavItem {
@@ -6,11 +8,18 @@ export interface NavItem {
   text?: string;
 }
 
+export interface AboutItem extends NavItem {
+  kind: "about" | "company" | "cv" | "talks" | "article" | "faq" | "linkedin";
+  text: string;
+}
+
 export interface SiteNav {
   home: string;
   brand: string;
   logoAlt: string;
   about: NavItem;
+  /** What opens under "About": who he is, and everything that helps a visitor know him. */
+  aboutItems: AboutItem[];
   servicesLabel: string;
   services: NavItem[];
   projects: NavItem;
@@ -24,12 +33,60 @@ export interface SiteNav {
   otherLang: "ar" | "en";
 }
 
+export const LINKEDIN_URL = "https://www.linkedin.com/in/moh-ali-ai-solutions/";
+export const CV_URL = "/downloads/mohamed-ali-cv.pdf";
+export const CV_FILENAME = "Mohamed Ali.pdf";
+
 export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
   en: {
     home: "/",
     brand: "Mohamed Ali",
     logoAlt: "Mohamed Ali logo",
     about: { label: "About", href: "/about" },
+    aboutItems: [
+      {
+        kind: "about",
+        label: "About me",
+        text: "My story and experience",
+        href: "/about",
+      },
+      {
+        kind: "company",
+        label: "My company",
+        text: "AI Solutions Egypt website",
+        href: COMPANY_URL,
+      },
+      {
+        kind: "cv",
+        label: "CV",
+        text: "Download the PDF",
+        href: CV_URL,
+      },
+      {
+        kind: "talks",
+        label: "Talks and events",
+        text: "Meetups and hackathons",
+        href: "/#talks",
+      },
+      {
+        kind: "article",
+        label: "Article",
+        text: "What is n8n automation?",
+        href: "/blog/what-is-n8n-ai-automation",
+      },
+      {
+        kind: "faq",
+        label: "FAQ",
+        text: "How we work together",
+        href: "/#faq",
+      },
+      {
+        kind: "linkedin",
+        label: "LinkedIn",
+        text: "My profile and posts",
+        href: LINKEDIN_URL,
+      },
+    ],
     servicesLabel: "Services",
     services: [
       {
@@ -83,7 +140,51 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
     home: "/ar",
     brand: "محمد علي",
     logoAlt: "شعار محمد علي",
-    about: { label: "عني", href: "/ar/about" },
+    about: { label: "نبذة عني", href: "/ar/about" },
+    aboutItems: [
+      {
+        kind: "about",
+        label: "تعرّف عليّ أكثر",
+        text: "رحلتي وخبرتي وأدواتي",
+        href: "/ar/about",
+      },
+      {
+        kind: "company",
+        label: "شركتي",
+        text: "موقع AI Solutions Egypt",
+        href: COMPANY_URL,
+      },
+      {
+        kind: "cv",
+        label: "السيرة الذاتية",
+        text: "تحميل ملف PDF",
+        href: CV_URL,
+      },
+      {
+        kind: "talks",
+        label: "فعاليات ومشاركات",
+        text: "لقاءات وهاكاثونات",
+        href: "/ar#talks",
+      },
+      {
+        kind: "article",
+        label: "مقالات",
+        text: "ما هي أتمتة n8n؟ (بالإنجليزية)",
+        href: "/blog/what-is-n8n-ai-automation",
+      },
+      {
+        kind: "faq",
+        label: "أسئلة شائعة",
+        text: "من أنا، وكيف نعمل معاً",
+        href: "/ar#faq",
+      },
+      {
+        kind: "linkedin",
+        label: "LinkedIn",
+        text: "ملفي ومنشوراتي",
+        href: LINKEDIN_URL,
+      },
+    ],
     servicesLabel: "الخدمات",
     services: [
       {
@@ -133,7 +234,4 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
 
 export const WHATSAPP_URL = "https://wa.me/201038290203";
 export const EMAIL = "moh.ali@aisolutions-egypt.com";
-export const LINKEDIN_URL = "https://www.linkedin.com/in/moh-ali-ai-solutions/";
 export const FACEBOOK_URL = "https://www.facebook.com/aisolutionsegypt";
-export const CV_URL = "/downloads/mohamed-ali-cv.pdf";
-export const CV_FILENAME = "Mohamed Ali.pdf";

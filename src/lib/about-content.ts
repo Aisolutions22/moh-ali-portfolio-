@@ -42,6 +42,7 @@ export interface AboutContent {
     systems: string;
     stations: { year: string; title: string; text: string; line: Line }[];
   };
+  moreTitle: string;
   factsTitle: string;
   facts: { label: string; value: string }[];
   careerTitle: string;
@@ -152,6 +153,7 @@ export const about: Record<Locale, AboutContent> = {
         },
       ],
     },
+    moreTitle: "للتعرّف عليّ أكثر",
     factsTitle: "نظرة سريعة",
     facts: [
       { label: "العمل", value: "مؤسس AI Solutions Egypt" },
@@ -410,6 +412,7 @@ export const about: Record<Locale, AboutContent> = {
         },
       ],
     },
+    moreTitle: "Get to know me better",
     factsTitle: "At a glance",
     facts: [
       { label: "Work", value: "Founder of AI Solutions Egypt" },

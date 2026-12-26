@@ -1,20 +1,12 @@
 import { useRef, useState } from "react";
-import {
-  ChevronDown,
-  Download,
-  Facebook,
-  Linkedin,
-  Menu,
-  X,
-} from "lucide-react";
+import { ChevronDown, Facebook, Linkedin, Menu, X } from "lucide-react";
 import { Link, useLocation } from "@/lib/router-compat";
 import iconAsset from "@/assets/icon-color.png.asset.json";
+import AboutLinks from "@/components/AboutLinks";
 import LovableBadge from "@/components/LovableBadge";
 import ProjectHalves from "@/components/ProjectHalves";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import {
-  CV_FILENAME,
-  CV_URL,
   FACEBOOK_URL,
   LINKEDIN_URL,
   SITE_NAV,
@@ -25,8 +17,6 @@ import {
 const TEXT = {
   en: {
     home: "Home",
-    cv: "CV",
-    downloadCv: "Download CV",
     whatsapp: "WhatsApp",
     facebook: "Facebook",
     openMenu: "Open menu",
@@ -34,8 +24,6 @@ const TEXT = {
   },
   ar: {
     home: "الرئيسية",
-    cv: "السيرة الذاتية",
-    downloadCv: "تحميل السيرة الذاتية",
     whatsapp: "واتساب",
     facebook: "فيسبوك",
     openMenu: "افتح القائمة",
@@ -175,13 +163,16 @@ const Navbar = ({
         </div>
 
         <div className="hidden lg:flex items-center gap-6">
-          <Link
-            to={nav.about.href}
-            aria-current={isCurrent(nav.about.href) ? "page" : undefined}
-            className={linkClass(isCurrent(nav.about.href))}
+          <HeaderMenu
+            id="about-menu"
+            label={nav.about.label}
+            current={isCurrent(nav.about.href) || pathname.startsWith("/blog/")}
+            panelClass="left-1/2 w-[34rem] -translate-x-1/2"
           >
-            {nav.about.label}
-          </Link>
+            {(closeMenu) => (
+              <AboutLinks locale={locale} variant="menu" onChoose={closeMenu} />
+            )}
+          </HeaderMenu>
           <HeaderMenu
             id="services-menu"
             label={nav.servicesLabel}
@@ -214,7 +205,7 @@ const Navbar = ({
             id="projects-menu"
             label={nav.projects.label}
             current={isCurrent(nav.projects.href)}
-            panelClass="left-1/2 w-[600px] -translate-x-1/2"
+            panelClass="-end-40 w-[600px]"
           >
             {(closeMenu) => (
               <ProjectHalves
@@ -224,13 +215,6 @@ const Navbar = ({
               />
             )}
           </HeaderMenu>
-          <a
-            href={CV_URL}
-            download={CV_FILENAME}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-full border border-primary text-primary text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-          >
-            <Download size={15} /> {t.cv}
-          </a>
           <Link
             to={nav.contact.href}
             className="whitespace-nowrap px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-[hsl(var(--hover-deep))] hover:shadow-lg transition-all duration-300"
@@ -270,7 +254,12 @@ const Navbar = ({
       {open && (
         <div className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background border-t border-border/50 px-6 pb-6 pt-3 shadow-lg">
           <MobileLink item={{ label: t.home, href: nav.home }} />
-          <MobileLink item={nav.about} />
+          <p className="pb-1 pt-1.5 font-medium text-foreground">
+            {nav.about.label}
+          </p>
+          <div className="-mx-1">
+            <AboutLinks locale={locale} variant="menu" onChoose={close} />
+          </div>
           <p className="pt-1.5 font-medium text-foreground">
             {nav.servicesLabel}
           </p>
@@ -288,23 +277,13 @@ const Navbar = ({
             onChoose={close}
           />
 
-          <div className="mt-4 grid grid-cols-2 gap-3 text-sm font-medium">
-            <a
-              href={CV_URL}
-              download={CV_FILENAME}
-              onClick={close}
-              className="flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-primary px-3 py-2.5 text-primary"
-            >
-              <Download size={16} /> {t.cv}
-            </a>
-            <Link
-              to={nav.contact.href}
-              onClick={close}
-              className="flex items-center justify-center rounded-full bg-primary px-3 py-2.5 text-primary-foreground"
-            >
-              {nav.contact.label}
-            </Link>
-          </div>
+          <Link
+            to={nav.contact.href}
+            onClick={close}
+            className="mt-4 flex items-center justify-center rounded-full bg-primary px-3 py-2.5 text-sm font-medium text-primary-foreground"
+          >
+            {nav.contact.label}
+          </Link>
           <div className="mt-4 flex items-center justify-center gap-7">
             {socials.map(({ label, href, icon: Icon }) => (
               <a

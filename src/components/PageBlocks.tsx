@@ -84,13 +84,13 @@ export const NumbersPanel = ({
 }: {
   items: { value: string; unit?: string; label: string }[];
 }) => (
-  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-700 shadow-xl">
+  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#2b5389] shadow-xl">
     {items.map((n) => (
       <div
         key={n.label}
-        className="flex flex-col-reverse justify-end gap-2.5 bg-slate-900 p-5 md:p-7"
+        className="flex flex-col-reverse justify-end gap-2.5 bg-[#0b2648] p-5 md:p-7"
       >
-        <dt className="text-sm leading-relaxed text-slate-300">{n.label}</dt>
+        <dt className="text-sm leading-relaxed text-[#c9dcf3]">{n.label}</dt>
         <dd className="font-almarai text-2xl font-extrabold leading-tight text-white md:text-3xl">
           <bdi
             className="whitespace-nowrap"

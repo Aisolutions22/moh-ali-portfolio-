@@ -286,6 +286,28 @@
   animation-duration: 2s;
 }
 
+/* ---------- The neural network down both sides ---------- */
+
+/* As wide as the free space beside the content column (72rem and its 24px padding), and it fades
+   out before the text. */
+.neural {
+  position: absolute;
+  top: 0;
+  width: clamp(22px, calc((100vw - 72rem) / 2 - 10px), 330px);
+  height: 100%;
+}
+
+.neural-left {
+  left: 0;
+  mask-image: linear-gradient(to right, #000 45%, transparent);
+}
+
+.neural-right {
+  right: 0;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(to right, #000 45%, transparent);
+}
+
 /* ---------- Top of the pages: text beside a picture ---------- */
 
 /* Phone: name and headline, buttons, picture, then the long text. From 1024px the picture stands

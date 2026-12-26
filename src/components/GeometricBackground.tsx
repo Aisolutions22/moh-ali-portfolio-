@@ -1,107 +1,88 @@
 /**
- * Site background: soft blue light at the top, and thin circuit lines on both sides
- * taken from the lines and nodes inside the brain in the logo. Decorative only.
- * Lines show from 1280px up and stay inside the free margin beside the 72rem content column.
+ * Site background: soft blue light at the top, and a neural network down both sides of every page, in the
+ * blue and orange of the brain in the logo. Decorative only.
+ * The network fills whatever is free beside the 72rem content column and fades out before it, so it never
+ * runs behind the text: wide on a desktop, a thin strip of neurons on a phone.
  */
-type Trace = {
-  d: string;
-  x: number;
-  y: number;
-  accent?: boolean;
-  pulse?: number;
+type Point = [x: number, y: number];
+
+const HEIGHT = 900;
+// Layers of neurons, from the edge of the window inwards.
+const LAYERS: [x: number, neurons: number][] = [
+  [9, 13],
+  [58, 10],
+  [112, 11],
+  [172, 9],
+  [238, 8],
+  [306, 7],
+];
+
+/** The same "random" numbers on the server and in the browser. */
+const seeded = (seed: number) => () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
 };
 
-const left: Trace[] = [
-  { d: "M0 118H44L90 164H138", x: 138, y: 164, pulse: 9 },
-  { d: "M0 138H36L82 184H104", x: 104, y: 184, accent: true },
-  { d: "M0 158H28L74 204H80", x: 80, y: 204 },
-  { d: "M0 436H58L96 398H132", x: 132, y: 398 },
-  { d: "M0 456H66L104 418H110", x: 110, y: 418 },
-  { d: "M0 676H38L84 722H134", x: 134, y: 722, accent: true, pulse: 12 },
-  { d: "M0 696H30L76 742H100", x: 100, y: 742 },
-];
+const round = (n: number) => Math.round(n * 10) / 10;
 
-const right: Trace[] = [
-  { d: "M0 292H52L92 252H136", x: 136, y: 252 },
-  { d: "M0 312H60L100 272H108", x: 108, y: 272, accent: true },
-  { d: "M0 520H40L86 566H138", x: 138, y: 566, pulse: 10 },
-  { d: "M0 540H32L78 586H102", x: 102, y: 586 },
-  { d: "M0 560H24L70 606H76", x: 76, y: 606 },
-];
+const network = (seed: number) => {
+  const random = seeded(seed);
+  const layers = LAYERS.map(([x, count], depth) =>
+    Array.from({ length: count }, (_, i): Point => {
+      const step = HEIGHT / count;
+      return [
+        round(x + (random() - 0.5) * (depth ? 26 : 5)),
+        round(step * (i + 0.5) + (random() - 0.5) * step * 0.55),
+      ];
+    }),
+  );
+  const nearest = (from: Point, layer: Point[]) =>
+    [...layer].sort(
+      (a, b) => Math.abs(a[1] - from[1]) - Math.abs(b[1] - from[1]),
+    );
 
-// The drawing is 17.8vh wide (160 x 900). On narrower screens it slides outwards instead of going behind the text.
-const sideOffset = "min(0px, calc((100vw - 72rem) / 2 - 17.8vh - 1rem))";
+  const links = layers.flatMap((layer, depth) => {
+    const next = layers[depth + 1];
+    if (!next) return [];
+    return layer.flatMap((from) =>
+      nearest(from, next)
+        .slice(0, 2 + Math.round(random()))
+        .map((to) => `M${from}L${to}`),
+    );
+  });
 
-const Traces = ({
-  id,
-  items,
-  side,
-}: {
-  id: string;
-  items: Trace[];
-  side: "left" | "right";
-}) => (
-  <svg
-    viewBox="0 0 160 900"
-    className={`absolute top-0 hidden h-full w-auto xl:block ${side === "right" ? "-scale-x-100" : ""}`}
-    style={{ [side]: sideOffset }}
-    aria-hidden="true"
-    focusable="false"
-  >
-    <defs>
-      <linearGradient
-        id={id}
-        x1="0"
-        y1="0"
-        x2="0"
-        y2="900"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop offset="0" stopColor="#1fb4ec" />
-        <stop offset="1" stopColor="#1f5fae" />
-      </linearGradient>
-    </defs>
-    <g
-      fill="none"
-      stroke={`url(#${id})`}
-      strokeWidth="1.4"
-      strokeOpacity="0.36"
-      strokeLinejoin="round"
-    >
-      {items.map((t) => (
-        <path key={t.d} d={t.d} />
-      ))}
-    </g>
-    {items.map((t) => (
-      <rect
-        key={t.d}
-        x={t.x}
-        y={t.y - 4}
-        width="8"
-        height="8"
-        rx="2"
-        fill={t.accent ? "#f97316" : `url(#${id})`}
-        fillOpacity={t.accent ? 0.75 : 0.5}
-      />
-    ))}
-    {items.map((t) =>
-      t.pulse ? (
-        <circle
-          key={t.d}
-          r="2.4"
-          fill={t.accent ? "#f97316" : "#1fb4ec"}
-          className="motion-reduce:hidden"
-        >
-          <animateMotion
-            dur={`${t.pulse}s`}
-            repeatCount="indefinite"
-            path={t.d}
-          />
-        </circle>
-      ) : null,
-    )}
-  </svg>
-);
+  const dots = (points: Point[]) => points.map((p) => `M${p}h0`).join("");
+  const all = layers.flat();
+  const accents = all.filter((_, i) => i % 7 === 3);
+  const big = all.filter((_, i) => i % 7 !== 3 && i % 3 === 0);
+  const small = all.filter((_, i) => i % 7 !== 3 && i % 3 !== 0);
+
+  // A signal enters at the edge and hops from neuron to neuron, layer by layer.
+  const signals = [1, 5, 8, 11].map((start) => {
+    const first = layers[0]?.[start] ?? [0, 0];
+    const path = layers.slice(1).reduce<Point[]>(
+      (way, layer) => {
+        const near = nearest(way.at(-1) ?? first, layer);
+        return [...way, near[random() > 0.5 ? 1 : 0] ?? first];
+      },
+      [first],
+    );
+    return `M${path.join("L")}`;
+  });
+
+  return {
+    links: links.join(""),
+    big: dots(big),
+    small: dots(small),
+    accents: dots(accents),
+    signals,
+  };
+};
+
+const sides = [
+  { side: "left", ...network(7) },
+  { side: "right", ...network(23) },
+] as const;
 
 const GeometricBackground = () => (
   <div
@@ -115,8 +96,56 @@ const GeometricBackground = () => (
           "radial-gradient(70rem 34rem at 50% -12rem, rgb(31 180 236 / 0.2), transparent 72%), linear-gradient(to bottom, #f6fbfe, #ffffff 55%)",
       }}
     />
-    <Traces id="traces-left" items={left} side="left" />
-    <Traces id="traces-right" items={right} side="right" />
+    {sides.map(({ side, links, big, small, accents, signals }) => (
+      <svg
+        key={side}
+        viewBox={`0 0 330 ${HEIGHT}`}
+        preserveAspectRatio="xMinYMid slice"
+        className={`neural neural-${side}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient
+            id={`neural-${side}`}
+            x1="0"
+            y1="0"
+            x2="0"
+            y2={HEIGHT}
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stopColor="#1fb4ec" />
+            <stop offset="1" stopColor="#1f5fae" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke={`url(#neural-${side})`} strokeLinecap="round">
+          <path d={links} strokeWidth="1" strokeOpacity="0.3" />
+          <path d={small} strokeWidth="5.5" strokeOpacity="0.6" />
+          <path d={big} strokeWidth="9" strokeOpacity="0.75" />
+          <path
+            d={accents}
+            stroke="#f97316"
+            strokeWidth="8"
+            strokeOpacity="0.85"
+          />
+        </g>
+        {signals.map((path, i) => (
+          <circle
+            key={path}
+            r="3"
+            fill={i % 2 ? "#f97316" : "#1fb4ec"}
+            className="motion-reduce:hidden"
+          >
+            <animateMotion
+              dur={`${7 + i * 1.7}s`}
+              begin={`${i * -2.3}s`}
+              repeatCount="indefinite"
+              path={path}
+            />
+          </circle>
+        ))}
+      </svg>
+    ))}
   </div>
 );
 

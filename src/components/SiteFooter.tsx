@@ -72,7 +72,7 @@ const SiteFooter = ({
   const t = TEXT[locale];
 
   return (
-    <footer className="mt-10 border-t border-border bg-gradient-to-b from-background to-[#e6f2fb] px-6 pb-28 pt-12 text-sm leading-relaxed md:pb-12">
+    <footer className="mt-10 border-t border-border bg-gradient-to-b from-transparent to-[#cfe6f6]/60 px-6 pb-28 pt-12 text-sm leading-relaxed md:pb-12">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <Link to={nav.home} className="inline-flex items-center gap-2.5">

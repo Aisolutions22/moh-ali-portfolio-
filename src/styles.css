@@ -1687,7 +1687,8 @@ html[dir="ltr"] .skill-both {
   }
 }
 
-/* Lovable: the page builds itself, the pointer presses its button, and the badge arrives. */
+/* Lovable: the page builds itself and the pointer presses its button. The badge stands still beside it:
+   Lovable's badges may not be animated. */
 .ph-lovable {
   background: linear-gradient(150deg, #ffeedf, #ffc9a3);
 }
@@ -1715,7 +1716,6 @@ html[dir="ltr"] .skill-both {
   bottom: 8%;
   width: 46%;
   height: auto;
-  animation: ph-pop 0.5s 1.1s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
 }
 
 /* n8n: a message runs along the wires, through the centre, to two systems. */

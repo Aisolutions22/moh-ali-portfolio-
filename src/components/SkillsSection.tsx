@@ -124,12 +124,9 @@ const SkillsSection = () => (
           </MotionLink>
         ))}
 
-        <motion.div
+        {/* No entrance motion here: the card carries Lovable's badges, which may not be animated. */}
+        <div
           id="lovable"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.4, delay: 0.08 }}
           className="scroll-mt-16 flex flex-col gap-8 py-10 md:flex-row-reverse md:items-center"
         >
           <div className="w-full md:w-1/2">
@@ -160,7 +157,7 @@ const SkillsSection = () => (
               See My Lovable Projects <ArrowUpRight size={14} />
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Supporting capabilities: no visual proof asset, lighter card treatment */}

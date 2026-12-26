@@ -7,15 +7,16 @@ import type { NavItem } from "@/lib/site-nav";
 // What opens under "Projects": one half for what he builds with Lovable, one for what he automates with
 // n8n. Each half plays its own short scene when the menu opens and again when the pointer reaches it.
 // Marks: Lovable's heart may not be used on its own, so its half carries the official expert badge,
-// untouched. The n8n symbol is the one from n8n's brand guidelines (October 2026), in its own pink.
+// untouched and standing still (only the drawing behind it moves). The n8n symbol is the one from
+// n8n's brand guidelines (October 2026), in its own pink.
 
 const N8N_SYMBOL =
   "M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6";
 
 /** A page that puts itself together, block by block, until the button is pressed. */
-const LovableScene = () => (
+const LovableScene = ({ play }: { play: number }) => (
   <span className="ph-scene ph-lovable" dir="ltr">
-    <svg viewBox="0 0 276 156" aria-hidden="true">
+    <svg key={play} viewBox="0 0 276 156" aria-hidden="true">
       <rect x="26" y="18" width="186" height="160" rx="12" fill="#fff" />
       <path
         d="M38 18h162a12 12 0 0 1 12 12v10H26V30a12 12 0 0 1 12-12Z"
@@ -106,8 +107,8 @@ const LovableScene = () => (
 );
 
 /** A message comes in, runs through n8n, and reaches two systems. */
-const N8nScene = () => (
-  <span className="ph-scene ph-n8n" dir="ltr">
+const N8nScene = ({ play }: { play: number }) => (
+  <span key={play} className="ph-scene ph-n8n" dir="ltr">
     <svg viewBox="0 0 276 156" aria-hidden="true">
       {[
         "M62 78H112",
@@ -171,9 +172,9 @@ const ProjectHalves = ({
             }
           >
             {kind === "lovable" ? (
-              <LovableScene key={plays.lovable} />
+              <LovableScene play={plays.lovable} />
             ) : (
-              <N8nScene key={plays.n8n} />
+              <N8nScene play={plays.n8n} />
             )}
             <span className="ph-label">
               <strong>

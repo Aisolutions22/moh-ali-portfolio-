@@ -1,7 +1,7 @@
 // The official badges Lovable issues to certified experts, exactly as downloaded from the partner portal
 // (kit: "08 Lovable Badges and Logo Kit" in the My Website folder).
 // Rules (partner portal, checked 25 Dec 2026): show them only while the certification is active (this one
-// runs to 24 Dec 2027), never recolour, crop or redraw them, and never use the Lovable logo on its own.
+// runs to 24 Dec 2027), never recolour, crop, animate or redraw them, and never use the Lovable logo on its own.
 // These are the versions for light backgrounds. They link to the public partner profile, which proves them.
 import { LOVABLE_PROFILE_URL } from "@/lib/site-content";
 

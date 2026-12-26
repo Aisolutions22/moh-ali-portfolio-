@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import ArabicProjectCard from "@/components/ArabicProjectCard";
 import GeometricBackground from "@/components/GeometricBackground";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import { ContactBlock } from "@/components/PageBlocks";
+import { useLocation, useNavigate } from "@/lib/router-compat";
 import {
   arProjectGroups,
   arProjects,
@@ -15,34 +16,58 @@ import {
 
 const groups = Object.entries(arProjectGroups) as [ProjectGroup, string][];
 
-const ArabicProjects = () => {
-  const [group, setGroup] = useState<ProjectGroup | null>(null);
-  const shown = group
-    ? arProjects.filter((p) => p.group === group)
-    : arProjects;
+// One choice at a time: everything, one tool (what the "Projects" menu opens), or one need.
+type Filter = "all" | "Lovable" | "n8n" | ProjectGroup;
 
-  // Where the browser can, the cards glide to their new places instead of jumping.
-  const choose = (next: ProjectGroup | null) => {
+const matches = (filter: Filter) =>
+  arProjects.filter(
+    (p) => filter === "all" || p.tool === filter || p.group === filter,
+  );
+
+// Each choice has its own address (#lovable, #n8n, #health…), so it can be opened from the menu,
+// from another page, or from a link sent to a client.
+const filters: Filter[] = ["Lovable", "n8n", ...groups.map(([id]) => id)];
+const fromHash = (hash: string): Filter =>
+  filters.find((f) => f.toLowerCase() === hash) ?? "all";
+
+const ArabicProjects = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [filter, setFilter] = useState<Filter>("all");
+  const shown = matches(filter);
+
+  // Read after the page is up: the server never sees the part after "#".
+  useEffect(() => setFilter(fromHash(location.hash)), [location.hash]);
+
+  const choose = (next: Filter) => {
+    const apply = () => {
+      flushSync(() => setFilter(next));
+      navigate(next === "all" ? PROJECTS_PATHS.ar : `#${next.toLowerCase()}`, {
+        replace: true,
+        resetScroll: false,
+      });
+    };
+    // Where the browser can, the cards glide to their new places instead of jumping.
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || !document.startViewTransition) return setGroup(next);
-    document.startViewTransition(() => flushSync(() => setGroup(next)));
+    if (still || !document.startViewTransition) apply();
+    else document.startViewTransition(apply);
   };
 
-  const chip = (label: string, count: number, value: ProjectGroup | null) => (
+  const chip = (label: string, value: Filter) => (
     <button
-      key={label}
+      key={value}
       type="button"
-      aria-pressed={group === value}
+      aria-pressed={filter === value}
       onClick={() => choose(value)}
       className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
-        group === value
+        filter === value
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-background text-foreground hover:border-primary"
       }`}
     >
       {label}
-      <span className={group === value ? "" : "text-muted-foreground"}>
-        {count}
+      <span className={filter === value ? "" : "text-muted-foreground"}>
+        {matches(value).length}
       </span>
     </button>
   );
@@ -52,6 +77,9 @@ const ArabicProjects = () => {
       <GeometricBackground />
       <Navbar locale="ar" switchHref={PROJECTS_PATHS.en} />
       <main className="px-6 pt-28 md:pt-32">
+        {/* Where #lovable and #n8n land: the top of the page, with the list already narrowed. */}
+        <span id="lovable" className="absolute top-0" />
+        <span id="n8n" className="absolute top-0" />
         <div className="mx-auto max-w-6xl">
           <h1 className="text-4xl font-extrabold text-foreground md:text-6xl">
             {arProjectsPage.h1}
@@ -64,17 +92,21 @@ const ArabicProjects = () => {
             aria-label="اختر نوع المشاريع"
             className="mt-8 flex flex-wrap gap-3"
           >
-            {chip("الكل", arProjects.length, null)}
-            {groups.map(([value, label]) =>
-              chip(
-                label,
-                arProjects.filter((p) => p.group === value).length,
-                value,
-              ),
-            )}
+            {chip("الكل", "all")}
+            {chip("Lovable", "Lovable")}
+            {chip("n8n", "n8n")}
+            <span
+              aria-hidden="true"
+              className="mx-1 hidden w-px self-stretch bg-border md:block"
+            />
+            {groups.map(([value, label]) => chip(label, value))}
           </div>
           <h2 className="sr-only">
-            {group ? arProjectGroups[group] : "كل المشاريع"}
+            {filter === "all"
+              ? "كل المشاريع"
+              : filter in arProjectGroups
+                ? arProjectGroups[filter as ProjectGroup]
+                : `مشاريع ${filter}`}
           </h2>
           <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((project) => (

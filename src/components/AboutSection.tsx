@@ -1,6 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/lib/projects";
+import { shownOfTotal } from "@/lib/project-count";
 import CompanyLink from "@/components/CompanyLink";
 
 const caseStudies = [
@@ -28,7 +29,7 @@ const AboutSection = () => (
         </span>
 
         <p className="text-sm md:text-base font-bold text-primary mb-3">
-          Top 10 Case Studies — Selected from 32+ Projects
+          Top {shownOfTotal(projects.length, "Case Studies")}
         </p>
 
         <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-2">

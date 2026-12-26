@@ -1,5 +1,6 @@
 import { arLovableProjects } from "@/lib/arabic-content";
 import { breadcrumb, pageHead, type ExpertPaths } from "@/lib/expert-page";
+import { arShownOfTotal, TOTAL_PROJECTS } from "@/lib/project-count";
 import { getProjectBySlug, SITE_URL } from "@/lib/projects";
 
 export const PROJECTS_PATHS: ExpertPaths = {
@@ -144,8 +145,8 @@ const url = `${SITE_URL}${PROJECTS_PATHS.ar}`;
 export const arProjectsPage = {
   h1: "المشاريع",
   metaTitle: "مشاريع أتمتة وذكاء اصطناعي بـ n8n وLovable | محمد علي",
-  metaDescription: `${arProjects.length} مشروعاً نفّذها محمد علي: وكلاء واتساب وإنستجرام، ومسارات n8n للطلبات والعقود والحجز، وأنظمة CRM، وتطبيقات ومواقع بـ Lovable.`,
-  intro: `${arProjects.length} مشروعاً بين وكلاء واتساب، ومسارات n8n، وتطبيقات ومواقع. اختر ما يشبه احتياجك.`,
+  metaDescription: `نفّذ محمد علي أكثر من ${TOTAL_PROJECTS} مشروعاً، وهذه ${arProjects.length} منها: وكلاء واتساب وإنستجرام، ومسارات n8n للطلبات والعقود والحجز، وأنظمة CRM، وتطبيقات ومواقع بـ Lovable.`,
+  intro: "وكلاء واتساب، ومسارات n8n، وتطبيقات ومواقع. اختر ما يشبه احتياجك.",
 };
 
 export const arProjectsHead = () => ({

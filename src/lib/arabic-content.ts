@@ -1,3 +1,4 @@
+import { TOTAL_PROJECTS } from "@/lib/project-count";
 import { SITE_URL } from "@/lib/projects";
 
 // Texts of the Arabic home page (/ar). They were written and reviewed in file 07 of the
@@ -21,7 +22,7 @@ export interface Faq {
 }
 
 export const arStats = [
-  { value: "32+", label: "مشروع أتمتة" },
+  { value: `${TOTAL_PROJECTS}+`, label: "مشروع أتمتة" },
   { value: "10+", label: "قطاعات" },
   { value: "7", label: "دول" },
   { value: "100%", label: "تنفيذ مخصص" },

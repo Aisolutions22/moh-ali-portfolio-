@@ -5,6 +5,7 @@ import GeometricBackground from "@/components/GeometricBackground";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import { ContactBlock } from "@/components/PageBlocks";
+import { arShownOfTotal } from "@/lib/project-count";
 import { useLocation, useNavigate } from "@/lib/router-compat";
 import {
   arProjectGroups,
@@ -29,6 +30,13 @@ const matches = (filter: Filter) =>
 const filters: Filter[] = ["Lovable", "n8n", ...groups.map(([id]) => id)];
 const fromHash = (hash: string): Filter =>
   filters.find((f) => f.toLowerCase() === hash) ?? "all";
+
+const where = (filter: Filter) =>
+  filter === "all"
+    ? ""
+    : filter in arProjectGroups
+      ? `في «${arProjectGroups[filter as ProjectGroup]}»`
+      : `بـ ${filter}`;
 
 const ArabicProjects = () => {
   const location = useLocation();
@@ -91,10 +99,16 @@ const ArabicProjects = () => {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {arProjectsPage.intro}
           </p>
+          <p
+            aria-live="polite"
+            className="mt-6 font-bold text-primary md:text-lg"
+          >
+            {arShownOfTotal(shown.length, where(filter))}
+          </p>
           <div
             role="group"
             aria-label="اختر نوع المشاريع"
-            className="mt-8 flex flex-wrap gap-3"
+            className="mt-5 flex flex-wrap gap-3"
           >
             {chip("الكل", "all")}
             {chip("Lovable", "Lovable")}

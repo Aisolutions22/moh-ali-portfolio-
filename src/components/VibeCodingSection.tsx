@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, LayoutGrid } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { lovableProjects } from "@/lib/lovable-projects";
+import { shownOfTotal } from "@/lib/project-count";
 
 const VibeCodingSection = ({
   onProjectsPage = false,
@@ -74,6 +75,9 @@ const VibeCodingSection = ({
             Real Projects
           </p>
         </div>
+        <p className="mb-3 text-sm font-bold text-primary md:text-base">
+          {shownOfTotal(lovableProjects.length, "Lovable Builds")}
+        </p>
         <h2
           id="lovable-showcase-heading"
           className="text-3xl md:text-4xl font-bold mb-4 tracking-[0.02em] text-foreground"

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus, Workflow, Layers3, Globe2, Ruler } from "lucide-react";
 import CountUp from "./CountUp";
+import { TOTAL_PROJECTS } from "@/lib/project-count";
 import {
   Dialog,
   DialogContent,
@@ -22,10 +23,10 @@ type Stat = {
 const stats: Stat[] = [
   {
     label: "Automation Projects",
-    target: 32,
+    target: TOTAL_PROJECTS,
     suffix: "+",
     icon: Workflow,
-    lead: "32 automation and AI systems delivered and running in live production environments",
+    lead: `${TOTAL_PROJECTS} automation and AI systems delivered and running in live production environments`,
     body: "— from lead-generation engines to full AI-powered sales agents, built for real operations and real clients.",
   },
   {

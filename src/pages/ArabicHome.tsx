@@ -32,6 +32,7 @@ import {
   arTalks,
 } from "@/lib/arabic-content";
 import { arProjects } from "@/lib/arabic-projects";
+import { arShownOfTotal } from "@/lib/project-count";
 
 const serviceIcons = [Workflow, Target, Compass, LayoutGrid];
 
@@ -209,6 +210,10 @@ const SelectedProjects = () => (
   </Section>
 );
 
+const lovableProjects = arProjects.filter(
+  (project) => project.tool === "Lovable",
+);
+
 const LovableProjects = () => (
   <section id="lovable" className="scroll-mt-16 px-6 py-12 md:py-16">
     <div className="mx-auto max-w-6xl">
@@ -232,15 +237,16 @@ const LovableProjects = () => (
           </Link>
         </div>
       </div>
-      <h3 className="mb-6 mt-14 text-xl font-extrabold text-foreground md:text-2xl">
+      <h3 className="mt-14 text-xl font-extrabold text-foreground md:text-2xl">
         {arLovable.listTitle}
       </h3>
+      <p className="mb-6 mt-2 font-bold text-primary">
+        {arShownOfTotal(lovableProjects.length, "بـ Lovable")}
+      </p>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {arProjects
-          .filter((project) => project.tool === "Lovable")
-          .map((project) => (
-            <ArabicProjectCard key={project.id} project={project} />
-          ))}
+        {lovableProjects.map((project) => (
+          <ArabicProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </div>
   </section>

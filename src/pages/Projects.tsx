@@ -6,6 +6,7 @@ import GeometricBackground from "@/components/GeometricBackground";
 import { ContactBlock } from "@/components/PageBlocks";
 import { projects } from "@/lib/projects";
 import { lovableProjects } from "@/lib/lovable-projects";
+import { shownOfTotal } from "@/lib/project-count";
 import VibeCodingSection from "@/components/VibeCodingSection";
 
 const Projects = () => (
@@ -17,8 +18,8 @@ const Projects = () => (
       <header className="mx-auto mb-14 max-w-6xl">
         <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-6xl">All Projects</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Apps and websites built with Lovable, and 10 case studies of AI agents and automation, each with the system
-          behind it.
+          Apps and websites built with Lovable, and {projects.length} case studies of AI agents and automation, each with
+          the system behind it.
         </p>
         <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-3">
           {[
@@ -43,7 +44,7 @@ const Projects = () => (
           </span>
 
           <p className="text-sm md:text-base font-bold text-primary mb-3">
-            Top 10 Case Studies — Selected from 32+ Projects
+            Top {shownOfTotal(projects.length, "Case Studies")}
           </p>
 
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Case Studies</h2>

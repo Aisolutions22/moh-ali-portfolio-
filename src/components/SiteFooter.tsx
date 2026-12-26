@@ -102,7 +102,7 @@ const SiteFooter = ({
               <CompanyLink />
             )}
           </p>
-          <LovableBadge className="-ms-3 mt-5 block h-14 w-fit" />
+          <LovableBadge className="-ms-4 mt-3 block h-[4.5rem] w-fit" />
         </div>
 
         <Column title={t.pages}>
@@ -123,7 +123,6 @@ const SiteFooter = ({
           {nav.services.map((item) => (
             <Page key={item.href} item={item} />
           ))}
-          <Page item={nav.lovable} />
         </Column>
 
         <div className="col-span-2 sm:col-span-1">

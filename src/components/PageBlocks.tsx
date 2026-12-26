@@ -248,7 +248,7 @@ export const PersonLine = ({
         <span className="text-muted-foreground">{role}</span>
       </p>
       {/* On phones the header has no room for the badge, so it stands here. */}
-      <LovableBadge className="-ms-2 mt-2.5 block h-9 w-fit sm:hidden" />
+      <LovableBadge className="-ms-2.5 mt-1 block h-11 w-fit sm:hidden" />
     </div>
   </div>
 );

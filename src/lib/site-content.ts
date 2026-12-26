@@ -12,6 +12,14 @@ export const COMPANY_REF = {
 
 // His public page in Lovable's partner directory: the proof behind the certified expert badge.
 export const LOVABLE_PROFILE_URL = "https://lovable.dev/partners/partner-directory/ai-solutions-egypt";
+export const LOVABLE_PROFILE_LABEL = {
+  en: "See my Lovable profile",
+  ar: "ملفي في دليل شركاء Lovable",
+};
+export const LOVABLE_CREDENTIAL = {
+  title: "Lovable Certified Expert",
+  tracks: "Website + App builder",
+};
 
 export const SITE_TITLE = "Mohamed Ali | Business Development & AI Automation Consultant";
 export const SITE_DESCRIPTION = "Business development and AI automation consultant in Cairo, Egypt, and founder of AI Solutions Egypt. 13+ years in pharma sales, SAP, n8n and Lovable.";

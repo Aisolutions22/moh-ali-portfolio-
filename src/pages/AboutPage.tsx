@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import GeometricBackground from "@/components/GeometricBackground";
 import JourneyMap from "@/components/JourneyMap";
+import LovableBadge from "@/components/LovableBadge";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -19,6 +20,7 @@ import {
   askLinks,
 } from "@/lib/about-content";
 import type { Locale } from "@/lib/expert-page";
+import { LOVABLE_PROFILE_LABEL, LOVABLE_PROFILE_URL } from "@/lib/site-content";
 import { CV_FILENAME, CV_URL, WHATSAPP_URL } from "@/lib/site-nav";
 
 const linkClass =
@@ -135,6 +137,26 @@ const AboutPage = ({ locale }: { locale: Locale }) => {
               </div>
             ))}
           </dl>
+          <div
+            id="lovable"
+            className="mt-9 flex scroll-mt-24 flex-wrap items-center gap-x-8 gap-y-4"
+          >
+            <div className="-mx-4 flex flex-wrap gap-x-1">
+              <LovableBadge kind="website" className="block h-20 md:h-24" />
+              <LovableBadge kind="app" className="block h-20 md:h-24" />
+            </div>
+            <a
+              href={LOVABLE_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event="outbound_click"
+              data-analytics-project="Lovable profile"
+              className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 font-medium text-primary transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
+            >
+              {LOVABLE_PROFILE_LABEL[locale]}{" "}
+              <Out size={17} aria-hidden="true" />
+            </a>
+          </div>
         </Section>
 
         <Section id="career" title={c.careerTitle}>

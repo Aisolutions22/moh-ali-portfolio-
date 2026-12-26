@@ -177,7 +177,7 @@ export const about: Record<Locale, AboutContent> = {
       {
         label: "الاعتماد",
         value:
-          "Lovable Certified Expert لبناء المواقع والتطبيقات، حتى ديسمبر 2027",
+          "Lovable Certified Expert لبناء المواقع والتطبيقات، حتى ديسمبر 2027",
       },
     ],
     careerTitle: "الرحلة بالتفصيل",

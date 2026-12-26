@@ -54,6 +54,14 @@ export const arServices = [
   },
 ];
 
+// Beside the Lovable card, and above the list of what he built with it.
+export const arLovable = {
+  title: "مواقع وتطبيقات أبنيها بـ Lovable",
+  text: "لوحات متابعة، وأنظمة CRM، ومنصات حجز، ومتاجر، ومواقع بالعربية والإنجليزية. أبدأ من الفكرة وأسلّمك النظام وهو يعمل، دون انتظار دورة برمجة طويلة.",
+  button: "شاهد مشاريع Lovable",
+  listTitle: "أنظمة بنيتها بـ Lovable",
+};
+
 export const arBackground = [
   {
     title: "أكثر من 13 عاماً في سوق الأدوية المصري",

@@ -1,6 +1,7 @@
 import { ArrowLeft, Compass, LayoutGrid, Target, Workflow } from "lucide-react";
 import ArabicProjectCard from "@/components/ArabicProjectCard";
 import GeometricBackground from "@/components/GeometricBackground";
+import LovableProof, { LovableCredential } from "@/components/LovableProof";
 import Navbar from "@/components/Navbar";
 import NightShift from "@/components/NightShift";
 import SiteFooter from "@/components/SiteFooter";
@@ -22,6 +23,7 @@ import {
   arBackground,
   arBackgroundNumbers,
   arFaqs,
+  arLovable,
   arNeeds,
   arSelectedProjects,
   arServices,
@@ -208,15 +210,40 @@ const SelectedProjects = () => (
 );
 
 const LovableProjects = () => (
-  <Section id="lovable" title="أنظمة بنيتها بـ Lovable">
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {arProjects
-        .filter((project) => project.tool === "Lovable")
-        .map((project) => (
-          <ArabicProjectCard key={project.id} project={project} />
-        ))}
+  <section id="lovable" className="scroll-mt-16 px-6 py-12 md:py-16">
+    <div className="mx-auto max-w-6xl">
+      <div className="flex flex-col gap-8 md:flex-row-reverse md:items-center md:gap-10">
+        <div className="w-full md:w-1/2">
+          <LovableProof locale="ar" />
+        </div>
+        <div className="w-full md:w-1/2">
+          <LovableCredential />
+          <h2 className="text-balance text-2xl font-extrabold text-foreground md:text-4xl">
+            {arLovable.title}
+          </h2>
+          <p className="mt-4 leading-[1.85] text-muted-foreground md:text-lg md:leading-[1.85]">
+            {arLovable.text}
+          </p>
+          <Link
+            to="/ar/projects#lovable"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors duration-300 hover:bg-[hsl(var(--hover-deep))]"
+          >
+            {arLovable.button} <ArrowLeft size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+      <h3 className="mb-6 mt-14 text-xl font-extrabold text-foreground md:text-2xl">
+        {arLovable.listTitle}
+      </h3>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {arProjects
+          .filter((project) => project.tool === "Lovable")
+          .map((project) => (
+            <ArabicProjectCard key={project.id} project={project} />
+          ))}
+      </div>
     </div>
-  </Section>
+  </section>
 );
 
 const Talks = () => (

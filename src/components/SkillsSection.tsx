@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "@/lib/router-compat";
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Compass, Target, type LucideIcon } from "lucide-react";
+import LovableProof, { LovableCredential } from "@/components/LovableProof";
 
 interface FeatureCapability {
   image: string;
@@ -13,7 +14,6 @@ interface FeatureCapability {
   height: number;
   href: string;
   cta?: string;
-  caption?: string;
 }
 
 interface CardCapability {
@@ -36,18 +36,14 @@ const featureCapabilities: FeatureCapability[] = [
     href: "/projects",
     cta: "Explore My Projects",
   },
-  {
-    image: "/images/capabilities/vibe-coding-lovable.webp",
-    width: 1080,
-    height: 631,
-    title: "Vibe Coding — AI-Native Product Development",
-    desc: "I design and ship full products end-to-end inside AI-native builders — from first prompt to live deployment, without waiting on a traditional dev cycle. This covers internal business tools and dashboards, full SaaS products, marketing websites, and e-commerce stores. Every project in this portfolio, including this site itself, was built this way.",
-    tags: ["Dashboards", "Websites", "E-commerce Stores", "SaaS Products"],
-    reverse: true,
-    href: "/#vibe-coding-projects",
-    caption: "Build business applications, internal tools, and SaaS products in Lovable",
-  },
 ];
+
+const lovableCapability = {
+  title: "Vibe Coding — AI-Native Product Development",
+  desc: "I design and ship full products end-to-end inside AI-native builders — from first prompt to live deployment, without waiting on a traditional dev cycle. This covers internal business tools and dashboards, full SaaS products, marketing websites, and e-commerce stores. Every project in this portfolio, including this site itself, was built this way.",
+  tags: ["Dashboards", "Websites", "E-commerce Stores", "SaaS Products"],
+  href: "/#vibe-coding-projects",
+};
 
 const cardCapabilities: CardCapability[] = [
   {
@@ -103,22 +99,13 @@ const SkillsSection = () => (
                 loading="lazy"
                 className="w-full h-auto rounded-xl border border-border/60 shadow-sm group-hover:border-primary/40 transition-colors duration-300"
               />
-              {cap.caption && (
-                <p className="mt-3 text-xs text-muted-foreground italic">"{cap.caption}"</p>
-              )}
             </div>
             <div className="w-full md:w-1/2">
-              {cap.title === "Vibe Coding — AI-Native Product Development" && (
-                <span className="mb-4 inline-flex items-center gap-2 text-sm px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/30 shimmer-badge pulse-badge font-medium">
-                  <BadgeCheck size={18} className="text-primary" aria-hidden="true" />
-                  Verified by Lovable · Confirmed via LinkedIn
-                </span>
-              )}
               <h3 className="font-semibold text-2xl text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
                 {cap.title}
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-4">{cap.desc}</p>
-              <div className={`flex flex-wrap gap-2 ${cap.title === "Vibe Coding — AI-Native Product Development" ? "shimmer-badge" : ""}`}>
+              <div className="flex flex-wrap gap-2">
                 {cap.tags.map((t) => (
                   <span
                     key={t}
@@ -136,6 +123,44 @@ const SkillsSection = () => (
             </div>
           </MotionLink>
         ))}
+
+        <motion.div
+          id="lovable"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.4, delay: 0.08 }}
+          className="scroll-mt-16 flex flex-col gap-8 py-10 md:flex-row-reverse md:items-center"
+        >
+          <div className="w-full md:w-1/2">
+            <LovableProof locale="en" />
+          </div>
+          <div className="w-full md:w-1/2">
+            <LovableCredential />
+            <h3 className="font-semibold text-2xl text-foreground mb-3">
+              {lovableCapability.title}
+            </h3>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              {lovableCapability.desc}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {lovableCapability.tags.map((t) => (
+                <span
+                  key={t}
+                  className="text-xs px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <Link
+              to={lovableCapability.href}
+              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:scale-105 transition-transform duration-300"
+            >
+              See My Lovable Projects <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        </motion.div>
       </div>
 
       {/* Supporting capabilities: no visual proof asset, lighter card treatment */}

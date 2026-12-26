@@ -1387,6 +1387,215 @@ html[dir="ltr"] .skill-both {
   }
 }
 
+/* LovableProof: his rank on Lovable. A hundred dots are a hundred builders; the first six are lit. */
+.lp {
+  container-type: inline-size;
+}
+
+.lp-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(24px, 6cqi, 32px);
+  text-align: start;
+  color: #fff;
+  background: linear-gradient(165deg, #0d2f5e 0%, #081a35 62%);
+  box-shadow: 0 24px 60px -24px rgb(8 26 53 / 0.55);
+}
+
+.lp-rank {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 4cqi, 24px);
+}
+
+.lp-rank strong {
+  display: block;
+  font-family: "Almarai", "Inter", sans-serif;
+  font-size: clamp(2.4rem, 14cqi, 4.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.lp-rank span {
+  display: block;
+  max-width: 15rem;
+  margin-top: 10px;
+  text-wrap: balance;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #c9dcf3;
+}
+
+.lp-dots {
+  --dot: clamp(5.5px, 1.75cqi, 9px);
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(10, var(--dot));
+  gap: calc(var(--dot) * 0.75);
+}
+
+.lp-dots i {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: #2b5389;
+}
+
+.lp-dots i:nth-child(-n + 6) {
+  background: #ff8f45;
+  box-shadow: 0 0 10px 1px rgb(255 143 69 / 0.65);
+}
+
+.lp[data-stage="wait"] .lp-dots i:nth-child(-n + 6) {
+  background: #2b5389;
+  box-shadow: none;
+}
+
+.lp[data-stage="play"] .lp-dots i:nth-child(-n + 6) {
+  animation: lp-lit 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+.lp-dots i:nth-child(2) { animation-delay: 0.16s !important; }
+.lp-dots i:nth-child(3) { animation-delay: 0.32s !important; }
+.lp-dots i:nth-child(4) { animation-delay: 0.48s !important; }
+.lp-dots i:nth-child(5) { animation-delay: 0.64s !important; }
+.lp-dots i:nth-child(6) { animation-delay: 0.8s !important; }
+
+@keyframes lp-lit {
+  from {
+    background: #2b5389;
+    box-shadow: none;
+    transform: none;
+  }
+
+  45% {
+    transform: scale(1.7);
+  }
+
+  to {
+    background: #ff8f45;
+    box-shadow: 0 0 10px 1px rgb(255 143 69 / 0.65);
+    transform: none;
+  }
+}
+
+.lp-builds {
+  display: grid;
+  gap: 10px 20px;
+  font-weight: 500;
+}
+
+.lp-builds li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-builds svg {
+  flex: none;
+  color: #ff9d5c;
+}
+
+.lp-proof {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  border-top: 1px solid rgb(201 220 243 / 0.2);
+  padding-top: 24px;
+}
+
+/* The badge files carry their own clear space, so they are pulled out by it to line up with the text. */
+.lp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-inline: -12px;
+  margin-block: -8px;
+}
+
+.lp-badges img {
+  width: auto;
+  height: 72px;
+}
+
+.lp-proof a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 600;
+  color: #0b2a54;
+  background: #fff;
+  transition: background-color 0.2s;
+}
+
+.lp-proof a:hover {
+  background: #ffe3cf;
+}
+
+.lp-proof a:focus-visible {
+  outline: 3px solid #ff9d5c;
+  outline-offset: 3px;
+}
+
+@container (max-width: 299px) {
+  .lp-dots {
+    display: none;
+  }
+}
+
+@container (min-width: 420px) {
+  .lp-builds {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lp-credential {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
+}
+
+.lp-credential svg {
+  flex: none;
+}
+
+.lp-credential i {
+  font-style: normal;
+}
+
+@media (max-width: 439px) {
+  .lp-credential {
+    border-radius: 18px;
+  }
+
+  .lp-credential i {
+    display: none;
+  }
+
+  .lp-credential span > span {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ns::before {
     opacity: 0;
@@ -1396,6 +1605,7 @@ html[dir="ltr"] .skill-both {
   .ns *,
   .rx *,
   .jm *,
+  .lp *,
   .wf-canvas,
   .wf-label {
     animation: none !important;

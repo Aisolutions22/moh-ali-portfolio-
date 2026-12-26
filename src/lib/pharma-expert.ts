@@ -111,7 +111,7 @@ export const pharmaExpert: Record<Locale, ExpertContent> = {
         sector: "توريد صناعي",
         text: "نظام CRM للإدارة والمبيعات: تقييم العملاء، والكميات الشهرية، ومتابعة الإيراد والهامش، وتوقعات 12 شهراً.",
         tools: "Lovable",
-        image: "/images/lovable/hegazy-gtm.webp",
+        image: "/images/lovable/hegazy-gtm-card.webp",
       },
       {
         slug: "clinical-rag-adhd-study-companion",
@@ -299,7 +299,7 @@ export const pharmaExpert: Record<Locale, ExpertContent> = {
         sector: "Industrial supply",
         text: "A CRM for management and sales: account scoring, monthly volumes, revenue and margin tracking, and 12-month forecasts.",
         tools: "Lovable",
-        image: "/images/lovable/hegazy-gtm.webp",
+        image: "/images/lovable/hegazy-gtm-card.webp",
       },
       {
         slug: "clinical-rag-adhd-study-companion",

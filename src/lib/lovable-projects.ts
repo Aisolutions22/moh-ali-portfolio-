@@ -32,7 +32,7 @@ export const lovableProjects: LovableProject[] = [
     type: "Revenue intelligence & CRM",
     description:
       "Private bilingual CRM for management and sales: account scoring, monthly tonnage, revenue and margin tracking, and 12-month forecasts.",
-    image: "/images/lovable/hegazy-gtm.webp",
+    image: "/images/lovable/hegazy-gtm-card.webp",
     private: true,
   },
   {
@@ -40,7 +40,7 @@ export const lovableProjects: LovableProject[] = [
     type: "Task management",
     description:
       "Arabic-first task system for teams: every task has an owner, a due date and its own thread, with roles for owner, manager and employee, email alerts and a Google Sheets archive.",
-    image: "/images/lovable/ai-tasks.webp",
+    image: "/images/lovable/ai-tasks-card.webp",
     private: true,
   },
   {
@@ -63,7 +63,7 @@ export const lovableProjects: LovableProject[] = [
     type: "AI assistant",
     description:
       "Responsible AI study assistant that cites every answer and refuses medication or diagnosis questions.",
-    image: "/images/projects/clinical-rag-adhd-study-companion-app.webp",
+    image: "/images/lovable/adhd-card.webp",
     url: "https://adhd-study-flow-friend.lovable.app",
     caseStudy: "/projects/clinical-rag-adhd-study-companion",
   },

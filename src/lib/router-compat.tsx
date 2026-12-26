@@ -19,8 +19,10 @@ import {
   forwardRef,
   type ComponentProps,
   type CSSProperties,
+  type MouseEvent,
   type ReactNode,
 } from "react";
+import { scrollToSection } from "@/lib/scroll-to-section";
 
 // ---------- shared URL parsing ----------
 
@@ -38,7 +40,12 @@ function parseTo(to: string): { pathname: string; search?: Record<string, string
 
 // ---------- useNavigate ----------
 
-export type NavigateOptions = { replace?: boolean; state?: unknown };
+export type NavigateOptions = {
+  replace?: boolean;
+  state?: unknown;
+  /** false: change the address and leave the page where it is. */
+  resetScroll?: boolean;
+};
 
 export type NavigateFunction = {
   (to: string | number, options?: NavigateOptions): void;
@@ -60,6 +67,9 @@ export function useNavigate(): NavigateFunction {
       ...(hash ? { hash } : {}),
       ...(options?.state !== undefined ? { state: options.state as never } : {}),
       ...(options?.replace !== undefined ? { replace: options.replace } : {}),
+      ...(options?.resetScroll !== undefined
+        ? { resetScroll: options.resetScroll, hashScrollIntoView: options.resetScroll }
+        : {}),
     });
   }, [tsNav, router]) as NavigateFunction;
 }
@@ -75,6 +85,8 @@ export function useLocation() {
       hash: loc.hash ?? "",
       state: (loc.state ?? null) as unknown,
       key: loc.pathname + (loc.searchStr ?? ""),
+      // Reached with navigate(…, { resetScroll: false }).
+      keepScroll: loc.state?.__hashScrollIntoViewOptions === false,
     }),
     [loc.pathname, loc.searchStr, loc.hash, loc.state],
   );
@@ -133,10 +145,20 @@ export type LinkProps = Omit<ComponentProps<typeof TSLink>, "to"> & {
 };
 
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  { to, replace, state, children, "aria-current": ariaCurrent, ...rest },
+  { to, replace, state, children, onClick, "aria-current": ariaCurrent, ...rest },
   ref,
 ) {
   const { pathname, search, hash } = parseTo(to);
+  // The router ignores a click on the address already shown. Go back to that section (or to the top)
+  // instead, as a browser does: "Contact" twice, or the logo from the bottom of the home page.
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(e);
+    const link = e.currentTarget;
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (link.target === "_blank" || link.href !== window.location.href) return;
+    e.preventDefault();
+    scrollToSection(link.hash);
+  };
   // TanStack marks the active link with a class, aria-current and data-status; react-router's Link adds none.
   const {
     "aria-current": _ariaCurrent,
@@ -151,6 +173,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       ...(replace !== undefined ? { replace } : {}),
       ...(state !== undefined ? { state } : {}),
       ...rest,
+      onClick: handleClick,
     } as never,
     ref as never,
   ) as ComponentProps<"a"> & { "data-status"?: string };

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "@/lib/router-compat";
+import { scrollToSection } from "@/lib/scroll-to-section";
 
 /**
  * Handles scroll behavior on route changes.
@@ -9,11 +10,11 @@ import { useLocation } from "@/lib/router-compat";
  * 2. If `location.hash` is empty and the pathname has changed: instantly scroll
  *    to the top of the page so route navigation feels like a normal page load.
  *
- * Including `key` makes repeated clicks on the same hash link (e.g. Home -> /#hero)
- * re-trigger the scroll.
+ * A second click on the same link never gets here (the router ignores the address
+ * already shown), so `Link` in router-compat handles it.
  */
 export const useScrollToHash = () => {
-  const { hash, pathname, key } = useLocation();
+  const { hash, pathname, key, keepScroll } = useLocation();
   const previousPathname = useRef(pathname);
 
   useEffect(() => {
@@ -23,20 +24,13 @@ export const useScrollToHash = () => {
     }
 
     // Case 1: hash link -> smooth scroll to target element.
-    if (hash) {
-      const id = decodeURIComponent(hash.replace(/^#/, ""));
+    if (hash && !keepScroll) {
       let frame = 0;
       let timer: number | undefined;
       let cancelled = false;
 
       const tryScroll = () => {
-        if (cancelled) return;
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY;
-          window.scrollTo({ top: top <= 120 ? 0 : top, behavior: "smooth" });
-          return;
-        }
+        if (cancelled || scrollToSection(hash)) return;
         if (frame++ < 40) {
           timer = window.setTimeout(tryScroll, 50);
         }
@@ -58,7 +52,7 @@ export const useScrollToHash = () => {
 
     previousPathname.current = pathname;
     return undefined;
-  }, [hash, pathname, key]);
+  }, [hash, pathname, key, keepScroll]);
 };
 
 export default useScrollToHash;

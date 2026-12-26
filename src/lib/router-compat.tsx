@@ -8,6 +8,7 @@ import {
   useParams as tsParams,
   useSearch as tsSearch,
   useRouter,
+  useRouterState,
   useLinkProps,
   Link as TSLink,
   Navigate as TSNavigate,
@@ -16,6 +17,8 @@ import {
 import {
   useMemo,
   useCallback,
+  useEffect,
+  useRef,
   forwardRef,
   type ComponentProps,
   type CSSProperties,
@@ -77,7 +80,32 @@ export function useNavigate(): NavigateFunction {
 // ---------- useLocation ----------
 
 export function useLocation() {
-  const loc = tsLocation();
+  return useCompatLocation(tsLocation());
+}
+
+/**
+ * The location of the page on screen. While the next page is still loading, useLocation() is already
+ * the next one and this is not, so anything that measures or scrolls the page belongs here.
+ */
+export function useShownLocation() {
+  return useCompatLocation(useRouterState({ select: (s) => s.resolvedLocation ?? s.location }));
+}
+
+/** True after Back or Forward, when the router puts the visitor back where they were. */
+export function useHistoryMove() {
+  const router = useRouter();
+  const moved = useRef(false);
+  useEffect(
+    () =>
+      router.history.subscribe(({ action }) => {
+        moved.current = action.type !== "PUSH" && action.type !== "REPLACE";
+      }),
+    [router],
+  );
+  return moved;
+}
+
+function useCompatLocation(loc: ReturnType<typeof tsLocation>) {
   return useMemo(
     () => ({
       pathname: loc.pathname,

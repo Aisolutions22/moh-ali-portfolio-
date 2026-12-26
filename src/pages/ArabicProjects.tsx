@@ -36,8 +36,12 @@ const ArabicProjects = () => {
   const [filter, setFilter] = useState<Filter>("all");
   const shown = matches(filter);
 
-  // Read after the page is up: the server never sees the part after "#".
-  useEffect(() => setFilter(fromHash(location.hash)), [location.hash]);
+  // Read after the page is up: the server never sees the part after "#". The path is checked because on
+  // the way out the address changes first, and the list must not change with it.
+  useEffect(() => {
+    if (location.pathname.startsWith(PROJECTS_PATHS.ar))
+      setFilter(fromHash(location.hash));
+  }, [location.pathname, location.hash]);
 
   const choose = (next: Filter) => {
     const apply = () => {

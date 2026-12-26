@@ -183,7 +183,7 @@ export const arLovableProjects: ArLovableProject[] = [
     title: "AI Marketing Solutions",
     type: "عرض تفاعلي",
     text: "عرض تفاعلي يقارن التسويق اليدوي بمحرك نمو بالذكاء الاصطناعي، وفيه رحلة العميل وحاسبة للأثر المالي.",
-    image: "/images/lovable/ai-marketing.webp",
+    image: "/images/lovable/ai-marketing-card.webp",
     url: "https://ai-marketing-solutions.lovable.app",
   },
   {

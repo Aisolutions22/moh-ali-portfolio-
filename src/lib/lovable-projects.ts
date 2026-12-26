@@ -87,7 +87,7 @@ export const lovableProjects: LovableProject[] = [
     type: "Interactive demo",
     description:
       "Interactive demo that compares manual marketing with an AI growth engine, with a customer journey and a financial impact calculator.",
-    image: "/images/lovable/ai-marketing.webp",
+    image: "/images/lovable/ai-marketing-card.webp",
     url: "https://ai-marketing-solutions.lovable.app",
   },
   {

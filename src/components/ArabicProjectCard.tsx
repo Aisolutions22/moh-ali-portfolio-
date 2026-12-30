@@ -7,7 +7,7 @@ const ArabicProjectCard = ({ project }: { project: ArProject }) => (
     <div className="aspect-[8/5] w-full overflow-hidden bg-muted">
       <img
         src={project.image}
-        alt={`صورة من ${project.title}`}
+        alt={`واجهة ${project.title}`}
         width={1200}
         height={750}
         loading="lazy"

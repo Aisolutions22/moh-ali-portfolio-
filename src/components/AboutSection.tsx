@@ -41,7 +41,7 @@ const AboutSection = () => (
           I'm Mohamed Ali, <CompanyLink /> and a business development &amp; AI automation consultant. I build practical
           AI systems that replace manual operations with measurable business results — across
           industrial, commercial, and service sectors in the Gulf, the Arab world, and Egypt.
-          Each case study below includes the actual n8n workflow behind it — not just the outcome, but exactly how it was built.
+          Each case study explains the problem, how the system works and the tools behind it, with workflow screenshots where available.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">

@@ -49,9 +49,9 @@ const Projects = () => (
 
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Case Studies</h2>
           <p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">
-            Production automation and AI agent systems, built end-to-end. Open any project to read
+            Automation and AI agent systems, built end-to-end. Open any project to read
             the full case study.
-            Each case study below includes the actual n8n workflow behind it — not just the outcome, but exactly how it was built.
+            Each case study explains the problem, how the system works and the tools behind it, with workflow screenshots where available.
           </p>
         </div>
 

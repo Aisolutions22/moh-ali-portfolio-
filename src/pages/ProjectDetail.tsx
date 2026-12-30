@@ -211,7 +211,7 @@ const ProjectDetail = () => {
               Want a system like this in your business?
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Every project here was designed, built, and shipped end-to-end. Explore the rest of
+              Every project here was designed and built end-to-end. Explore the rest of
               the work or get in touch to talk through your use case.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">

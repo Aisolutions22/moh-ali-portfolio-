@@ -150,6 +150,7 @@ export const arLovableProjects: ArLovableProject[] = [
     type: "منصة مستثمرين",
     text: "منصة شراكة للمستثمرين: حاسبة عوائد، وتوزيع الأرباح، وشرح مرئي للأحواض ودورة المياه، والعقد بلغة بسيطة.",
     image: "/images/lovable/asir-fish.webp",
+    url: "https://asir-fish.lovable.app",
   },
   {
     title: "Inspire Pharma",

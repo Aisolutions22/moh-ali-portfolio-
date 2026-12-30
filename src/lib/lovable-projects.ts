@@ -49,6 +49,7 @@ export const lovableProjects: LovableProject[] = [
     description:
       "Interactive platform with a returns calculator, profit-sharing breakdown, tank and water-cycle visuals, and the contract in plain language.",
     image: "/images/lovable/asir-fish.webp",
+    url: "https://asir-fish.lovable.app",
   },
   {
     title: "AI Transformation Vision — Inspire Pharma",

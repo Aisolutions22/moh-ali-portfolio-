@@ -82,6 +82,7 @@ export const lovableProjects: LovableProject[] = [
     description:
       "An assistant that answers only from your own files: upload a PDF or Word document, ask in Arabic, and see the source in the file with every answer.",
     image: "/images/lovable/my-private-ai.webp",
+    url: "https://private-ai-rag.lovable.app",
   },
   {
     title: "AI Marketing Solutions",

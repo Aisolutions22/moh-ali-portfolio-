@@ -179,6 +179,7 @@ export const arLovableProjects: ArLovableProject[] = [
     type: "مساعد ذكاء اصطناعي",
     text: "مساعد يجيب من ملفاتك فقط: ترفع PDF أو Word، وتسأل بالعربية، ومع كل إجابة مصدرها من الملف.",
     image: "/images/lovable/my-private-ai.webp",
+    url: "https://private-ai-rag.lovable.app",
   },
   {
     title: "AI Marketing Solutions",

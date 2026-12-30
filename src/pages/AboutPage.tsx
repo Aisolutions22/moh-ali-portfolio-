@@ -252,7 +252,7 @@ const AboutPage = ({ locale }: { locale: Locale }) => {
                   </h3>
                   <p className="mt-1 leading-relaxed text-muted-foreground">
                     {talk.text}{" "}
-                    {talk.link.to ? (
+                    {!talk.link ? null : talk.link.to ? (
                       <Link to={talk.link.to} className={linkClass}>
                         {talk.link.label}
                       </Link>

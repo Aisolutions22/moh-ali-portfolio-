@@ -61,7 +61,7 @@ export interface AboutContent {
     date: string;
     title: string;
     text: string;
-    link: { label: string; href?: string; to?: string };
+    link?: { label: string; href?: string; to?: string };
   }[];
   awardsTitle: string;
   awards: { year: string; text: string }[];
@@ -273,6 +273,11 @@ export const about: Record<Locale, AboutContent> = {
     talksTitle: "فعاليات ومشاركات",
     posterAlt: "محمد علي متحدثاً في n8n Cairo Meetup #2، 31 يوليو 2026",
     talks: [
+      {
+        date: "25 ديسمبر 2026",
+        title: "Claude Community Egypt",
+        text: "حضور: لقاء مجتمع Claude في القاهرة.",
+      },
       {
         date: "31 يوليو 2026",
         title: "n8n Cairo Meetup #2",
@@ -529,6 +534,11 @@ export const about: Record<Locale, AboutContent> = {
     talksTitle: "Talks and events",
     posterAlt: "Mohamed Ali speaking at n8n Cairo Meetup #2, 31 July 2026",
     talks: [
+      {
+        date: "25 Dec 2026",
+        title: "Claude Community Egypt Meetup",
+        text: "Attendee at the Claude community meetup in Cairo.",
+      },
       {
         date: "31 Jul 2026",
         title: "n8n Cairo Meetup #2",

@@ -219,8 +219,16 @@ export const arSteps = [
 
 export const MEETUP_POSTER = "/images/capabilities/n8n-architecture.webp";
 
-// The first one has his speaker poster and takes the full width.
+// Newest first. The meetup has his photo and the talk has his speaker poster; both take the full width.
 export const arTalks = [
+  {
+    date: "25 ديسمبر 2026",
+    title: "Claude Community Egypt",
+    text: "حضور: لقاء مجتمع Claude في القاهرة.",
+    photoAlt:
+      "محمد علي بجانب لافتة Claude Community Egypt في القاهرة، 25 ديسمبر 2026",
+    links: [],
+  },
   {
     date: "31 يوليو 2026",
     title: "n8n Cairo Meetup #2",
@@ -258,6 +266,7 @@ export const arTalks = [
   title: string;
   text: string;
   image?: string;
+  photoAlt?: string;
   links: { label: string; href?: string; to?: string }[];
 }[];
 

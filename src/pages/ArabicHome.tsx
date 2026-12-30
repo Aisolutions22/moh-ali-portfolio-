@@ -2,6 +2,7 @@ import { ArrowLeft, Compass, LayoutGrid, Target, Workflow } from "lucide-react";
 import ArabicProjectCard from "@/components/ArabicProjectCard";
 import GeometricBackground from "@/components/GeometricBackground";
 import LovableProof, { LovableCredential } from "@/components/LovableProof";
+import MeetupPhoto from "@/components/MeetupPhoto";
 import Navbar from "@/components/Navbar";
 import NightShift from "@/components/NightShift";
 import SiteFooter from "@/components/SiteFooter";
@@ -259,9 +260,14 @@ const Talks = () => (
         <article
           key={talk.title}
           className={`glass-card overflow-hidden rounded-2xl border border-border/60 ${
-            talk.image ? "md:col-span-2 md:grid md:grid-cols-2" : ""
+            talk.photoAlt
+              ? "md:col-span-2 md:grid md:grid-cols-[22rem_1fr]"
+              : talk.image
+                ? "md:col-span-2 md:grid md:grid-cols-2"
+                : ""
           }`}
         >
+          {talk.photoAlt && <MeetupPhoto alt={talk.photoAlt} />}
           {talk.image && (
             <img
               src={talk.image}
@@ -278,7 +284,7 @@ const Talks = () => (
               <bdi>{talk.title}</bdi>
             </h3>
             <p className="leading-relaxed text-muted-foreground">{talk.text}</p>
-            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 empty:hidden">
               {talk.links.map((link) =>
                 link.to ? (
                   <Link key={link.label} to={link.to} className={linkClass}>

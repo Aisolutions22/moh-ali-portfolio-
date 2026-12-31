@@ -3,11 +3,11 @@ import { Check, ChevronDown, Facebook, Linkedin, Mail } from "lucide-react";
 import LovableBadge from "@/components/LovableBadge";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { Faq } from "@/lib/arabic-content";
+import { WHATSAPP_URL } from "@/lib/site-nav";
 
 // Building blocks shared by the Arabic home, the expertise pages and the About pages. Everything is plain HTML
 // from the server: no text waits for a scroll animation. Spacing uses logical properties
 // (ps-, start-), so the same block works right-to-left and left-to-right.
-export const WHATSAPP_URL = "https://wa.me/201038290203";
 
 export const Section = ({
   id,

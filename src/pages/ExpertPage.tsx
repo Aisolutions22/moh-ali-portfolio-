@@ -14,8 +14,8 @@ import {
   PersonLine,
   Section,
   Steps,
-  WHATSAPP_URL,
 } from "@/components/PageBlocks";
+import { WHATSAPP_URL } from "@/lib/site-nav";
 import { Link } from "@/lib/router-compat";
 import type { ExpertContent, ExpertPaths, Locale } from "@/lib/expert-page";
 import { projects } from "@/lib/projects";

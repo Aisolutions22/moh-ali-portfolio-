@@ -1,8 +1,9 @@
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_URL } from "@/lib/site-nav";
 
 const FloatingWhatsApp = ({ label = "Chat with Mohamed Ali on WhatsApp" }: { label?: string }) => (
   <a
-    href="https://wa.me/201038290203"
+    href={WHATSAPP_URL}
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}

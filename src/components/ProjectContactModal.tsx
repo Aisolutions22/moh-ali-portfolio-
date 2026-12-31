@@ -6,8 +6,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-
-const WHATSAPP_NUMBER = "201038290203";
+import { WHATSAPP_URL } from "@/lib/site-nav";
 
 export interface ProjectContactModalProps {
   type: "demo" | "meeting";
@@ -38,7 +37,7 @@ export const buildWhatsAppUrl = (
   phone: string,
   email?: string
 ) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  `${WHATSAPP_URL}?text=${encodeURIComponent(
     buildWhatsAppMessage(type, projectTitle, name, phone, email)
   )}`;
 

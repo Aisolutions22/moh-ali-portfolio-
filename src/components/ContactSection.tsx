@@ -1,9 +1,10 @@
 import { Mail, Linkedin, Facebook } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_URL } from "@/lib/site-nav";
 
 const socials = [
   { icon: Mail, label: "Email", href: "mailto:moh.ali@aisolutions-egypt.com" },
-  { icon: WhatsAppIcon, label: "WhatsApp", href: "https://wa.me/201038290203" },
+  { icon: WhatsAppIcon, label: "WhatsApp", href: WHATSAPP_URL },
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/moh-ali-ai-solutions/" },
   { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/aisolutionsegypt" },
 ];

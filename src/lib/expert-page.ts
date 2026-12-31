@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/projects";
+import { WHATSAPP_URL } from "@/lib/site-nav";
 import { faqSchema, type Faq } from "@/lib/arabic-content";
 
 // What every "expertise" page is made of (decision P44): the n8n page and the pharma page, each in
@@ -156,7 +157,7 @@ const expertSchema = (c: ExpertContent, url: string, locale: Locale) => ({
       ].map((name) => ({ "@type": "Country", name })),
       availableChannel: {
         "@type": "ServiceChannel",
-        serviceUrl: "https://wa.me/201038290203",
+        serviceUrl: WHATSAPP_URL,
         availableLanguage: ["ar", "en"],
       },
     },

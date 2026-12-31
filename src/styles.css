@@ -2038,6 +2038,12 @@ g:nth-of-type(n + 2) > .ph-signal {
   justify-self: center;
 }
 
+.arrival-text > :is(h1, p) {
+  width: fit-content;
+  margin-inline: auto;
+  backdrop-filter: blur(7px);
+}
+
 .next-event {
   display: grid;
   gap: 18px;

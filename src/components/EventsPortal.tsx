@@ -1,6 +1,12 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 import { blackHole } from "@/lib/black-hole";
-import { EVENTS_PATHS, eventsPage, pictured } from "@/lib/events";
+import {
+  EVENTS_PATHS,
+  eventsPage,
+  nextEvent,
+  nextEventIsOver,
+  pictured,
+} from "@/lib/events";
 import type { Locale } from "@/lib/expert-page";
 import { enterPortal } from "@/lib/portal";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -119,6 +125,14 @@ const EventsPortal = ({ locale }: { locale: Locale }) => {
           <p className="mt-4 text-pretty leading-relaxed text-sky-100">
             {page.door.text}
           </p>
+          {!nextEventIsOver() && (
+            <p className="mt-4 text-pretty leading-relaxed text-sky-100">
+              <strong className="font-medium text-orange-300">
+                {nextEvent.text[locale].label}:
+              </strong>{" "}
+              {nextEvent.text[locale].short}
+            </p>
+          )}
           <Link
             to={EVENTS_PATHS[locale]}
             preload="intent"

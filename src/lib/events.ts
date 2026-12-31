@@ -173,15 +173,22 @@ export const nextEvent = {
     ar: {
       label: "الفعالية القادمة",
       when: "الجمعة 15 يناير 2027، من 8 إلى 10 مساءً بتوقيت القاهرة، أونلاين",
-      button: "سجّل حضورك",
+      short: "From idea to Live App، الجمعة 15 يناير 2027، أونلاين",
+      button: "سجّل حضورك على Luma",
     },
     en: {
       label: "Next event",
       when: "Friday 15 January 2027, 8 to 10 PM Cairo time, online",
-      button: "Request a place",
+      short: "From idea to Live App, Friday 15 January 2027, online",
+      button: "Request a place on Luma",
     },
-  } satisfies Record<Locale, { label: string; when: string; button: string }>,
+  } satisfies Record<
+    Locale,
+    { label: string; when: string; short: string; button: string }
+  >,
 };
+
+export const nextEventIsOver = () => Date.now() > Date.parse(nextEvent.ends);
 
 export const eventsPage = {
   ar: {

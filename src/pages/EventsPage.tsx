@@ -9,6 +9,7 @@ import {
   EVENTS_PATHS,
   eventsPage,
   nextEvent,
+  nextEventIsOver,
   pictured,
   type EventItem,
 } from "@/lib/events";
@@ -81,7 +82,7 @@ const EventRow = ({ event, locale }: { event: EventItem; locale: Locale }) => {
 const NextEvent = ({ locale }: { locale: Locale }) => {
   const text = nextEvent.text[locale];
   const Out = locale === "ar" ? ArrowUpLeft : ArrowUpRight;
-  if (Date.now() > Date.parse(nextEvent.ends)) return null;
+  if (nextEventIsOver()) return null;
   return (
     <div className="next-event">
       <div>

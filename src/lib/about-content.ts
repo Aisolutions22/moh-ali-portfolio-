@@ -279,6 +279,12 @@ export const about: Record<Locale, AboutContent> = {
         text: "حضور: لقاء مجتمع Claude في القاهرة.",
       },
       {
+        date: "6 نوفمبر 2026",
+        title: "n8n Hackathon Cairo",
+        text: "أول هاكاثون n8n في مصر، شاركت فيه مع فريق.",
+        link: { label: "صفحة الفعالية", href: "https://luma.com/n8n-ttyq" },
+      },
+      {
         date: "31 يوليو 2026",
         title: "n8n Cairo Meetup #2",
         text: "متحدث، وواحد من 8 مشاركين اختيروا للعرض.",
@@ -538,6 +544,12 @@ export const about: Record<Locale, AboutContent> = {
         date: "25 Dec 2026",
         title: "Claude Community Egypt Meetup",
         text: "Attendee at the Claude community meetup in Cairo.",
+      },
+      {
+        date: "6 Nov 2026",
+        title: "n8n Hackathon Cairo",
+        text: "Egypt's first n8n hackathon. I took part with a team.",
+        link: { label: "Event page", href: "https://luma.com/n8n-ttyq" },
       },
       {
         date: "31 Jul 2026",

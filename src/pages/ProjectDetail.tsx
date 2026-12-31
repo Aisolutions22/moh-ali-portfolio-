@@ -50,7 +50,7 @@ const ProjectDetail = () => {
           </Link>
 
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-accent-foreground bg-primary/10 px-2.5 py-1 rounded-full">
               {project.sector}
             </span>
           </div>

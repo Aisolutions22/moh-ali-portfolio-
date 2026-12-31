@@ -1592,7 +1592,7 @@ html[dir="ltr"] .skill-both {
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.45;
-  color: hsl(var(--primary));
+  color: hsl(var(--accent-foreground));
   background: hsl(var(--primary) / 0.1);
 }
 

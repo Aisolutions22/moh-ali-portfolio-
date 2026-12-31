@@ -24,7 +24,7 @@ const AboutSection = () => (
       </Link>
 
       <div className="glass-card border border-border/60 rounded-2xl p-8 md:p-10">
-        <span className="inline-block text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 mb-4">
+        <span className="inline-block text-xs font-semibold uppercase tracking-wider bg-primary/10 text-accent-foreground border border-primary/20 rounded-full px-3 py-1 mb-4">
           n8n Automation Workflows
         </span>
 

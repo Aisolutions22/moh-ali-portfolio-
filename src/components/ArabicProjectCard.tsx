@@ -16,7 +16,7 @@ const ArabicProjectCard = ({ project }: { project: ArProject }) => (
     </div>
     <div className="flex flex-1 flex-col p-5">
       <p className="flex items-center justify-between gap-3 text-xs font-semibold">
-        <span className="rounded-full bg-primary/10 px-3 py-1 text-primary">
+        <span className="rounded-full bg-primary/10 px-3 py-1 text-accent-foreground">
           {project.type}
         </span>
         <bdi className="text-muted-foreground">{project.tool}</bdi>

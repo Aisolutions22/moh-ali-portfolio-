@@ -128,7 +128,7 @@ const VibeCodingSection = ({
                 </div>
               )}
               <div className="p-5 flex flex-col flex-1">
-                <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+                <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-accent-foreground bg-primary/10 px-2.5 py-1 rounded-full">
                   {p.type}
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-foreground leading-snug">

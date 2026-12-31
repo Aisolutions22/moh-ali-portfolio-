@@ -46,7 +46,7 @@ const HeroSection = () => (
           <NightShift locale="en" />
         </div>
         <p className="hero-text leading-relaxed text-muted-foreground xl:text-lg xl:leading-relaxed">
-          I'm <span className="font-semibold text-orange-600">Mohamed Ali</span>
+          I'm <span className="font-semibold text-primary">Mohamed Ali</span>
           , Founder of{" "}
           <span className="whitespace-nowrap font-bold text-foreground">
             AI Solutions Egypt.

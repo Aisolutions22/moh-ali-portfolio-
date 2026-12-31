@@ -39,7 +39,7 @@ const Projects = () => (
       <VibeCodingSection onProjectsPage />
       <div id="case-studies" className="mx-auto max-w-6xl scroll-mt-24">
         <div className="glass-card border border-border/60 rounded-2xl p-8 md:p-10 mb-12">
-          <span className="inline-block text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 mb-4">
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider bg-primary/10 text-accent-foreground border border-primary/20 rounded-full px-3 py-1 mb-4">
             n8n Automation Workflows
           </span>
 
@@ -83,7 +83,7 @@ const Projects = () => (
                     className="w-full aspect-video object-cover border-b border-border/60 max-h-72"
                   />
                   <div className="px-6 pt-6 flex flex-col">
-                    <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+                    <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-accent-foreground bg-primary/10 px-2.5 py-1 rounded-full">
                       {p.sector}
                     </span>
                     <h3 className="mt-4 font-semibold text-lg text-foreground leading-snug">
@@ -128,7 +128,7 @@ const Projects = () => (
                   className="w-full aspect-video object-cover border-b border-border/60 max-h-44"
                 />
                 <div className="p-6 flex flex-col flex-1">
-                  <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+                  <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-accent-foreground bg-primary/10 px-2.5 py-1 rounded-full">
                     {p.sector}
                   </span>
                   <h3 className="mt-4 font-semibold text-lg text-foreground leading-snug">

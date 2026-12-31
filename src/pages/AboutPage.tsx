@@ -20,6 +20,7 @@ import {
   ABOUT_POSTER,
   askLinks,
 } from "@/lib/about-content";
+import { EVENTS_PATHS, eventsPage } from "@/lib/events";
 import type { Locale } from "@/lib/expert-page";
 import { LOVABLE_PROFILE_LABEL, LOVABLE_PROFILE_URL } from "@/lib/site-content";
 import { CV_FILENAME, CV_URL, WHATSAPP_URL } from "@/lib/site-nav";
@@ -271,6 +272,12 @@ const AboutPage = ({ locale }: { locale: Locale }) => {
               ))}
             </ul>
           </div>
+          <p className="mt-8">
+            <Link to={EVENTS_PATHS[locale]} className={linkClass}>
+              {eventsPage[locale].fromAbout}{" "}
+              <Arrow size={15} aria-hidden="true" />
+            </Link>
+          </p>
         </Section>
 
         <section id="credentials" className="scroll-mt-20 px-6 py-12 md:py-16">

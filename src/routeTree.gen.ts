@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as N8nExpertEgyptRouteImport } from './routes/n8n-expert-egypt'
 import { Route as PharmaAiConsultantEgyptRouteImport } from './routes/pharma-ai-consultant-egypt'
 import { Route as ArIndexRouteImport } from './routes/ar.index'
 import { Route as ArAboutRouteImport } from './routes/ar.about'
+import { Route as ArEventsRouteImport } from './routes/ar.events'
 import { Route as ArN8nExpertEgyptRouteImport } from './routes/ar.n8n-expert-egypt'
 import { Route as ArPharmaAiConsultantEgyptRouteImport } from './routes/ar.pharma-ai-consultant-egypt'
 import { Route as ArProjectsRouteImport } from './routes/ar.projects'
@@ -30,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const N8nExpertEgyptRoute = N8nExpertEgyptRouteImport.update({
@@ -50,6 +57,11 @@ const ArIndexRoute = ArIndexRouteImport.update({
 const ArAboutRoute = ArAboutRouteImport.update({
   id: '/ar/about',
   path: '/ar/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArEventsRoute = ArEventsRouteImport.update({
+  id: '/ar/events',
+  path: '/ar/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArN8nExpertEgyptRoute = ArN8nExpertEgyptRouteImport.update({
@@ -88,9 +100,11 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/events': typeof EventsRoute
   '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
   '/pharma-ai-consultant-egypt': typeof PharmaAiConsultantEgyptRoute
   '/ar/about': typeof ArAboutRoute
+  '/ar/events': typeof ArEventsRoute
   '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
   '/ar/pharma-ai-consultant-egypt': typeof ArPharmaAiConsultantEgyptRoute
   '/ar/projects': typeof ArProjectsRoute
@@ -102,9 +116,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/events': typeof EventsRoute
   '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
   '/pharma-ai-consultant-egypt': typeof PharmaAiConsultantEgyptRoute
   '/ar/about': typeof ArAboutRoute
+  '/ar/events': typeof ArEventsRoute
   '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
   '/ar/pharma-ai-consultant-egypt': typeof ArPharmaAiConsultantEgyptRoute
   '/ar/projects': typeof ArProjectsRoute
@@ -117,9 +133,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/events': typeof EventsRoute
   '/n8n-expert-egypt': typeof N8nExpertEgyptRoute
   '/pharma-ai-consultant-egypt': typeof PharmaAiConsultantEgyptRoute
   '/ar/about': typeof ArAboutRoute
+  '/ar/events': typeof ArEventsRoute
   '/ar/n8n-expert-egypt': typeof ArN8nExpertEgyptRoute
   '/ar/pharma-ai-consultant-egypt': typeof ArPharmaAiConsultantEgyptRoute
   '/ar/projects': typeof ArProjectsRoute
@@ -133,9 +151,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/events'
     | '/n8n-expert-egypt'
     | '/pharma-ai-consultant-egypt'
     | '/ar/about'
+    | '/ar/events'
     | '/ar/n8n-expert-egypt'
     | '/ar/pharma-ai-consultant-egypt'
     | '/ar/projects'
@@ -147,9 +167,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/events'
     | '/n8n-expert-egypt'
     | '/pharma-ai-consultant-egypt'
     | '/ar/about'
+    | '/ar/events'
     | '/ar/n8n-expert-egypt'
     | '/ar/pharma-ai-consultant-egypt'
     | '/ar/projects'
@@ -161,9 +183,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/events'
     | '/n8n-expert-egypt'
     | '/pharma-ai-consultant-egypt'
     | '/ar/about'
+    | '/ar/events'
     | '/ar/n8n-expert-egypt'
     | '/ar/pharma-ai-consultant-egypt'
     | '/ar/projects'
@@ -176,9 +200,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  EventsRoute: typeof EventsRoute
   N8nExpertEgyptRoute: typeof N8nExpertEgyptRoute
   PharmaAiConsultantEgyptRoute: typeof PharmaAiConsultantEgyptRoute
   ArAboutRoute: typeof ArAboutRoute
+  ArEventsRoute: typeof ArEventsRoute
   ArN8nExpertEgyptRoute: typeof ArN8nExpertEgyptRoute
   ArPharmaAiConsultantEgyptRoute: typeof ArPharmaAiConsultantEgyptRoute
   ArProjectsRoute: typeof ArProjectsRoute
@@ -202,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/n8n-expert-egypt': {
@@ -230,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/ar/about'
       fullPath: '/ar/about'
       preLoaderRoute: typeof ArAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar/events': {
+      id: '/ar/events'
+      path: '/ar/events'
+      fullPath: '/ar/events'
+      preLoaderRoute: typeof ArEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ar/n8n-expert-egypt': {
@@ -280,9 +320,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  EventsRoute: EventsRoute,
   N8nExpertEgyptRoute: N8nExpertEgyptRoute,
   PharmaAiConsultantEgyptRoute: PharmaAiConsultantEgyptRoute,
   ArAboutRoute: ArAboutRoute,
+  ArEventsRoute: ArEventsRoute,
   ArN8nExpertEgyptRoute: ArN8nExpertEgyptRoute,
   ArPharmaAiConsultantEgyptRoute: ArPharmaAiConsultantEgyptRoute,
   ArProjectsRoute: ArProjectsRoute,

@@ -66,7 +66,7 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
         kind: "talks",
         label: "Talks and events",
         text: "Meetups and hackathons",
-        href: "/#talks",
+        href: "/events",
       },
       {
         kind: "article",
@@ -128,7 +128,7 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
         label: "Guide: n8n AI automation",
         href: "/blog/what-is-n8n-ai-automation",
       },
-      { label: "Talks and events", href: "/#talks" },
+      { label: "Talks and events", href: "/events" },
       { label: "FAQ", href: "/#faq" },
     ],
     contact: { label: "Contact", href: "/#contact" },
@@ -164,7 +164,7 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
         kind: "talks",
         label: "فعاليات ومشاركات",
         text: "لقاءات وهاكاثونات",
-        href: "/ar#talks",
+        href: "/ar/events",
       },
       {
         kind: "article",
@@ -222,7 +222,7 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
       },
     },
     more: [
-      { label: "فعاليات ومشاركات", href: "/ar#talks" },
+      { label: "فعاليات ومشاركات", href: "/ar/events" },
       { label: "أسئلة شائعة", href: "/ar#faq" },
     ],
     contact: { label: "تواصل معي", href: "/ar#contact" },

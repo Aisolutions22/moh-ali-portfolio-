@@ -8,7 +8,7 @@ import VibeCodingSection from "@/components/VibeCodingSection";
 import AboutSection from "@/components/AboutSection";
 import ProcessSection from "@/components/ProcessSection";
 import ContactSection from "@/components/ContactSection";
-import TalksSection from "@/components/TalksSection";
+import EventsPortal from "@/components/EventsPortal";
 import FAQSection from "@/components/FAQSection";
 
 const Index = () => (
@@ -21,7 +21,7 @@ const Index = () => (
       <VibeCodingSection />
       <AboutSection />
       <ProcessSection />
-      <TalksSection />
+      <EventsPortal locale="en" />
       <FAQSection />
       <ContactSection />
     </main>

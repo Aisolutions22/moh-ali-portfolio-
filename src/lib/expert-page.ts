@@ -72,7 +72,7 @@ export const pageAlternates = (paths: ExpertPaths) => [
 
 /** The picture shown when a link to the page is shared (public/images/og, 1200 x 630). */
 export const shareImage = (
-  id: "home" | "about" | "n8n" | "pharma" | "projects",
+  id: "home" | "about" | "n8n" | "pharma" | "projects" | "events",
   locale: Locale,
   alt: string,
 ) => {

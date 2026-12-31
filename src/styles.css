@@ -1884,3 +1884,402 @@ g:nth-of-type(n + 2) > .ph-signal {
     display: none;
   }
 }
+
+/* ---------- Events: the black hole on the home page, and the events page ---------- */
+
+/* Night sky: the same navy as the night scene at the top of the home page, with stars. */
+.space {
+  overflow-x: clip;
+  color: #fff;
+  background-color: #081a35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700' fill='none' stroke='%23d8ecff' stroke-linecap='round'%3E%3Cpath stroke-opacity='0.35' stroke-width='1.6' d='M247 316h0M111 411h0M496 164h0M98 74h0M26 417h0M568 302h0M66 233h0M538 555h0M374 289h0M182 114h0M274 225h0M32 662h0M272 284h0M204 174h0M323 302h0M648 387h0M94 626h0M351 693h0M403 524h0M260 188h0M259 490h0M292 97h0M566 313h0M13 304h0M592 325h0M526 205h0M429 439h0M619 301h0M447 468h0M171 244h0M318 271h0M50 89h0M53 479h0M647 293h0M537 553h0M669 488h0M357 154h0M206 74h0M428 213h0M656 653h0M457 288h0M194 370h0M452 608h0M334 655h0M577 209h0M337 109h0M69 240h0M290 602h0M636 249h0M131 345h0M187 303h0M476 32h0M49 371h0M90 298h0M340 24h0M336 301h0M335 162h0M673 426h0M641 85h0M306 638h0M202 460h0M305 145h0M262 396h0M619 168h0M345 592h0M15 378h0M51 471h0M179 379h0M377 303h0M591 105h0'/%3E%3Cpath stroke-opacity='0.6' stroke-width='2.4' d='M455 218h0M440 218h0M122 66h0M69 62h0M178 615h0M159 627h0M47 565h0M508 602h0M261 335h0M42 131h0M547 305h0M425 673h0M211 495h0M212 253h0M455 426h0M509 43h0M230 437h0M460 260h0M668 444h0M226 516h0M198 38h0M43 266h0M265 254h0M544 219h0M243 433h0M273 151h0'/%3E%3Cpath stroke-opacity='0.9' stroke-width='3.4' d='M338 58h0M328 584h0M125 589h0M418 674h0M675 47h0M512 402h0M101 446h0M221 592h0'/%3E%3C/svg%3E");
+}
+
+/* No star may stand among the letters, where it reads as a dot of the Arabic script. */
+.portal-text,
+.stop > div {
+  background: #081a35;
+  box-shadow: 0 0 18px 18px #081a35;
+}
+
+.portal {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px -24px rgb(8 26 53 / 0.55);
+}
+
+.portal-text {
+  padding: 32px 24px 0;
+}
+
+.portal-link {
+  display: inline-flex;
+  margin-top: 24px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 500;
+  color: #081a35;
+  background: #fff;
+  transition: background-color 0.3s;
+}
+
+.portal-link:hover {
+  background: #fed7aa;
+}
+
+/* The link covers the whole panel, so a tap on the hole works too. */
+.portal-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.portal-link:focus-visible {
+  outline: none;
+}
+
+.portal-link:focus-visible::after {
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 4px #fb923c;
+}
+
+.portal-scene {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 30 / 22;
+  isolation: isolate;
+}
+
+/* The hole: a still picture, until the canvas over it is drawing. */
+.portal-scene > :not([data-orbit]) {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 30 / 19;
+  transform: translateY(-50%);
+}
+
+.portal-scene:not([data-live]) > canvas,
+.portal-scene[data-live] > img:not([data-orbit]) {
+  opacity: 0;
+}
+
+.portal-scene > [data-orbit] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14cqw;
+  height: auto;
+  border-radius: 1.6cqw;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45), 0 10px 26px rgb(0 0 0 / 0.5);
+  will-change: transform;
+}
+
+.portal-scene > .is-wide {
+  width: 25cqw;
+}
+
+@media (min-width: 1024px) {
+  .portal {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: center;
+  }
+
+  .portal-text {
+    padding: 40px 0 40px;
+    padding-inline-start: 56px;
+  }
+
+  .portal-scene > [data-orbit] {
+    width: 11cqw;
+    border-radius: 1cqw;
+  }
+
+  .portal-scene > .is-wide {
+    width: 21cqw;
+  }
+}
+
+/* The events page. */
+.space-page .glass-nav {
+  background: rgb(255 255 255 / 0.94);
+}
+
+.arrival {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  padding: 112px 24px 0;
+  text-align: center;
+}
+
+/* The light at the end of the trip. */
+.arrival::before {
+  content: "";
+  position: absolute;
+  top: 330px;
+  left: 50%;
+  width: max(110vw, 900px);
+  aspect-ratio: 1.7;
+  background: radial-gradient(closest-side, rgb(31 180 236 / 0.34), rgb(31 180 236 / 0.12) 52%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.arrival-text {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+}
+
+.next-event {
+  display: grid;
+  gap: 18px;
+  max-width: 34rem;
+  margin: 28px auto 0;
+  padding: 20px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 20px;
+  background: rgb(13 47 94 / 0.72);
+}
+
+.arrival-pictures {
+  position: relative;
+  container-type: size;
+  height: 380px;
+  max-width: 44rem;
+  margin: 28px auto 0;
+  width: 100%;
+}
+
+/* --x and --y: where the middle of each picture ends up, in hundredths of the space it has. */
+.arrival-pictures > li {
+  position: absolute;
+  top: calc(var(--y) * 1cqh);
+  left: calc(var(--x) * 1cqw);
+  width: var(--w);
+  translate: -50% -50%;
+  animation: arrive 1.5s calc(0.15s + var(--i) * 0.13s) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.arrival-pictures > li:nth-child(1) {
+  --x: 16;
+  --y: 27;
+  --w: clamp(88px, 27cqw, 150px);
+  --turn: -6deg;
+}
+
+.arrival-pictures > li:nth-child(2) {
+  --x: 84;
+  --y: 31;
+  --w: clamp(84px, 26cqw, 140px);
+  --turn: 6deg;
+}
+
+.arrival-pictures > li:nth-child(3) {
+  --x: 50;
+  --y: 24;
+  --w: clamp(86px, 26cqw, 140px);
+  --turn: 2deg;
+}
+
+.arrival-pictures > li:nth-child(4) {
+  --x: 50;
+  --y: 77;
+  --w: clamp(190px, 60cqw, 250px);
+  --turn: -3deg;
+}
+
+.arrival-pictures a {
+  display: block;
+  rotate: var(--turn);
+  animation: drift 7s calc(var(--i) * -1.9s) ease-in-out infinite alternate;
+}
+
+.arrival-pictures img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4), 0 20px 44px -10px rgb(0 0 0 / 0.65);
+  transition: scale 0.3s;
+}
+
+.arrival-pictures a:is(:hover, :focus-visible) img {
+  scale: 1.06;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(calc((50 - var(--x)) * 1cqw), calc((50 - var(--y)) * 1cqh)) rotate(200deg) scale(0.02);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-7px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+
+.stops {
+  display: grid;
+  gap: 88px;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 72px 24px 40px;
+  perspective: 1300px;
+}
+
+.stop {
+  display: grid;
+  gap: 26px;
+  scroll-margin-top: 96px;
+}
+
+.stop > img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28), 0 34px 80px -24px rgb(0 0 0 / 0.8);
+}
+
+/* The page ends on the edge of a planet: the white of the rest of the site, with a blue air above it. */
+.landing {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+}
+
+.landing::after {
+  content: "";
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  width: 120vw;
+  height: 420px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 14px 3px #d8f2ff, 0 0 70px 18px rgb(31 180 236 / 0.75);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .next-event {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 20px 24px;
+    text-align: start;
+  }
+}
+
+@media (min-width: 768px) {
+  .stops {
+    gap: 128px;
+    padding-top: 110px;
+  }
+
+  .stop {
+    --from: -1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 64px;
+    align-items: center;
+  }
+
+  .stop-wide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .stop:nth-child(even) {
+    --from: 1;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  .stop:nth-child(even) > img {
+    order: 1;
+  }
+
+  .stop-plain,
+  .stop-plain:nth-child(even) {
+    grid-template-columns: minmax(0, 40rem);
+    justify-content: center;
+    text-align: center;
+  }
+
+  .stop-plain p {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1100px) {
+  .arrival {
+    align-content: center;
+    min-height: min(100svh, 860px);
+    padding-bottom: 40px;
+  }
+
+  .arrival-pictures {
+    position: absolute;
+    inset: 72px 0 0;
+    max-width: none;
+    height: auto;
+    margin: 0;
+  }
+
+  .arrival-pictures > li:nth-child(1) {
+    --x: 13;
+    --y: 34;
+    --w: clamp(150px, 14vw, 215px);
+  }
+
+  .arrival-pictures > li:nth-child(2) {
+    --x: 87;
+    --y: 35;
+    --w: clamp(140px, 13vw, 200px);
+  }
+
+  .arrival-pictures > li:nth-child(3) {
+    --x: 80;
+    --y: 78;
+    --w: clamp(130px, 11vw, 175px);
+  }
+
+  .arrival-pictures > li:nth-child(4) {
+    --x: 18;
+    --y: 82;
+    --w: clamp(220px, 20vw, 320px);
+  }
+}
+
+/* Each picture comes in from deep space as the visitor scrolls to it, and is still by the time it is read. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stop > img {
+      animation: come-closer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry-crossing 62%;
+    }
+  }
+}
+
+@keyframes come-closer {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--from, -1) * -34%), 60px, -1500px) rotateY(calc(var(--from, -1) * 58deg)) rotateZ(calc(var(--from, -1) * -10deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival-pictures > li,
+  .arrival-pictures a {
+    animation: none;
+  }
+}

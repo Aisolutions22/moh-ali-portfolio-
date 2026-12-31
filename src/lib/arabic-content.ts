@@ -219,57 +219,6 @@ export const arSteps = [
 
 export const MEETUP_POSTER = "/images/capabilities/n8n-architecture.webp";
 
-// Newest first. The meetup has his photo and the talk has his speaker poster; both take the full width.
-export const arTalks = [
-  {
-    date: "25 ديسمبر 2026",
-    title: "Claude Community Egypt",
-    text: "حضور: لقاء مجتمع Claude في القاهرة.",
-    photoAlt:
-      "محمد علي بجانب لافتة Claude Community Egypt في القاهرة، 25 ديسمبر 2026",
-    links: [],
-  },
-  {
-    date: "31 يوليو 2026",
-    title: "n8n Cairo Meetup #2",
-    text: "متحدث: «Beyond Chatbots: End-to-End Learning»، وكنت واحداً من 8 مشاركين اختيروا للعرض.",
-    image: MEETUP_POSTER,
-    links: [
-      { label: "صفحة الفعالية", href: "https://luma.com/n8n-qm4x" },
-      { label: "المنشور", href: "https://lnkd.in/p/e2RMGsQN" },
-    ],
-  },
-  {
-    date: "22 أغسطس 2026",
-    title: "Google I/O Extended New Cairo",
-    text: "كلمة قصيرة لتقديم جلسة كريم نبيل.",
-    links: [
-      {
-        label: "صفحة الفعالية",
-        href: "https://gdg.community.dev/events/details/google-gdg-new-cairo-presents-google-io-extended-new-cairo-1/",
-      },
-    ],
-  },
-  {
-    date: "من 16 إلى 20 أغسطس 2026",
-    title: "هاكاثونات الذكاء الاصطناعي (AI Hackathons)",
-    text: "من CREATIVA وITIDA وTIEC مع Orange Digital Center: بنيت مع فريقي مساعداً دراسياً لمن لديهم ADHD.",
-    links: [
-      {
-        label: "المشروع (بالإنجليزية)",
-        to: "/projects/clinical-rag-adhd-study-companion",
-      },
-    ],
-  },
-] as {
-  date: string;
-  title: string;
-  text: string;
-  image?: string;
-  photoAlt?: string;
-  links: { label: string; href?: string; to?: string }[];
-}[];
-
 export const arFaqs: Faq[] = [
   {
     question: "من هو محمد علي مؤسس AI Solutions Egypt؟",

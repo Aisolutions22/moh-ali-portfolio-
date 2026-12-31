@@ -53,7 +53,8 @@ export interface ExpertContent {
   startTitle: string;
   start: Item[];
   whyTitle?: string;
-  whyImage?: { src: string; alt: string };
+  /** Shows the poster of his n8n talk beside the reasons. */
+  whyPictureAlt?: string;
   why?: string[];
   faqTitle: string;
   faqs: Faq[];

@@ -1,4 +1,3 @@
-import { MEETUP_POSTER } from "@/lib/arabic-content";
 import type { ExpertContent, ExpertPaths, Locale } from "@/lib/expert-page";
 
 export const N8N_EXPERT_PATHS: ExpertPaths = {
@@ -106,10 +105,7 @@ export const n8nExpert: Record<Locale, ExpertContent> = {
       { title: "التسليم", text: "شرح لفريقك، ومتابعة بعد التشغيل." },
     ],
     whyTitle: "لماذا تتعامل معي؟",
-    whyImage: {
-      src: MEETUP_POSTER,
-      alt: "محمد علي متحدثاً في n8n Cairo Meetup #2، 31 يوليو 2026",
-    },
+    whyPictureAlt: "محمد علي متحدثاً في n8n Cairo Meetup #2، 31 يوليو 2026",
     why: [
       "أفهم المبيعات والتشغيل قبل التقنية: أكثر من 13 عاماً في مبيعات وتوزيع الأدوية، وقيادة مبيعات بمستهدف سنوي 1.2 مليار جنيه.",
       "خبرة عملية على SAP وأنظمة ERP وCRM، فأعرف كيف تُدخل البيانات فعلاً كل يوم.",
@@ -274,10 +270,7 @@ export const n8nExpert: Record<Locale, ExpertContent> = {
       },
     ],
     whyTitle: "Why work with me?",
-    whyImage: {
-      src: MEETUP_POSTER,
-      alt: "Mohamed Ali, speaker at n8n Cairo Meetup #2, 31 July 2026",
-    },
+    whyPictureAlt: "Mohamed Ali, speaker at n8n Cairo Meetup #2, 31 July 2026",
     why: [
       "I come from sales and operations, not only technology: 13+ years in pharmaceutical sales and distribution, including leading sales against an annual target of EGP 1.2 billion.",
       "Hands-on experience with SAP, ERP and CRM systems, so I know how data is really entered every day.",

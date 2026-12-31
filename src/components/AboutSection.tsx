@@ -1,5 +1,6 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
+import { cardPicture } from "@/lib/card-picture";
 import { projects } from "@/lib/projects";
 import { shownOfTotal } from "@/lib/project-count";
 import CompanyLink from "@/components/CompanyLink";
@@ -48,7 +49,7 @@ const AboutSection = () => (
         {caseStudies.map((project) => (
           <Link key={project.slug} to={`/projects/${project.slug}`} className="glass-card border border-border/60 rounded-2xl overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300">
             <div className="aspect-video bg-muted overflow-hidden">
-              <img src={project.images[0]} alt={project.title} width={1600} height={900} loading="lazy" className="w-full h-full object-cover" />
+              <img {...cardPicture(project.images[0] ?? "", 1600)} alt={project.title} width={1600} height={900} loading="lazy" className="w-full h-full object-cover object-top" />
             </div>
             <div className="p-6">
               <span className="text-xs font-semibold text-primary">{project.sector}</span>

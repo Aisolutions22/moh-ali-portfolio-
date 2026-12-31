@@ -32,6 +32,7 @@ import {
   arSteps,
 } from "@/lib/arabic-content";
 import { arProjects } from "@/lib/arabic-projects";
+import { cardPicture } from "@/lib/card-picture";
 import { arShownOfTotal } from "@/lib/project-count";
 
 const serviceIcons = [Workflow, Target, Compass, LayoutGrid];
@@ -180,12 +181,12 @@ const SelectedProjects = () => (
         >
           <span className="block aspect-video overflow-hidden bg-muted">
             <img
-              src={project.image}
+              {...cardPicture(project.image, 1600)}
               alt={project.title}
               width={1600}
               height={900}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
           </span>
           <span className="flex flex-1 flex-col p-6">

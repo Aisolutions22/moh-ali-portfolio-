@@ -2,16 +2,14 @@ import { motion } from "framer-motion";
 import { Link } from "@/lib/router-compat";
 import { ArrowUpRight } from "lucide-react";
 import { Compass, Target, type LucideIcon } from "lucide-react";
+import { MEETUP_PICTURE } from "@/lib/card-picture";
 import LovableProof, { LovableCredential } from "@/components/LovableProof";
 
 interface FeatureCapability {
-  image: string;
   title: string;
   desc: string;
   tags: string[];
   reverse?: boolean;
-  width: number;
-  height: number;
   href: string;
   cta?: string;
 }
@@ -26,9 +24,6 @@ interface CardCapability {
 // Order matters: n8n first, then Vibe Coding — shown as full-width feature rows
 const featureCapabilities: FeatureCapability[] = [
   {
-    image: "/images/capabilities/n8n-architecture.webp",
-    width: 1920,
-    height: 1080,
     title: "AI Automation Architect — n8n",
     desc: "I architect production-grade automation systems on n8n — connecting APIs, AI models, and business logic into workflows that run a company's operations with minimal human intervention.",
     tags: ["n8n", "Workflow Architecture", "AI Agents"],
@@ -92,10 +87,8 @@ const SkillsSection = () => (
           >
             <div className="w-full md:w-1/2">
               <img
-                src={cap.image}
-                alt={`${cap.title} screenshot`}
-                width={cap.width}
-                height={cap.height}
+                {...MEETUP_PICTURE}
+                alt="Mohamed Ali speaking at n8n Cairo Meetup #2, 31 July 2026"
                 loading="lazy"
                 className="w-full h-auto rounded-xl border border-border/60 shadow-sm group-hover:border-primary/40 transition-colors duration-300"
               />

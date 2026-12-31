@@ -15,6 +15,7 @@ import {
   Section,
   Steps,
 } from "@/components/PageBlocks";
+import { MEETUP_PICTURE } from "@/lib/card-picture";
 import { WHATSAPP_URL } from "@/lib/site-nav";
 import { Link } from "@/lib/router-compat";
 import type { ExpertContent, ExpertPaths, Locale } from "@/lib/expert-page";
@@ -228,12 +229,10 @@ const ExpertPage = ({
         {c.why && c.whyTitle && (
           <Section id="why" title={c.whyTitle}>
             <div className="grid items-center gap-6 lg:grid-cols-2">
-              {c.whyImage && (
+              {c.whyPictureAlt && (
                 <img
-                  src={c.whyImage.src}
-                  alt={c.whyImage.alt}
-                  width={1920}
-                  height={1080}
+                  {...MEETUP_PICTURE}
+                  alt={c.whyPictureAlt}
                   loading="lazy"
                   className="aspect-video w-full rounded-2xl object-cover"
                 />

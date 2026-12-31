@@ -14,12 +14,8 @@ import SiteFooter from "@/components/SiteFooter";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ContactBlock, PersonLine, Section } from "@/components/PageBlocks";
 import { Link } from "@/lib/router-compat";
-import {
-  about,
-  ABOUT_PATHS,
-  ABOUT_POSTER,
-  askLinks,
-} from "@/lib/about-content";
+import { about, ABOUT_PATHS, askLinks } from "@/lib/about-content";
+import { MEETUP_PICTURE } from "@/lib/card-picture";
 import { EVENTS_PATHS, eventsPage } from "@/lib/events";
 import type { Locale } from "@/lib/expert-page";
 import { LOVABLE_PROFILE_LABEL, LOVABLE_PROFILE_URL } from "@/lib/site-content";
@@ -235,10 +231,8 @@ const AboutPage = ({ locale }: { locale: Locale }) => {
         <Section id="talks" title={c.talksTitle}>
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <img
-              src={ABOUT_POSTER}
+              {...MEETUP_PICTURE}
               alt={c.posterAlt}
-              width={1920}
-              height={1080}
               loading="lazy"
               className="aspect-video w-full rounded-2xl object-cover"
             />

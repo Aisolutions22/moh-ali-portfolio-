@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, LayoutGrid } from "lucide-react";
 import { Link } from "@/lib/router-compat";
+import { cardPicture } from "@/lib/card-picture";
 import { lovableProjects } from "@/lib/lovable-projects";
 import { shownOfTotal } from "@/lib/project-count";
 
@@ -106,7 +107,7 @@ const VibeCodingSection = ({
                   className="block aspect-[8/5] w-full bg-muted overflow-hidden focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
                 >
                   <img
-                    src={p.image}
+                    {...cardPicture(p.image, 1200)}
                     alt={`${p.title} screenshot`}
                     width={1200}
                     height={750}
@@ -118,7 +119,7 @@ const VibeCodingSection = ({
               ) : (
                 <div className="aspect-[8/5] w-full bg-muted overflow-hidden">
                   <img
-                    src={p.image}
+                    {...cardPicture(p.image, 1200)}
                     alt={`${p.title} screenshot`}
                     width={1200}
                     height={750}

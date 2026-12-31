@@ -1,4 +1,5 @@
 import { ArrowUpLeft } from "lucide-react";
+import { cardPicture } from "@/lib/card-picture";
 import { Link } from "@/lib/router-compat";
 import type { ArProject } from "@/lib/arabic-projects";
 
@@ -6,7 +7,7 @@ const ArabicProjectCard = ({ project }: { project: ArProject }) => (
   <article className="glass-card flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border/60">
     <div className="aspect-[8/5] w-full overflow-hidden bg-muted">
       <img
-        src={project.image}
+        {...cardPicture(project.image, project.tool === "n8n" ? 1600 : 1200)}
         alt={`واجهة ${project.title}`}
         width={1200}
         height={750}

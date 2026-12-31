@@ -217,8 +217,6 @@ export const arSteps = [
   },
 ];
 
-export const MEETUP_POSTER = "/images/capabilities/n8n-architecture.webp";
-
 export const arFaqs: Faq[] = [
   {
     question: "من هو محمد علي مؤسس AI Solutions Egypt؟",

@@ -2,7 +2,6 @@ import { SITE_URL } from "@/lib/projects";
 import {
   AR_FOUNDER_BIO,
   AR_FOUNDER_TITLE,
-  MEETUP_POSTER,
 } from "@/lib/arabic-content";
 import {
   breadcrumb,
@@ -76,8 +75,6 @@ export interface AboutContent {
   contactText: string;
   contactButton: string;
 }
-
-export const ABOUT_POSTER = MEETUP_POSTER;
 
 const GDG_EVENT =
   "https://gdg.community.dev/events/details/google-gdg-new-cairo-presents-google-io-extended-new-cairo-1/";

@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import GeometricBackground from "@/components/GeometricBackground";
 import { ContactBlock } from "@/components/PageBlocks";
+import { cardPicture } from "@/lib/card-picture";
 import { projects } from "@/lib/projects";
 import { lovableProjects } from "@/lib/lovable-projects";
 import { shownOfTotal } from "@/lib/project-count";
@@ -71,46 +72,47 @@ const Projects = () => (
             p.flagship ? (
               <div
                 key={p.slug}
-                className="group flex flex-col rounded-2xl glass-card overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300 md:col-span-3 border-primary/30 shadow-md glow-box"
+                className="rounded-2xl glass-card overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300 md:col-span-3 md:grid md:grid-cols-2 border-primary/30 shadow-md glow-box"
               >
-                <Link to={`/projects/${p.slug}`} className="flex flex-col">
+                <Link to={`/projects/${p.slug}`} tabIndex={-1} aria-hidden="true" className="block">
                   <img
-                    src={p.images[0]}
-                    alt={`${p.title} preview`}
+                    {...cardPicture(p.images[0] ?? "", 1600)}
+                    sizes="(min-width: 768px) 560px, 90vw"
+                    alt=""
                     width={1600}
                     height={900}
                     loading="lazy"
-                    className="w-full aspect-video object-cover border-b border-border/60 max-h-72"
+                    className="aspect-video h-full w-full object-cover object-top"
                   />
-                  <div className="px-6 pt-6 flex flex-col">
-                    <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-accent-foreground bg-primary/10 px-2.5 py-1 rounded-full">
-                      {p.sector}
-                    </span>
-                    <h3 className="mt-4 font-semibold text-lg text-foreground leading-snug">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                      {p.shortDescription}
-                    </p>
-                  </div>
                 </Link>
-                <div className="px-6 pb-6 pt-4 flex flex-col sm:flex-row gap-3">
-                  <Link
-                    to={`/projects/${p.slug}`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
-                  >
-                    View Case Study
-                    <ArrowRight size={14} />
-                  </Link>
-                  <a
-                    href="https://ai-marketing-solutions.lovable.app/?lang=en"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-primary text-primary px-4 py-2 text-sm font-medium hover:bg-primary/10 transition-colors"
-                  >
-                    Try Live Demo
-                    <ArrowUpRight size={14} />
-                  </a>
+                <div className="flex flex-col items-start justify-center p-6 md:p-10">
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-accent-foreground bg-primary/10 px-2.5 py-1 rounded-full">
+                    {p.sector}
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold leading-snug text-foreground md:text-2xl">
+                    <Link to={`/projects/${p.slug}`}>{p.title}</Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {p.shortDescription}
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <Link
+                      to={`/projects/${p.slug}`}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
+                    >
+                      View Case Study
+                      <ArrowRight size={14} />
+                    </Link>
+                    <a
+                      href="https://ai-marketing-solutions.lovable.app/?lang=en"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-primary text-primary px-4 py-2 text-sm font-medium hover:bg-primary/10 transition-colors"
+                    >
+                      Try Live Demo
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
                 </div>
               </div>
             ) : (
@@ -120,12 +122,12 @@ const Projects = () => (
                 className="group flex flex-col rounded-2xl glass-card overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300"
               >
                 <img
-                  src={p.images[0]}
+                  {...cardPicture(p.images[0] ?? "", 1600)}
                   alt={`${p.title} preview`}
                   width={1600}
                   height={900}
                   loading="lazy"
-                  className="w-full aspect-video object-cover border-b border-border/60 max-h-44"
+                  className="w-full aspect-video object-cover object-top border-b border-border/60"
                 />
                 <div className="p-6 flex flex-col flex-1">
                   <span className="self-start text-[10px] font-semibold uppercase tracking-widest text-accent-foreground bg-primary/10 px-2.5 py-1 rounded-full">

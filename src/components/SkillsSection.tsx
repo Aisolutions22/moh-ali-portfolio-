@@ -58,7 +58,7 @@ const cardCapabilities: CardCapability[] = [
 const MotionLink = motion.create(Link);
 
 const SkillsSection = () => (
-  <section id="capabilities" className="py-24 px-6">
+  <section id="capabilities" className="px-6 py-16 md:py-20">
     <div className="max-w-6xl mx-auto">
       <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-2">
         Capabilities

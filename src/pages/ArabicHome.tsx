@@ -244,7 +244,7 @@ const LovableProjects = () => (
       <p className="mb-6 mt-2 font-bold text-primary">
         {arShownOfTotal(lovableProjects.length, "بـ Lovable")}
       </p>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="swipe-row grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {lovableProjects.map((project) => (
           <ArabicProjectCard key={project.id} project={project} />
         ))}

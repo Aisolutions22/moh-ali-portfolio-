@@ -10,7 +10,7 @@ const socials = [
 ];
 
 const ContactSection = () => (
-  <section id="contact" className="py-24 px-6">
+  <section id="contact" className="px-6 py-16 md:py-20">
     <div className="max-w-6xl mx-auto text-center">
       <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-2">Get In Touch</p>
       <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-[0.02em] text-foreground">

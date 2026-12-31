@@ -2289,3 +2289,25 @@ g:nth-of-type(n + 2) > .ph-signal {
     animation: none;
   }
 }
+
+/* ---------- Phones: a long list of cards on a home page is one row to swipe ---------- */
+
+/* The next card always shows at the edge, so it is clear there is more. */
+@media (max-width: 639px) {
+  .swipe-row {
+    display: flex;
+    gap: 14px;
+    margin-inline: -24px;
+    padding: 4px 24px 24px;
+    overflow-x: auto;
+    scroll-padding-inline: 24px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .swipe-row > * {
+    flex: 0 0 min(80%, 320px);
+    height: auto;
+    scroll-snap-align: start;
+  }
+}

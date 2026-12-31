@@ -83,7 +83,7 @@ const ImpactStats = () => {
 
   return (
     <>
-      <div ref={ref} className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+      <div ref={ref} className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 text-left">
         {stats.map((s) => (
           <button
             key={s.label}
@@ -91,7 +91,7 @@ const ImpactStats = () => {
             aria-expanded={activeStat?.label === s.label}
             aria-controls={`impact-stat-dialog-${slugify(s.label)}`}
             onClick={() => setActiveStat(s)}
-            className="group relative overflow-hidden rounded-2xl bg-card text-card-foreground border border-border p-6 text-left transition-[transform,box-shadow,border-color] duration-300 hover:scale-[1.02] hover:border-primary/50 hover:shadow-[0_0_28px_hsl(var(--ring)/0.25)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            className="group relative flex items-start overflow-hidden rounded-2xl bg-card text-card-foreground border border-border p-4 sm:p-6 text-left transition-[transform,box-shadow,border-color] duration-300 hover:scale-[1.02] hover:border-primary/50 hover:shadow-[0_0_28px_hsl(var(--ring)/0.25)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             {/* static accent gradient + icon */}
             <div
@@ -108,7 +108,7 @@ const ImpactStats = () => {
             <div className="relative">
               <div className="font-mono text-4xl lg:text-5xl font-bold leading-none text-foreground">
                 <CountUp target={s.target} suffix={s.suffix} active={inView} />
-                {s.unit && <span className="ml-2 text-xl font-semibold">{s.unit}</span>}
+                {s.unit && <span className="ml-1.5 text-sm font-semibold sm:ml-2 sm:text-xl">{s.unit}</span>}
               </div>
 
               <h2 className="font-almarai mt-3 text-sm font-bold tracking-wide text-foreground">

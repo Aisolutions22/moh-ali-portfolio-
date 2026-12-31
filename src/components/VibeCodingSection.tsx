@@ -67,7 +67,7 @@ const VibeCodingSection = ({
       ref={sectionRef}
       id="vibe-coding-projects"
       aria-labelledby="lovable-showcase-heading"
-      className={`scroll-mt-24 ${onProjectsPage ? "pb-16" : "py-24 px-6"}`}
+      className={`scroll-mt-24 ${onProjectsPage ? "pb-16" : "px-6 py-16 md:py-20"}`}
     >
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center gap-2 mb-2 text-muted-foreground">
@@ -85,11 +85,13 @@ const VibeCodingSection = ({
         >
           Built with Lovable
         </h2>
-        <p className="text-muted-foreground text-base max-w-3xl mb-12">
+        <p className="text-muted-foreground text-base max-w-3xl mb-8 md:mb-12">
           Real products: websites, business apps and platforms.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ${onProjectsPage ? "" : "swipe-row"}`}
+        >
           {lovableProjects.map((p, i) => (
             <article
               key={p.title}

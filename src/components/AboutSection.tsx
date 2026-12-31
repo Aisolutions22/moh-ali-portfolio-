@@ -12,7 +12,7 @@ const caseStudies = [
 ].flatMap((slug) => projects.filter((project) => project.slug === slug));
 
 const AboutSection = () => (
-  <section id="about" className="py-24 px-6">
+  <section id="about" className="px-6 py-16 md:py-20">
     <div className="max-w-6xl mx-auto">
       <Link
         to="/projects"

@@ -15,7 +15,7 @@ const Index = () => (
   <div className="min-h-screen">
     <GeometricBackground />
     <Navbar />
-    <main>
+    <main id="main">
       <HeroSection />
       <SkillsSection />
       <VibeCodingSection />

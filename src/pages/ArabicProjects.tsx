@@ -88,7 +88,7 @@ const ArabicProjects = () => {
     <div className="min-h-screen">
       <GeometricBackground />
       <Navbar locale="ar" switchHref={PROJECTS_PATHS.en} />
-      <main className="px-6 pt-28 md:pt-32">
+      <main id="main" className="px-6 pt-28 md:pt-32">
         {/* Where #lovable and #n8n land: the top of the page, with the list already narrowed. */}
         <span id="lovable" className="absolute top-0" />
         <span id="n8n" className="absolute top-0" />

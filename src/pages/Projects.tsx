@@ -15,7 +15,7 @@ const Projects = () => (
     <GeometricBackground />
     <Navbar switchHref="/ar/projects" />
 
-    <main className="px-6 pt-28 md:pt-32">
+    <main id="main" className="px-6 pt-28 md:pt-32">
       <header className="mx-auto mb-14 max-w-6xl">
         <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-6xl">All Projects</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">

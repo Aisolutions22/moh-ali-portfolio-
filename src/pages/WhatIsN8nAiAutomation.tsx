@@ -34,7 +34,7 @@ const WhatIsN8nAiAutomation = () => (
     <GeometricBackground />
     <Navbar />
 
-    <main className="pt-28 pb-24 px-6">
+    <main id="main" className="pt-28 pb-24 px-6">
       <article className="max-w-3xl mx-auto">
         <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-2">
           Guide

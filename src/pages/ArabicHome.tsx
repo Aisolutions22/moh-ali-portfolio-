@@ -257,7 +257,7 @@ const ArabicHome = () => (
   <div className="min-h-screen">
     <GeometricBackground />
     <Navbar locale="ar" />
-    <main>
+    <main id="main">
       <Hero />
       <Section id="needs" title="متى تحتاج إليّ؟">
         <CheckList items={arNeeds} />

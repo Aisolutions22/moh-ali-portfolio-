@@ -114,7 +114,7 @@ const EventsPage = ({ locale }: { locale: Locale }) => {
     <div className="space-page min-h-screen">
       <GeometricBackground />
       <Navbar locale={locale} switchHref={other} />
-      <main>
+      <main id="main">
         <div className="space">
           <section id="hero" className="arrival">
             <div className="arrival-text">

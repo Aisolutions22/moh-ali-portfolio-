@@ -21,6 +21,7 @@ const TEXT = {
     facebook: "Facebook",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    skip: "Skip to content",
   },
   ar: {
     home: "الرئيسية",
@@ -28,6 +29,7 @@ const TEXT = {
     facebook: "فيسبوك",
     openMenu: "افتح القائمة",
     closeMenu: "أغلق القائمة",
+    skip: "انتقل إلى المحتوى",
   },
 };
 
@@ -148,6 +150,13 @@ const Navbar = ({
       className="fixed top-0 left-0 right-0 z-50 glass-nav"
       onKeyDown={(e) => e.key === "Escape" && close()}
     >
+      {/* Shows only when reached with the Tab key. */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-10 focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-foreground"
+      >
+        {t.skip}
+      </a>
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-2.5 flex items-center justify-between">
         <div className="flex items-center gap-7">
           <Link to={nav.home} className="flex items-center gap-2.5">

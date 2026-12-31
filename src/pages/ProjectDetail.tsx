@@ -17,7 +17,7 @@ const ProjectDetail = () => {
       <div className="min-h-screen">
         <GeometricBackground />
         <Navbar />
-        <main className="pt-40 pb-24 px-6 text-center">
+        <main id="main" className="pt-40 pb-24 px-6 text-center">
           <h1 className="text-2xl font-bold text-foreground mb-4">Project not found</h1>
           <Link to="/projects" className="text-primary underline">
             Back to all projects
@@ -40,7 +40,7 @@ const ProjectDetail = () => {
       <GeometricBackground />
       <Navbar />
 
-      <main className="pt-28 pb-24 px-6">
+      <main id="main" className="pt-28 pb-24 px-6">
         <article className="max-w-3xl mx-auto">
           <Link
             to="/projects"

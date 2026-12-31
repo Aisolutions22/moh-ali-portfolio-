@@ -68,7 +68,7 @@ const ExpertPage = ({
     <div className="min-h-screen">
       <GeometricBackground />
       <Navbar locale={locale} switchHref={other} />
-      <main>
+      <main id="main">
         <section id="hero" className="px-6 pb-8 pt-24 md:pt-28">
           <div
             className={

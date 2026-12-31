@@ -9,8 +9,6 @@ import {
   useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useScrollToHash } from "@/hooks/useScrollToHash";
 import { usePageViews, useContactClickTracking } from "@/lib/analytics";
@@ -220,8 +218,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <RouteEffects />
         <Outlet />
         <FloatingWhatsApp {...(arabic ? { label: "راسل محمد علي على واتساب" } : {})} />

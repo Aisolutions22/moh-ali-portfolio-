@@ -144,7 +144,10 @@ const Navbar = ({
   );
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 glass-nav"
+      onKeyDown={(e) => e.key === "Escape" && close()}
+    >
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-2.5 flex items-center justify-between">
         <div className="flex items-center gap-7">
           <Link to={nav.home} className="flex items-center gap-2.5">
@@ -231,17 +234,20 @@ const Navbar = ({
           </Link>
         </div>
 
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="-me-2.5 flex items-center gap-1.5 lg:hidden">
           <Link
             to={languageHref}
             lang={nav.otherLang}
             hrefLang={nav.otherLang}
-            className="rounded-full border border-border px-3 py-1 text-sm font-medium text-foreground"
+            className="inline-flex h-11 items-center px-1.5 text-sm font-medium text-foreground"
           >
-            {nav.otherLabel}
+            <span className="rounded-full border border-border px-3 py-1">
+              {nav.otherLabel}
+            </span>
           </Link>
           <button
-            className="text-foreground"
+            type="button"
+            className="grid h-11 w-11 place-items-center text-foreground"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? t.closeMenu : t.openMenu}
@@ -284,7 +290,7 @@ const Navbar = ({
           >
             {nav.contact.label}
           </Link>
-          <div className="mt-4 flex items-center justify-center gap-7">
+          <div className="mt-3 flex items-center justify-center gap-4">
             {socials.map(({ label, href, icon: Icon }) => (
               <a
                 key={href}
@@ -293,7 +299,7 @@ const Navbar = ({
                 rel="noopener noreferrer"
                 aria-label={label}
                 onClick={close}
-                className="p-1.5 text-muted-foreground"
+                className="grid h-11 w-11 place-items-center text-muted-foreground"
               >
                 <Icon size={22} />
               </a>

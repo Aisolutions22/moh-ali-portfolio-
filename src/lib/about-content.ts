@@ -119,7 +119,7 @@ export const about: Record<Locale, AboutContent> = {
           line: "systems",
         },
         {
-          year: "2013",
+          year: "2012",
           title: "دخول سوق الأدوية",
           text: "مشتريات ومخزون سلاسل الصيدليات",
           line: "sales",
@@ -217,14 +217,14 @@ export const about: Record<Locale, AboutContent> = {
         line: "both",
       },
       {
-        dates: "2013 إلى 2015",
+        dates: "2012 إلى 2015",
         role: "أخصائي مبيعات كبار العملاء",
-        place: "الشركة المتحدة للصيادلة (UCP)، القاهرة",
+        place: "الشركة المتحدة للتجارة والتوزيع (UCTD)، القاهرة",
         text: "المشتريات ودورة المخزون لسلاسل الصيدليات الكبرى.",
         line: "sales",
       },
       {
-        dates: "2010 إلى 2013",
+        dates: "2010 إلى 2012",
         role: "منسق تشغيل وأنظمة",
         place: "High Travel",
         text: "الشبكات وقواعد بيانات الحجز لعبّارات نويبع وضبا، وتجهيز صالة ركاب جديدة في ميناء سفاجا.",
@@ -389,7 +389,7 @@ export const about: Record<Locale, AboutContent> = {
           line: "systems",
         },
         {
-          year: "2013",
+          year: "2012",
           title: "Into the pharma market",
           text: "Purchasing and stock for pharmacy chains",
           line: "sales",
@@ -484,14 +484,14 @@ export const about: Record<Locale, AboutContent> = {
         line: "both",
       },
       {
-        dates: "2013 – 2015",
+        dates: "2012 – 2015",
         role: "Key Account Sales Specialist",
-        place: "United Company for Pharmacists (UCP), Cairo",
+        place: "United Company for Trading & Distribution (UCTD), Cairo",
         text: "Purchasing and inventory cycles for major pharmacy chains.",
         line: "sales",
       },
       {
-        dates: "2010 – 2013",
+        dates: "2010 – 2012",
         role: "Operations & Systems Coordinator",
         place: "High Travel Agency",
         text: "Networks and booking databases for the Nuweiba–Duba ferries, and the set-up of a new passenger terminal at Safaga Port.",

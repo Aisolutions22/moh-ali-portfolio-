@@ -11,10 +11,10 @@ export const AR_SITE_TITLE =
 export const AR_SITE_DESCRIPTION =
   "خبير تطوير أعمال وأتمتة بالذكاء الاصطناعي في القاهرة، ومؤسس AI Solutions Egypt. أكثر من 13 عاماً في مبيعات الأدوية، وخبرة على SAP، وأنظمة بـ n8n وLovable.";
 
-// Decision P54: the same wording on both sites.
+// Decisions P54 and P79: the same wording on both sites.
 export const AR_FOUNDER_TITLE = "خبير تطوير أعمال وأتمتة بالذكاء الاصطناعي";
 export const AR_FOUNDER_BIO =
-  "خبير في تطوير الأعمال والأتمتة بالذكاء الاصطناعي في القاهرة، ومؤسس AI Solutions Egypt. لديه أكثر من 13 عاماً في مبيعات وتوزيع الأدوية وخبرة عملية على SAP، ويبني أنظمة أتمتة باستخدام n8n وLovable لمشاريع التحول الرقمي في مصر والخليج.";
+  "خبير في تطوير الأعمال والأتمتة بالذكاء الاصطناعي في القاهرة، وخبير معتمد من Lovable (Lovable Certified Expert)، ومؤسس AI Solutions Egypt. لديه أكثر من 13 عاماً في مبيعات وتوزيع الأدوية، تشمل خبرة عملية على SAP، ويبني أنظمة أتمتة باستخدام n8n وLovable لمشاريع التحول الرقمي في مصر والخليج.";
 
 export interface Faq {
   question: string;

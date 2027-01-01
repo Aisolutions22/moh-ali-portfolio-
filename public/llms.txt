@@ -1,6 +1,6 @@
 # Mohamed Ali Hafez - AI Solutions Egypt
 
-> Mohamed Ali Hafez is a business development and AI automation consultant in Cairo, Egypt, and the founder of AI Solutions Egypt. He has 13+ years in pharmaceutical sales and distribution, hands-on experience with SAP, and builds AI automation with n8n and Lovable for digital transformation projects in Egypt and the Gulf.
+> Mohamed Ali Hafez is a business development and AI automation consultant in Cairo, Egypt, a Lovable Certified Expert, and the founder of AI Solutions Egypt. He has 13+ years in pharmaceutical sales and distribution, including hands-on SAP experience, and builds AI automation with n8n and Lovable for digital transformation projects in Egypt and the Gulf.
 
 32+ production automation and AI agent systems delivered across 10 industries,
 including aluminum & manufacturing, GTM/B2B sales, hospitality, real estate,
@@ -31,7 +31,7 @@ custom web apps built with Lovable (Vibe Coding).
 
 ## Arabic pages (العربية)
 
-محمد علي حافظ خبير في تطوير الأعمال والأتمتة بالذكاء الاصطناعي في القاهرة، ومؤسس AI Solutions Egypt. لديه أكثر من 13 عاماً في مبيعات وتوزيع الأدوية وخبرة عملية على SAP، ويبني أنظمة أتمتة باستخدام n8n وLovable لمشاريع التحول الرقمي في مصر والخليج.
+محمد علي حافظ خبير في تطوير الأعمال والأتمتة بالذكاء الاصطناعي في القاهرة، وخبير معتمد من Lovable (Lovable Certified Expert)، ومؤسس AI Solutions Egypt. لديه أكثر من 13 عاماً في مبيعات وتوزيع الأدوية، تشمل خبرة عملية على SAP، ويبني أنظمة أتمتة باستخدام n8n وLovable لمشاريع التحول الرقمي في مصر والخليج.
 
 - [الرئيسية بالعربية](https://aisolutions-n8n.com/ar): الخدمات، والخلفية التجارية، والمشاريع، والأسئلة الشائعة.
 - [عن محمد علي](https://aisolutions-n8n.com/ar/about): نظرة سريعة، والمسيرة من 2010 حتى اليوم، والمهارات، والفعاليات، والجوائز، والتعليم.

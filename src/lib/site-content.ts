@@ -24,11 +24,11 @@ export const LOVABLE_CREDENTIAL = {
 export const SITE_TITLE = "Mohamed Ali | Business Development & AI Automation Consultant";
 export const SITE_DESCRIPTION = "Business development and AI automation consultant in Cairo, Egypt, and founder of AI Solutions Egypt. 13+ years in pharma sales, SAP, n8n and Lovable.";
 
-// The founder's description, word for word the same on both sites (decision P54). The page shows
+// The founder's description, word for word the same on both sites (decisions P54 and P79). The page shows
 // "Mohamed Ali"; the full name "Mohamed Ali Hafez" is used in the schema, llms.txt and the CV.
 export const FOUNDER_TITLE = "Business Development & AI Automation Consultant";
 export const FOUNDER_BIO =
-  "a business development and AI automation consultant in Cairo, Egypt, and the founder of AI Solutions Egypt. He has 13+ years in pharmaceutical sales and distribution, hands-on experience with SAP, and builds AI automation with n8n and Lovable for digital transformation projects in Egypt and the Gulf.";
+  "a business development and AI automation consultant in Cairo, Egypt, a Lovable Certified Expert, and the founder of AI Solutions Egypt. He has 13+ years in pharmaceutical sales and distribution, including hands-on SAP experience, and builds AI automation with n8n and Lovable for digital transformation projects in Egypt and the Gulf.";
 
 export const homeFaqs = [
   {

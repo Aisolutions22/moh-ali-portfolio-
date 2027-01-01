@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import HeroSection from "@/components/HeroSection";
+import ClientStrip from "@/components/ClientStrip";
 import GeometricBackground from "@/components/GeometricBackground";
 
 import SkillsSection from "@/components/SkillsSection";
@@ -17,6 +18,7 @@ const Index = () => (
     <Navbar />
     <main id="main">
       <HeroSection />
+      <ClientStrip locale="en" />
       <SkillsSection />
       <VibeCodingSection />
       <AboutSection />

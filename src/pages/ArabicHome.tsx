@@ -1,5 +1,6 @@
 import { ArrowLeft, Compass, LayoutGrid, Target, Workflow } from "lucide-react";
 import ArabicProjectCard from "@/components/ArabicProjectCard";
+import ClientStrip from "@/components/ClientStrip";
 import EventsPortal from "@/components/EventsPortal";
 import GeometricBackground from "@/components/GeometricBackground";
 import LovableProof, { LovableCredential } from "@/components/LovableProof";
@@ -259,6 +260,7 @@ const ArabicHome = () => (
     <Navbar locale="ar" />
     <main id="main">
       <Hero />
+      <ClientStrip locale="ar" />
       <Section id="needs" title="متى تحتاج إليّ؟">
         <CheckList items={arNeeds} />
       </Section>

@@ -2311,3 +2311,128 @@ g:nth-of-type(n + 2) > .ph-signal {
     scroll-snap-align: start;
   }
 }
+
+/* Client logos under the home hero (decision P80). The cards stay white so each logo keeps its colours. */
+.client-strip {
+  overflow: hidden;
+  padding-block: 1.5rem 2rem;
+}
+.client-strip-toggle {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid hsl(var(--foreground) / 0.28);
+  border-radius: 9999px;
+  color: hsl(var(--foreground));
+}
+.client-strip-window {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.client-strip-track {
+  display: flex;
+  width: max-content;
+  padding-block: 1rem 1.25rem;
+  animation: client-strip-move linear infinite;
+}
+.client-strip-window:hover .client-strip-track {
+  animation-play-state: paused;
+}
+@keyframes client-strip-move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.client-strip-track > li {
+  flex: none;
+  width: 248px;
+  margin-right: 20px;
+  text-align: center;
+}
+.client-strip-card {
+  position: relative;
+  display: block;
+  height: 168px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px #14181c14,
+    0 14px 30px -14px #14181c40,
+    inset 0 0 0 1px #14181c12;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.client-strip-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--from), var(--to));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.client-strip-track > li:hover .client-strip-card {
+  transform: translateY(-6px);
+  box-shadow:
+    0 1px 2px #14181c14,
+    0 24px 40px -14px color-mix(in srgb, var(--from) 55%, transparent),
+    inset 0 0 0 1px #14181c12;
+}
+.client-strip-track > li:hover .client-strip-card::after {
+  transform: none;
+}
+.client-strip-card img {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  height: var(--logo);
+  margin: auto;
+}
+.client-strip-name {
+  display: block;
+  margin-top: 0.75rem;
+  color: hsl(var(--foreground));
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.client-strip-sector {
+  display: block;
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .client-strip-track > li {
+    width: 184px;
+    margin-right: 14px;
+  }
+  .client-strip-card {
+    height: 132px;
+    border-radius: 18px;
+  }
+  .client-strip-card img {
+    height: calc(var(--logo) * 0.76);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-strip-window {
+    overflow-x: auto;
+  }
+  .client-strip-track {
+    animation: none;
+  }
+  .client-strip-track > li[aria-hidden],
+  .client-strip-toggle {
+    display: none;
+  }
+  .client-strip-card,
+  .client-strip-card::after {
+    transition: none;
+  }
+}

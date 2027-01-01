@@ -6,6 +6,7 @@ import ClientStrip from "@/components/ClientStrip";
 import GeometricBackground from "@/components/GeometricBackground";
 
 import SkillsSection from "@/components/SkillsSection";
+import N8nProjectsSection from "@/components/N8nProjectsSection";
 import VibeCodingSection from "@/components/VibeCodingSection";
 import AboutSection from "@/components/AboutSection";
 import ProcessSection from "@/components/ProcessSection";
@@ -22,6 +23,7 @@ const Index = () => (
       <ClientStrip locale="en" />
       <SkillsSection />
       <AiStack locale="en" />
+      <N8nProjectsSection />
       <VibeCodingSection />
       <AboutSection />
       <ProcessSection />

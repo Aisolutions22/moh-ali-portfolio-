@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import HeroSection from "@/components/HeroSection";
+import AiStack from "@/components/AiStack";
 import ClientStrip from "@/components/ClientStrip";
 import GeometricBackground from "@/components/GeometricBackground";
 
@@ -20,6 +21,7 @@ const Index = () => (
       <HeroSection />
       <ClientStrip locale="en" />
       <SkillsSection />
+      <AiStack locale="en" />
       <VibeCodingSection />
       <AboutSection />
       <ProcessSection />

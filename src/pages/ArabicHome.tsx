@@ -1,4 +1,5 @@
 import { ArrowLeft, Compass, LayoutGrid, Target, Workflow } from "lucide-react";
+import AiStack from "@/components/AiStack";
 import ArabicProjectCard from "@/components/ArabicProjectCard";
 import ClientStrip from "@/components/ClientStrip";
 import EventsPortal from "@/components/EventsPortal";
@@ -265,6 +266,7 @@ const ArabicHome = () => (
         <CheckList items={arNeeds} />
       </Section>
       <Services />
+      <AiStack locale="ar" />
       <Background />
       <SelectedProjects />
       <LovableProjects />

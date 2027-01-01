@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { useStillMotion } from "@/lib/use-still-motion";
 
 // Decision P80: one moving strip of client logos under the home hero, the same look on every site.
 // The logos are used exactly as they are. The cards have no links, numbers or claims.
@@ -91,15 +92,7 @@ const COPIES = [0, 1, 2, 3];
 const ClientStrip = ({ locale }: { locale: "en" | "ar" }) => {
   const t = TEXT[locale];
   const [paused, setPaused] = useState(false);
-  // With reduced motion the strip is a list the visitor scrolls, so the keyboard must reach it.
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setStill(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
+  const still = useStillMotion();
 
   return (
     <section

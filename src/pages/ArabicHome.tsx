@@ -28,13 +28,11 @@ import {
   arFaqs,
   arLovable,
   arNeeds,
-  arSelectedProjects,
   arServices,
   arStats,
   arSteps,
 } from "@/lib/arabic-content";
 import { arProjects } from "@/lib/arabic-projects";
-import { cardPicture } from "@/lib/card-picture";
 import { arShownOfTotal } from "@/lib/project-count";
 
 const serviceIcons = [Workflow, Target, Compass, LayoutGrid];
@@ -172,37 +170,16 @@ const Background = () => (
   </Section>
 );
 
+const n8nProjects = arProjects.filter((project) => project.tool === "n8n");
+
 const SelectedProjects = () => (
-  <Section id="projects" title="مشاريع مختارة">
-    <div className="grid gap-6 md:grid-cols-3">
-      {arSelectedProjects.map((project) => (
-        <Link
-          key={project.slug}
-          to={`/projects/${project.slug}`}
-          className="glass-card flex flex-col overflow-hidden rounded-2xl border border-border/60 transition-colors duration-300 hover:border-primary/40"
-        >
-          <span className="block aspect-video overflow-hidden bg-muted">
-            <img
-              {...cardPicture(project.image, 1600)}
-              alt={project.title}
-              width={1600}
-              height={900}
-              loading="lazy"
-              className="h-full w-full object-cover object-top"
-            />
-          </span>
-          <span className="flex flex-1 flex-col p-6">
-            <h3 className="text-lg font-bold text-foreground">
-              {project.title}
-            </h3>
-            <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-              {project.text}
-            </span>
-            <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-primary">
-              التفاصيل بالإنجليزية <ArrowLeft size={14} aria-hidden="true" />
-            </span>
-          </span>
-        </Link>
+  <Section id="projects" title="مشاريع n8n">
+    <p className="mb-6 font-bold text-primary">
+      {arShownOfTotal(n8nProjects.length, "بـ n8n")}
+    </p>
+    <div className="swipe-row grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {n8nProjects.map((project) => (
+        <ArabicProjectCard key={project.id} project={project} />
       ))}
     </div>
     <p className="mt-8 text-center">

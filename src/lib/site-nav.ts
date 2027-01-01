@@ -235,3 +235,4 @@ export const SITE_NAV: Record<"en" | "ar", SiteNav> = {
 export const WHATSAPP_URL = "https://wa.me/201038290203";
 export const EMAIL = "moh.ali@aisolutions-egypt.com";
 export const FACEBOOK_URL = "https://www.facebook.com/aisolutionsegypt";
+export const YOUTUBE_URL = "https://www.youtube.com/@ai-solutions-egypt";

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { Check, ChevronDown, Facebook, Linkedin, Mail } from "lucide-react";
+import { Check, ChevronDown, Facebook, Linkedin, Mail, Youtube } from "lucide-react";
 import LovableBadge from "@/components/LovableBadge";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { Faq } from "@/lib/arabic-content";
-import { WHATSAPP_URL } from "@/lib/site-nav";
+import { WHATSAPP_URL, YOUTUBE_URL } from "@/lib/site-nav";
 
 // Building blocks shared by the Arabic home, the expertise pages and the About pages. Everything is plain HTML
 // from the server: no text waits for a scroll animation. Spacing uses logical properties
@@ -157,8 +157,8 @@ export const FaqAccordion = ({ items }: { items: Faq[] }) => (
 );
 
 const CONTACT_LABELS = {
-  en: { email: "Email", linkedin: "LinkedIn", facebook: "Facebook" },
-  ar: { email: "البريد", linkedin: "LinkedIn", facebook: "فيسبوك" },
+  en: { email: "Email", linkedin: "LinkedIn", facebook: "Facebook", youtube: "YouTube" },
+  ar: { email: "البريد", linkedin: "LinkedIn", facebook: "فيسبوك", youtube: "يوتيوب" },
 };
 
 export const ContactBlock = ({
@@ -190,6 +190,11 @@ export const ContactBlock = ({
       icon: Facebook,
       label: labels.facebook,
       href: "https://www.facebook.com/aisolutionsegypt",
+    },
+    {
+      icon: Youtube,
+      label: labels.youtube,
+      href: YOUTUBE_URL,
     },
   ];
   return (

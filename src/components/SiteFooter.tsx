@@ -10,6 +10,7 @@ import {
   LINKEDIN_URL,
   SITE_NAV,
   WHATSAPP_URL,
+  YOUTUBE_URL,
   type NavItem,
 } from "@/lib/site-nav";
 import { COMPANY_NAME, COMPANY_URL } from "@/lib/site-content";
@@ -22,6 +23,7 @@ const TEXT = {
     cv: "CV (PDF)",
     contact: "Contact",
     facebook: "Facebook",
+    youtube: "YouTube",
     language: "Arabic version",
   },
   ar: {
@@ -31,6 +33,7 @@ const TEXT = {
     cv: "السيرة الذاتية (PDF)",
     contact: "التواصل",
     facebook: "فيسبوك",
+    youtube: "يوتيوب",
     language: "النسخة الإنجليزية",
   },
 };
@@ -160,6 +163,16 @@ const SiteFooter = ({
                 className={itemClass}
               >
                 {t.facebook}
+              </a>
+            </li>
+            <li>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={itemClass}
+              >
+                {t.youtube}
               </a>
             </li>
           </Column>

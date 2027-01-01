@@ -1,12 +1,13 @@
-import { Mail, Linkedin, Facebook } from "lucide-react";
+import { Mail, Linkedin, Facebook, Youtube } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { WHATSAPP_URL } from "@/lib/site-nav";
+import { WHATSAPP_URL, YOUTUBE_URL } from "@/lib/site-nav";
 
 const socials = [
   { icon: Mail, label: "Email", href: "mailto:moh.ali@aisolutions-egypt.com" },
   { icon: WhatsAppIcon, label: "WhatsApp", href: WHATSAPP_URL },
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/moh-ali-ai-solutions/" },
   { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/aisolutionsegypt" },
+  { icon: Youtube, label: "YouTube", href: YOUTUBE_URL },
 ];
 
 const ContactSection = () => (

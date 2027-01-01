@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ChevronDown, Facebook, Linkedin, Menu, X } from "lucide-react";
+import { ChevronDown, Facebook, Linkedin, Menu, X, Youtube } from "lucide-react";
 import { Link, useLocation } from "@/lib/router-compat";
 import iconAsset from "@/assets/icon-color.png.asset.json";
 import AboutLinks from "@/components/AboutLinks";
@@ -11,6 +11,7 @@ import {
   LINKEDIN_URL,
   SITE_NAV,
   WHATSAPP_URL,
+  YOUTUBE_URL,
   type NavItem,
 } from "@/lib/site-nav";
 
@@ -19,6 +20,7 @@ const TEXT = {
     home: "Home",
     whatsapp: "WhatsApp",
     facebook: "Facebook",
+    youtube: "YouTube",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     skip: "Skip to content",
@@ -27,6 +29,7 @@ const TEXT = {
     home: "الرئيسية",
     whatsapp: "واتساب",
     facebook: "فيسبوك",
+    youtube: "يوتيوب",
     openMenu: "افتح القائمة",
     closeMenu: "أغلق القائمة",
     skip: "انتقل إلى المحتوى",
@@ -120,6 +123,7 @@ const Navbar = ({
     { label: t.whatsapp, href: WHATSAPP_URL, icon: WhatsAppIcon },
     { label: "LinkedIn", href: LINKEDIN_URL, icon: Linkedin },
     { label: t.facebook, href: FACEBOOK_URL, icon: Facebook },
+    { label: t.youtube, href: YOUTUBE_URL, icon: Youtube },
   ];
 
   const MobileLink = ({

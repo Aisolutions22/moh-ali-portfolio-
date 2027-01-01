@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { Check, ChevronDown, Facebook, Linkedin, Mail, Youtube } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import LovableBadge from "@/components/LovableBadge";
+import SocialLinks from "@/components/SocialLinks";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { Faq } from "@/lib/arabic-content";
-import { WHATSAPP_URL, YOUTUBE_URL } from "@/lib/site-nav";
+import { WHATSAPP_URL } from "@/lib/site-nav";
 
 // Building blocks shared by the Arabic home, the expertise pages and the About pages. Everything is plain HTML
 // from the server: no text waits for a scroll animation. Spacing uses logical properties
@@ -156,11 +157,6 @@ export const FaqAccordion = ({ items }: { items: Faq[] }) => (
   </div>
 );
 
-const CONTACT_LABELS = {
-  en: { email: "Email", linkedin: "LinkedIn", facebook: "Facebook", youtube: "YouTube" },
-  ar: { email: "البريد", linkedin: "LinkedIn", facebook: "فيسبوك", youtube: "يوتيوب" },
-};
-
 export const ContactBlock = ({
   locale,
   title,
@@ -174,29 +170,6 @@ export const ContactBlock = ({
   button: string;
   children?: ReactNode;
 }) => {
-  const labels = CONTACT_LABELS[locale];
-  const links = [
-    {
-      icon: Mail,
-      label: labels.email,
-      href: "mailto:moh.ali@aisolutions-egypt.com",
-    },
-    {
-      icon: Linkedin,
-      label: labels.linkedin,
-      href: "https://www.linkedin.com/in/moh-ali-ai-solutions/",
-    },
-    {
-      icon: Facebook,
-      label: labels.facebook,
-      href: "https://www.facebook.com/aisolutionsegypt",
-    },
-    {
-      icon: Youtube,
-      label: labels.youtube,
-      href: YOUTUBE_URL,
-    },
-  ];
   return (
     <section id="contact" className="scroll-mt-20 px-6 py-16 md:py-24">
       <div className="mx-auto max-w-3xl text-center">
@@ -214,19 +187,7 @@ export const ContactBlock = ({
         >
           <WhatsAppIcon size={18} /> {button}
         </a>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          {links.map(({ icon: Icon, label, href }) => (
-            <a
-              key={href}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary"
-            >
-              <Icon size={16} aria-hidden="true" /> {label}
-            </a>
-          ))}
-        </div>
+        <SocialLinks locale={locale} />
         {children}
       </div>
     </section>

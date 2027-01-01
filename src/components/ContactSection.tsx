@@ -1,14 +1,6 @@
-import { Mail, Linkedin, Facebook, Youtube } from "lucide-react";
+import SocialLinks from "@/components/SocialLinks";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { WHATSAPP_URL, YOUTUBE_URL } from "@/lib/site-nav";
-
-const socials = [
-  { icon: Mail, label: "Email", href: "mailto:moh.ali@aisolutions-egypt.com" },
-  { icon: WhatsAppIcon, label: "WhatsApp", href: WHATSAPP_URL },
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/moh-ali-ai-solutions/" },
-  { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/aisolutionsegypt" },
-  { icon: Youtube, label: "YouTube", href: YOUTUBE_URL },
-];
+import { WHATSAPP_URL } from "@/lib/site-nav";
 
 const ContactSection = () => (
   <section id="contact" className="px-6 py-16 md:py-20">
@@ -17,23 +9,19 @@ const ContactSection = () => (
       <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-[0.02em] text-foreground">
         Ready to turn your operational chaos into a scalable AI-driven engine?
       </h2>
-      <p className="text-muted-foreground text-base max-w-xl mx-auto mb-12">
+      <p className="text-muted-foreground text-base max-w-xl mx-auto mb-8">
         Let's discuss how we can architect the right solution for your business.
       </p>
 
-      <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-        {socials.map(({ icon: Icon, label, href }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full glass-card text-foreground font-medium hover:border-primary/40 hover:shadow-[0_0_20px_hsl(var(--glow-accent)/0.2)] hover:scale-105 hover:text-[hsl(var(--hover-deep))] transition-all duration-300"
-          >
-            <Icon size={18} /> {label}
-          </a>
-        ))}
-      </div>
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 font-medium text-primary-foreground shadow-[0_0_20px_hsl(var(--ring)/0.35)] transition-colors duration-300 hover:bg-[hsl(var(--hover-deep))]"
+      >
+        <WhatsAppIcon size={18} /> Message me on WhatsApp
+      </a>
+      <SocialLinks locale="en" />
     </div>
   </section>
 );

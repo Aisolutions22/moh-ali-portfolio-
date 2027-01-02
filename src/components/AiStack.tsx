@@ -65,7 +65,7 @@ const AiStack = ({ locale }: { locale: "en" | "ar" }) => {
                       alt=""
                       width={26}
                       height={26}
-                      loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
                     />
                   )}
